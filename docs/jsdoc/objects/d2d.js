@@ -22,6 +22,26 @@ function D2DBitmap(arg) {
     this.Width = undefined;// (uint) (read)
 
     /**
+     * Original encoded image format, as an uppercase string (e.g. "JPEG", "PNG", "WEBP" or "SVG").
+     * The format is determined by the decoder, not by the file extension. This also applies to embedded album artwork.
+     * Returns null for bitmaps created from scratch or raw pixel data, or when the original format is unknown.
+     * The original format is preserved by operations such as Clone, Resize and ApplyAlpha, as well as Worker cloning and transfer.
+     * Saving the bitmap does not change this property.
+     *
+     * Recognized formats: BMP, JPEG, PNG, GIF, TIFF, ICO, WEBP, SVG, WMF, EMF, WMP, DDS, HEIF, DNG, RAW and JXL.
+     * Actual format support depends on the backend and available image decoders.
+     *
+     * @type {?string}
+     * @readonly
+     * @example
+     * const img = d2d.Image('D:\\Images\\cover.png');
+     * if (img) console.log(img.SourceFormat); // "PNG"
+     * console.log(d2d.CreateImage(100, 100).SourceFormat); // null
+     * @worker
+     */
+    this.SourceFormat = undefined;
+
+    /**
      * @param {number} alpha Valid values 0-255.
      * @return {D2DBitmap}
      * @worker
@@ -191,12 +211,33 @@ function D2DBitmap(arg) {
      *   "rgba32"  32bpp RGBA<br>
      *   "bgr24"   24bpp BGR<br>
      *   "rgb24"   24bpp RGB<br>
-     * @returns {Uint8Array} null if was an error (for example, bitmap in unsupported format or unsupported format specified)
+     * @returns {?Uint8Array} null if was an error (for example, bitmap in unsupported format or unsupported format specified)
      * 
      * @sourceFile ../../component/samples/basic/CreateImageFromPixelData.js
      * @worker
      */
     this.GetPixelData = function(format) { };
+
+    /**
+     * Checks whether the current bitmap contains at least one fully or partially transparent pixel (alpha less than 255).
+     * An image with an alpha channel may still be fully opaque. Unlike {@link D2DBitmap#SourceFormat SourceFormat}, this method checks the current pixel data, not the original image format.
+     * The result is not cached, so subsequent calls reflect changes to the bitmap.
+     * This operation may require reading bitmap data back from the GPU.
+     * No pixel array is created in JavaScript. Avoid calling this method repeatedly inside {@link module:Callbacks.on_paint on_paint}.
+     *
+     * @return {boolean} true if any pixel is not fully opaque; otherwise false.
+     * @throws {Error} If the required pixel data cannot be accessed.
+     * @example
+     * const img = d2d.Image('D:\\Images\\cover.png');
+     * if (img) {
+     *     const preview = img.Resize(200, 200);
+     *     const transparent = preview.HasTransparency();
+     *     preview.SaveAs(transparent ? 'D:\\preview.png' : 'D:\\preview.jpg',
+     *         transparent ? 'image/png' : 'image/jpeg');
+     * }
+     * @worker
+     */
+    this.HasTransparency = function () { }; // (boolean)
 
     /**
      * Inverts the colours in a bitmap, to create a negative image.
