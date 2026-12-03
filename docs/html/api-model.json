@@ -21993,7 +21993,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 615
+      "line": 656
     }
   },
   {
@@ -22096,6 +22096,38 @@
     }
   },
   {
+    "canonical": "D2DBitmap#SourceFormat",
+    "name": "SourceFormat",
+    "kind": "property",
+    "parent": "D2DBitmap",
+    "signature": null,
+    "type": "?string",
+    "value": "undefined",
+    "description": "Original encoded image format, as an uppercase string (e.g. \"JPEG\", \"PNG\", \"WEBP\" or \"SVG\").\nThe format is determined by the decoder, not by the file extension. This also applies to embedded album artwork.\nReturns null for bitmaps created from scratch or raw pixel data, or when the original format is unknown.\nThe original format is preserved by operations such as Clone, Resize and ApplyAlpha, as well as Worker cloning and transfer.\nSaving the bitmap does not change this property.\n\nRecognized formats: BMP, JPEG, PNG, GIF, TIFF, ICO, WEBP, SVG, WMF, EMF, WMP, DDS, HEIF, DNG, RAW and JXL.\nActual format support depends on the backend and available image decoders.",
+    "params": [],
+    "properties": [],
+    "returns": null,
+    "throws": [],
+    "examples": [
+      "const img = d2d.Image('D:\\\\Images\\\\cover.png');\nif (img) console.log(img.SourceFormat); // \"PNG\"\nconsole.log(d2d.CreateImage(100, 100).SourceFormat); // null"
+    ],
+    "sourceFiles": [],
+    "readonly": true,
+    "static": false,
+    "deprecated": false,
+    "worker": true,
+    "mainThread": false,
+    "cloneable": false,
+    "transferable": false,
+    "enumType": null,
+    "enumMembers": null,
+    "legacyEnumMarkup": false,
+    "source": {
+      "file": "jsdoc/objects/d2d.js",
+      "line": 24
+    }
+  },
+  {
     "canonical": "D2DBitmap#ApplyAlpha",
     "name": "ApplyAlpha",
     "kind": "method",
@@ -22134,7 +22166,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 24
+      "line": 44
     }
   },
   {
@@ -22173,7 +22205,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 31
+      "line": 51
     }
   },
   {
@@ -22214,7 +22246,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 38
+      "line": 58
     }
   },
   {
@@ -22256,7 +22288,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 48
+      "line": 68
     }
   },
   {
@@ -22322,7 +22354,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 58
+      "line": 78
     }
   },
   {
@@ -22355,7 +22387,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 70
+      "line": 90
     }
   },
   {
@@ -22397,7 +22429,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 78
+      "line": 98
     }
   },
   {
@@ -22441,7 +22473,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 90
+      "line": 110
     }
   },
   {
@@ -22494,7 +22526,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 112
+      "line": 132
     }
   },
   {
@@ -22541,7 +22573,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 136
+      "line": 156
     }
   },
   {
@@ -22574,7 +22606,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 176
+      "line": 196
     }
   },
   {
@@ -22599,7 +22631,7 @@
     ],
     "properties": [],
     "returns": {
-      "type": "Uint8Array",
+      "type": "?Uint8Array",
       "description": "null if was an error (for example, bitmap in unsupported format or unsupported format specified)"
     },
     "throws": [],
@@ -22619,7 +22651,47 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 185
+      "line": 205
+    }
+  },
+  {
+    "canonical": "D2DBitmap#HasTransparency",
+    "name": "HasTransparency",
+    "kind": "method",
+    "parent": "D2DBitmap",
+    "signature": "HasTransparency()",
+    "type": null,
+    "value": null,
+    "description": "Checks whether the current bitmap contains at least one fully or partially transparent pixel (alpha less than 255).\nAn image with an alpha channel may still be fully opaque. Unlike {@link D2DBitmap#SourceFormat SourceFormat}, this method checks the current pixel data, not the original image format.\nThe result is not cached, so subsequent calls reflect changes to the bitmap.\nThis operation may require reading bitmap data back from the GPU.\nNo pixel array is created in JavaScript. Avoid calling this method repeatedly inside {@link module:Callbacks.on_paint on_paint}.",
+    "params": [],
+    "properties": [],
+    "returns": {
+      "type": "boolean",
+      "description": "true if any pixel is not fully opaque; otherwise false."
+    },
+    "throws": [
+      {
+        "type": "Error",
+        "description": "If the required pixel data cannot be accessed."
+      }
+    ],
+    "examples": [
+      "const img = d2d.Image('D:\\\\Images\\\\cover.png');\nif (img) {\n    const preview = img.Resize(200, 200);\n    const transparent = preview.HasTransparency();\n    preview.SaveAs(transparent ? 'D:\\\\preview.png' : 'D:\\\\preview.jpg',\n        transparent ? 'image/png' : 'image/jpeg');\n}"
+    ],
+    "sourceFiles": [],
+    "readonly": false,
+    "static": false,
+    "deprecated": false,
+    "worker": true,
+    "mainThread": false,
+    "cloneable": false,
+    "transferable": false,
+    "enumType": null,
+    "enumMembers": null,
+    "legacyEnumMarkup": false,
+    "source": {
+      "file": "jsdoc/objects/d2d.js",
+      "line": 221
     }
   },
   {
@@ -22652,7 +22724,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 201
+      "line": 242
     }
   },
   {
@@ -22694,7 +22766,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 209
+      "line": 250
     }
   },
   {
@@ -22753,7 +22825,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 216
+      "line": 257
     }
   },
   {
@@ -22845,7 +22917,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 225
+      "line": 266
     }
   },
   {
@@ -22884,7 +22956,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 238
+      "line": 279
     }
   },
   {
@@ -22937,7 +23009,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 246
+      "line": 287
     }
   },
   {
@@ -22979,7 +23051,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 269
+      "line": 310
     }
   },
   {
@@ -23035,7 +23107,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 284
+      "line": 325
     }
   },
   {
@@ -23067,7 +23139,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 298
+      "line": 339
     }
   },
   {
@@ -23099,7 +23171,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 308
+      "line": 349
     }
   },
   {
@@ -23131,7 +23203,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 318
+      "line": 359
     }
   },
   {
@@ -23163,7 +23235,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 328
+      "line": 369
     }
   },
   {
@@ -23193,7 +23265,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 340
+      "line": 381
     }
   },
   {
@@ -23232,7 +23304,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 350
+      "line": 391
     }
   },
   {
@@ -23262,7 +23334,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 358
+      "line": 399
     }
   },
   {
@@ -23292,7 +23364,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 366
+      "line": 407
     }
   },
   {
@@ -23322,7 +23394,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 374
+      "line": 415
     }
   },
   {
@@ -23352,7 +23424,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 382
+      "line": 423
     }
   },
   {
@@ -23410,7 +23482,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 390
+      "line": 431
     }
   },
   {
@@ -23452,7 +23524,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 412
+      "line": 453
     }
   },
   {
@@ -23510,7 +23582,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 421
+      "line": 462
     }
   },
   {
@@ -23552,7 +23624,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 451
+      "line": 492
     }
   },
   {
@@ -23599,7 +23671,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 458
+      "line": 499
     }
   },
   {
@@ -23646,7 +23718,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 466
+      "line": 507
     }
   },
   {
@@ -23688,7 +23760,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 474
+      "line": 515
     }
   },
   {
@@ -23730,7 +23802,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 482
+      "line": 523
     }
   },
   {
@@ -23771,7 +23843,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 491
+      "line": 532
     }
   },
   {
@@ -23801,7 +23873,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 503
+      "line": 544
     }
   },
   {
@@ -23831,7 +23903,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 512
+      "line": 553
     }
   },
   {
@@ -23878,7 +23950,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 521
+      "line": 562
     }
   },
   {
@@ -23935,7 +24007,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 531
+      "line": 572
     }
   },
   {
@@ -24001,7 +24073,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 542
+      "line": 583
     }
   },
   {
@@ -24066,7 +24138,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 554
+      "line": 595
     }
   },
   {
@@ -24096,7 +24168,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 566
+      "line": 607
     }
   },
   {
@@ -24126,7 +24198,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 572
+      "line": 613
     }
   },
   {
@@ -24161,7 +24233,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 578
+      "line": 619
     }
   },
   {
@@ -24202,7 +24274,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 588
+      "line": 629
     }
   },
   {
@@ -24232,7 +24304,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 598
+      "line": 639
     }
   },
   {
@@ -24273,7 +24345,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 604
+      "line": 645
     }
   },
   {
@@ -24305,7 +24377,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 629
+      "line": 670
     }
   },
   {
@@ -24335,7 +24407,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 639
+      "line": 680
     }
   },
   {
@@ -24365,7 +24437,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 646
+      "line": 687
     }
   },
   {
@@ -24395,7 +24467,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 653
+      "line": 694
     }
   },
   {
@@ -24425,7 +24497,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 660
+      "line": 701
     }
   },
   {
@@ -24455,7 +24527,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 667
+      "line": 708
     }
   },
   {
@@ -24485,7 +24557,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 674
+      "line": 715
     }
   },
   {
@@ -24515,7 +24587,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 681
+      "line": 722
     }
   },
   {
@@ -24545,7 +24617,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 688
+      "line": 729
     }
   },
   {
@@ -24575,7 +24647,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 696
+      "line": 737
     }
   },
   {
@@ -24625,7 +24697,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 711
+      "line": 752
     }
   },
   {
@@ -24684,7 +24756,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 722
+      "line": 763
     }
   },
   {
@@ -24780,7 +24852,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 737
+      "line": 778
     }
   },
   {
@@ -24870,7 +24942,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 750
+      "line": 791
     }
   },
   {
@@ -24991,7 +25063,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 763
+      "line": 804
     }
   },
   {
@@ -25094,7 +25166,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 779
+      "line": 820
     }
   },
   {
@@ -25202,7 +25274,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 795
+      "line": 836
     }
   },
   {
@@ -25268,7 +25340,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 810
+      "line": 851
     }
   },
   {
@@ -25334,7 +25406,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 822
+      "line": 863
     }
   },
   {
@@ -25430,7 +25502,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 834
+      "line": 875
     }
   },
   {
@@ -25520,7 +25592,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 849
+      "line": 890
     }
   },
   {
@@ -25626,7 +25698,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 862
+      "line": 903
     }
   },
   {
@@ -25684,7 +25756,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 877
+      "line": 918
     }
   },
   {
@@ -25755,7 +25827,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 894
+      "line": 935
     }
   },
   {
@@ -25851,7 +25923,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 904
+      "line": 945
     }
   },
   {
@@ -25932,7 +26004,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 917
+      "line": 958
     }
   },
   {
@@ -25987,7 +26059,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 932
+      "line": 973
     }
   },
   {
@@ -26074,7 +26146,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 940
+      "line": 981
     }
   },
   {
@@ -26145,7 +26217,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 952
+      "line": 993
     }
   },
   {
@@ -26257,7 +26329,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 962
+      "line": 1003
     }
   },
   {
@@ -26369,7 +26441,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 977
+      "line": 1018
     }
   },
   {
@@ -26465,7 +26537,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 994
+      "line": 1035
     }
   },
   {
@@ -26560,7 +26632,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 1019
+      "line": 1060
     }
   },
   {
@@ -26651,7 +26723,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 1033
+      "line": 1074
     }
   },
   {
@@ -26714,7 +26786,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 1048
+      "line": 1089
     }
   },
   {
@@ -26744,7 +26816,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 1062
+      "line": 1103
     }
   },
   {
@@ -26791,7 +26863,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 1070
+      "line": 1111
     }
   },
   {
@@ -26848,7 +26920,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 1080
+      "line": 1121
     }
   },
   {
@@ -26914,7 +26986,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 1091
+      "line": 1132
     }
   },
   {
@@ -26979,7 +27051,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 1103
+      "line": 1144
     }
   },
   {
@@ -27009,7 +27081,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 1115
+      "line": 1156
     }
   },
   {
@@ -27039,7 +27111,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 1121
+      "line": 1162
     }
   },
   {
@@ -27074,7 +27146,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 1127
+      "line": 1168
     }
   },
   {
@@ -27115,7 +27187,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 1137
+      "line": 1178
     }
   },
   {
@@ -27145,7 +27217,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 1147
+      "line": 1188
     }
   },
   {
@@ -27186,7 +27258,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 1153
+      "line": 1194
     }
   },
   {
@@ -27218,7 +27290,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 1163
+      "line": 1204
     }
   },
   {
@@ -27248,7 +27320,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 1189
+      "line": 1230
     }
   },
   {
@@ -27278,7 +27350,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 1196
+      "line": 1237
     }
   },
   {
@@ -27308,7 +27380,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 1203
+      "line": 1244
     }
   },
   {
@@ -27338,7 +27410,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 1210
+      "line": 1251
     }
   },
   {
@@ -27368,7 +27440,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 1217
+      "line": 1258
     }
   },
   {
@@ -27398,7 +27470,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 1224
+      "line": 1265
     }
   },
   {
@@ -27438,7 +27510,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 1232
+      "line": 1273
     }
   },
   {
@@ -27478,7 +27550,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 1238
+      "line": 1279
     }
   },
   {
@@ -27518,7 +27590,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 1244
+      "line": 1285
     }
   },
   {
@@ -27548,7 +27620,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 1250
+      "line": 1291
     }
   },
   {
@@ -27578,7 +27650,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 1257
+      "line": 1298
     }
   },
   {
@@ -27608,7 +27680,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 1266
+      "line": 1307
     }
   },
   {
@@ -27638,7 +27710,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 1275
+      "line": 1316
     }
   },
   {
@@ -27668,7 +27740,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 1283
+      "line": 1324
     }
   },
   {
@@ -31189,6 +31261,38 @@
     }
   },
   {
+    "canonical": "GdiBitmap#SourceFormat",
+    "name": "SourceFormat",
+    "kind": "property",
+    "parent": "GdiBitmap",
+    "signature": null,
+    "type": "?string",
+    "value": "undefined",
+    "description": "Original encoded image format, as an uppercase string (e.g. \"JPEG\", \"PNG\", \"WEBP\" or \"SVG\").\nThe format is determined by the decoder, not by the file extension. This also applies to embedded album artwork.\nReturns null for bitmaps created from scratch or raw pixel data, or when the original format is unknown.\nThe original format is preserved by operations such as Clone, Resize and ApplyAlpha, as well as Worker cloning and transfer.\nSaving the bitmap does not change this property.\n\nRecognized formats: BMP, JPEG, PNG, GIF, TIFF, ICO, WEBP, SVG, WMF, EMF, WMP, DDS, HEIF, DNG, RAW and JXL.\nActual format support depends on the backend and available image decoders.",
+    "params": [],
+    "properties": [],
+    "returns": null,
+    "throws": [],
+    "examples": [
+      "const img = gdi.Image('D:\\\\Images\\\\cover.png');\nif (img) console.log(img.SourceFormat); // \"PNG\"\nconsole.log(gdi.CreateImage(100, 100).SourceFormat); // null"
+    ],
+    "sourceFiles": [],
+    "readonly": true,
+    "static": false,
+    "deprecated": false,
+    "worker": true,
+    "mainThread": false,
+    "cloneable": false,
+    "transferable": false,
+    "enumType": null,
+    "enumMembers": null,
+    "legacyEnumMarkup": false,
+    "source": {
+      "file": "jsdoc/objects/gdi.js",
+      "line": 24
+    }
+  },
+  {
     "canonical": "GdiBitmap#ApplyAlpha",
     "name": "ApplyAlpha",
     "kind": "method",
@@ -31227,7 +31331,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/gdi.js",
-      "line": 24
+      "line": 44
     }
   },
   {
@@ -31268,7 +31372,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/gdi.js",
-      "line": 31
+      "line": 51
     }
   },
   {
@@ -31334,7 +31438,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/gdi.js",
-      "line": 41
+      "line": 61
     }
   },
   {
@@ -31367,7 +31471,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/gdi.js",
-      "line": 51
+      "line": 71
     }
   },
   {
@@ -31409,7 +31513,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/gdi.js",
-      "line": 59
+      "line": 79
     }
   },
   {
@@ -31453,7 +31557,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/gdi.js",
-      "line": 71
+      "line": 91
     }
   },
   {
@@ -31506,7 +31610,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/gdi.js",
-      "line": 93
+      "line": 113
     }
   },
   {
@@ -31553,7 +31657,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/gdi.js",
-      "line": 117
+      "line": 137
     }
   },
   {
@@ -31586,7 +31690,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/gdi.js",
-      "line": 157
+      "line": 177
     }
   },
   {
@@ -31597,7 +31701,7 @@
     "signature": "GetPixelData(format)",
     "type": null,
     "value": null,
-    "description": "Extract raw pixels from bitmap as a byte array in specified pixel format",
+    "description": "Extract raw pixels from bitmap as a byte array in specified pixel format.\nIndexed and other uncommon source pixel formats are converted when necessary, without modifying the original bitmap.",
     "params": [
       {
         "type": "string",
@@ -31611,8 +31715,8 @@
     ],
     "properties": [],
     "returns": {
-      "type": "Uint8Array",
-      "description": "null if was an error (for example, bitmap in unsupported format or unsupported format specified)"
+      "type": "?Uint8Array",
+      "description": "null if the requested format is unsupported or pixel extraction or conversion fails."
     },
     "throws": [],
     "examples": [
@@ -31631,7 +31735,47 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/gdi.js",
-      "line": 165
+      "line": 185
+    }
+  },
+  {
+    "canonical": "GdiBitmap#HasTransparency",
+    "name": "HasTransparency",
+    "kind": "method",
+    "parent": "GdiBitmap",
+    "signature": "HasTransparency()",
+    "type": null,
+    "value": null,
+    "description": "Checks whether the current bitmap contains at least one fully or partially transparent pixel (alpha less than 255).\nAn image with an alpha channel may still be fully opaque. Unlike {@link GdiBitmap#SourceFormat SourceFormat}, this method checks the current pixel data, not the original image format.\nThe result is not cached, so subsequent calls reflect changes to the bitmap.\nImages without an alpha channel can be rejected without scanning their pixels.\nIndexed images are checked using the palette entries actually referenced by their pixels.\nNo pixel array is created in JavaScript. Avoid calling this method repeatedly inside {@link module:Callbacks.on_paint on_paint}.",
+    "params": [],
+    "properties": [],
+    "returns": {
+      "type": "boolean",
+      "description": "true if any pixel is not fully opaque; otherwise false."
+    },
+    "throws": [
+      {
+        "type": "Error",
+        "description": "If the required pixel data cannot be accessed."
+      }
+    ],
+    "examples": [
+      "const img = gdi.Image('D:\\\\Images\\\\cover.png');\nif (img) {\n    const preview = img.Resize(200, 200);\n    const transparent = preview.HasTransparency();\n    preview.SaveAs(transparent ? 'D:\\\\preview.png' : 'D:\\\\preview.jpg',\n        transparent ? 'image/png' : 'image/jpeg');\n}"
+    ],
+    "sourceFiles": [],
+    "readonly": false,
+    "static": false,
+    "deprecated": false,
+    "worker": true,
+    "mainThread": false,
+    "cloneable": false,
+    "transferable": false,
+    "enumType": null,
+    "enumMembers": null,
+    "legacyEnumMarkup": false,
+    "source": {
+      "file": "jsdoc/objects/gdi.js",
+      "line": 214
     }
   },
   {
@@ -31664,7 +31808,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/gdi.js",
-      "line": 193
+      "line": 236
     }
   },
   {
@@ -31703,7 +31847,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/gdi.js",
-      "line": 201
+      "line": 244
     }
   },
   {
@@ -31762,7 +31906,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/gdi.js",
-      "line": 207
+      "line": 250
     }
   },
   {
@@ -31801,7 +31945,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/gdi.js",
-      "line": 216
+      "line": 259
     }
   },
   {
@@ -31854,7 +31998,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/gdi.js",
-      "line": 224
+      "line": 267
     }
   },
   {
@@ -31896,7 +32040,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/gdi.js",
-      "line": 247
+      "line": 290
     }
   },
   {
@@ -31952,7 +32096,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/gdi.js",
-      "line": 262
+      "line": 305
     }
   },
   {
@@ -31984,7 +32128,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/gdi.js",
-      "line": 276
+      "line": 319
     }
   },
   {
@@ -32016,7 +32160,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/gdi.js",
-      "line": 286
+      "line": 329
     }
   },
   {
@@ -32048,7 +32192,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/gdi.js",
-      "line": 296
+      "line": 339
     }
   },
   {
@@ -32080,7 +32224,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/gdi.js",
-      "line": 306
+      "line": 349
     }
   },
   {
@@ -32110,7 +32254,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/gdi.js",
-      "line": 318
+      "line": 361
     }
   },
   {
@@ -32151,7 +32295,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/gdi.js",
-      "line": 328
+      "line": 371
     }
   },
   {
@@ -32181,7 +32325,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/gdi.js",
-      "line": 340
+      "line": 383
     }
   },
   {
@@ -32211,7 +32355,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/gdi.js",
-      "line": 349
+      "line": 392
     }
   },
   {
@@ -32258,7 +32402,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/gdi.js",
-      "line": 358
+      "line": 401
     }
   },
   {
@@ -32315,7 +32459,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/gdi.js",
-      "line": 368
+      "line": 411
     }
   },
   {
@@ -32381,7 +32525,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/gdi.js",
-      "line": 379
+      "line": 422
     }
   },
   {
@@ -32446,7 +32590,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/gdi.js",
-      "line": 391
+      "line": 434
     }
   },
   {
@@ -32476,7 +32620,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/gdi.js",
-      "line": 403
+      "line": 446
     }
   },
   {
@@ -32506,7 +32650,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/gdi.js",
-      "line": 409
+      "line": 452
     }
   },
   {
@@ -32541,7 +32685,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/gdi.js",
-      "line": 415
+      "line": 458
     }
   },
   {
@@ -32582,7 +32726,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/gdi.js",
-      "line": 425
+      "line": 468
     }
   },
   {
@@ -32612,7 +32756,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/gdi.js",
-      "line": 435
+      "line": 478
     }
   },
   {
@@ -32653,7 +32797,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/gdi.js",
-      "line": 441
+      "line": 484
     }
   },
   {
@@ -32683,7 +32827,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/gdi.js",
-      "line": 452
+      "line": 495
     }
   },
   {
@@ -32733,7 +32877,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/gdi.js",
-      "line": 465
+      "line": 508
     }
   },
   {
@@ -32792,7 +32936,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/gdi.js",
-      "line": 476
+      "line": 519
     }
   },
   {
@@ -32871,7 +33015,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/gdi.js",
-      "line": 491
+      "line": 534
     }
   },
   {
@@ -32992,7 +33136,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/gdi.js",
-      "line": 502
+      "line": 545
     }
   },
   {
@@ -33095,7 +33239,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/gdi.js",
-      "line": 518
+      "line": 561
     }
   },
   {
@@ -33174,7 +33318,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/gdi.js",
-      "line": 534
+      "line": 577
     }
   },
   {
@@ -33229,7 +33373,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/gdi.js",
-      "line": 545
+      "line": 588
     }
   },
   {
@@ -33284,7 +33428,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/gdi.js",
-      "line": 555
+      "line": 598
     }
   },
   {
@@ -33380,7 +33524,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/gdi.js",
-      "line": 565
+      "line": 608
     }
   },
   {
@@ -33459,7 +33603,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/gdi.js",
-      "line": 580
+      "line": 623
     }
   },
   {
@@ -33554,7 +33698,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/gdi.js",
-      "line": 591
+      "line": 634
     }
   },
   {
@@ -33612,7 +33756,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/gdi.js",
-      "line": 604
+      "line": 647
     }
   },
   {
@@ -33683,7 +33827,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/gdi.js",
-      "line": 621
+      "line": 664
     }
   },
   {
@@ -33779,7 +33923,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/gdi.js",
-      "line": 631
+      "line": 674
     }
   },
   {
@@ -33860,7 +34004,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/gdi.js",
-      "line": 647
+      "line": 690
     }
   },
   {
@@ -33915,7 +34059,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/gdi.js",
-      "line": 661
+      "line": 704
     }
   },
   {
@@ -34002,7 +34146,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/gdi.js",
-      "line": 669
+      "line": 712
     }
   },
   {
@@ -34073,7 +34217,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/gdi.js",
-      "line": 681
+      "line": 724
     }
   },
   {
@@ -34185,7 +34329,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/gdi.js",
-      "line": 691
+      "line": 734
     }
   },
   {
@@ -34288,7 +34432,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/gdi.js",
-      "line": 706
+      "line": 749
     }
   },
   {
@@ -34384,7 +34528,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/gdi.js",
-      "line": 722
+      "line": 765
     }
   },
   {
@@ -34480,7 +34624,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/gdi.js",
-      "line": 747
+      "line": 790
     }
   },
   {
@@ -34571,7 +34715,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/gdi.js",
-      "line": 762
+      "line": 805
     }
   },
   {
@@ -34634,7 +34778,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/gdi.js",
-      "line": 777
+      "line": 820
     }
   },
   {
@@ -34664,7 +34808,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/gdi.js",
-      "line": 791
+      "line": 834
     }
   },
   {
@@ -34711,7 +34855,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/gdi.js",
-      "line": 799
+      "line": 842
     }
   },
   {
@@ -34768,7 +34912,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/gdi.js",
-      "line": 809
+      "line": 852
     }
   },
   {
@@ -34834,7 +34978,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/gdi.js",
-      "line": 820
+      "line": 863
     }
   },
   {
@@ -34899,7 +35043,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/gdi.js",
-      "line": 832
+      "line": 875
     }
   },
   {
@@ -34929,7 +35073,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/gdi.js",
-      "line": 844
+      "line": 887
     }
   },
   {
@@ -34959,7 +35103,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/gdi.js",
-      "line": 850
+      "line": 893
     }
   },
   {
@@ -34994,7 +35138,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/gdi.js",
-      "line": 856
+      "line": 899
     }
   },
   {
@@ -35035,7 +35179,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/gdi.js",
-      "line": 866
+      "line": 909
     }
   },
   {
@@ -35065,7 +35209,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/gdi.js",
-      "line": 876
+      "line": 919
     }
   },
   {
@@ -35106,7 +35250,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/gdi.js",
-      "line": 882
+      "line": 925
     }
   },
   {
@@ -35138,7 +35282,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/gdi.js",
-      "line": 892
+      "line": 935
     }
   },
   {
@@ -35168,7 +35312,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/gdi.js",
-      "line": 918
+      "line": 961
     }
   },
   {
@@ -35198,7 +35342,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/gdi.js",
-      "line": 925
+      "line": 968
     }
   },
   {
@@ -35228,7 +35372,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/gdi.js",
-      "line": 932
+      "line": 975
     }
   },
   {
@@ -35258,7 +35402,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/gdi.js",
-      "line": 939
+      "line": 982
     }
   },
   {
@@ -35288,7 +35432,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/gdi.js",
-      "line": 946
+      "line": 989
     }
   },
   {
@@ -35318,7 +35462,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/gdi.js",
-      "line": 953
+      "line": 996
     }
   },
   {
@@ -35358,7 +35502,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/gdi.js",
-      "line": 961
+      "line": 1004
     }
   },
   {
@@ -35398,7 +35542,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/gdi.js",
-      "line": 967
+      "line": 1010
     }
   },
   {
@@ -35438,7 +35582,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/gdi.js",
-      "line": 973
+      "line": 1016
     }
   },
   {
@@ -35468,7 +35612,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/gdi.js",
-      "line": 979
+      "line": 1022
     }
   },
   {
@@ -35498,7 +35642,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/gdi.js",
-      "line": 986
+      "line": 1029
     }
   },
   {
@@ -35528,7 +35672,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/gdi.js",
-      "line": 995
+      "line": 1038
     }
   },
   {
@@ -35558,7 +35702,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/gdi.js",
-      "line": 1002
+      "line": 1045
     }
   },
   {
@@ -35588,7 +35732,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/gdi.js",
-      "line": 1009
+      "line": 1052
     }
   },
   {

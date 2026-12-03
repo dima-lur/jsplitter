@@ -282,6 +282,35 @@
         
     </article>
 
+    <article class="api-item" id="SourceFormat" data-kind="property" data-name="sourceformat">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-property">property</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span><span class="flag">readonly</span></div>
+                <h2><a class="anchor" href="#SourceFormat">SourceFormat</a></h2>
+            </div>
+            <div class="source-location">jsdoc/objects/d2d.js:24</div>
+        </header>
+        <pre class="signature"><code>SourceFormat: ?string</code></pre>
+        
+        <div class="description"><p>Original encoded image format, as an uppercase string (e.g. "JPEG", "PNG", "WEBP" or "SVG"). The format is determined by the decoder, not by the file extension. This also applies to embedded album artwork. Returns null for bitmaps created from scratch or raw pixel data, or when the original format is unknown. The original format is preserved by operations such as Clone, Resize and ApplyAlpha, as well as Worker cloning and transfer. Saving the bitmap does not change this property.</p>
+<p>Recognized formats: BMP, JPEG, PNG, GIF, TIFF, ICO, WEBP, SVG, WMF, EMF, WMP, DDS, HEIF, DNG, RAW and JXL. Actual format support depends on the backend and available image decoders.</p></div>
+        
+        
+        
+        
+        
+        
+        
+        <section class="member-section">
+            <h3>Example</h3>
+            <pre class="example"><code><span class="tok-keyword">const</span> img = d2d.Image(<span class="tok-string">&#39;D:\\Images\\cover.png&#39;</span>);
+<span class="tok-keyword">if</span> (img) console.log(img.SourceFormat); <span class="tok-comment">// &quot;PNG&quot;</span>
+console.log(d2d.CreateImage(<span class="tok-number">100</span>, <span class="tok-number">100</span>).SourceFormat); <span class="tok-comment">// null</span></code></pre>
+        </section>
+        
+        
+    </article>
+
     <article class="api-item" id="Width" data-kind="property" data-name="width">
         <header class="api-item-header">
             <div>
@@ -310,7 +339,7 @@
                 <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
                 <h2><a class="anchor" href="#ApplyAlpha">ApplyAlpha</a></h2>
             </div>
-            <div class="source-location">jsdoc/objects/d2d.js:24</div>
+            <div class="source-location">jsdoc/objects/d2d.js:44</div>
         </header>
         <pre class="signature"><code>ApplyAlpha(alpha)</code></pre>
         
@@ -343,7 +372,7 @@
                 <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
                 <h2><a class="anchor" href="#ApplyAlphaIndirect">ApplyAlphaIndirect</a></h2>
             </div>
-            <div class="source-location">jsdoc/objects/d2d.js:31</div>
+            <div class="source-location">jsdoc/objects/d2d.js:51</div>
         </header>
         <pre class="signature"><code>ApplyAlphaIndirect(alpha)</code></pre>
         
@@ -372,7 +401,7 @@
                 <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
                 <h2><a class="anchor" href="#ApplyMask">ApplyMask</a></h2>
             </div>
-            <div class="source-location">jsdoc/objects/d2d.js:38</div>
+            <div class="source-location">jsdoc/objects/d2d.js:58</div>
         </header>
         <pre class="signature"><code>ApplyMask(img)</code></pre>
         
@@ -405,7 +434,7 @@
                 <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
                 <h2><a class="anchor" href="#ApplyMaskNew">ApplyMaskNew</a></h2>
             </div>
-            <div class="source-location">jsdoc/objects/d2d.js:48</div>
+            <div class="source-location">jsdoc/objects/d2d.js:68</div>
         </header>
         <pre class="signature"><code>ApplyMaskNew(mask)</code></pre>
         
@@ -438,7 +467,7 @@
                 <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
                 <h2><a class="anchor" href="#Clone">Clone</a></h2>
             </div>
-            <div class="source-location">jsdoc/objects/d2d.js:58</div>
+            <div class="source-location">jsdoc/objects/d2d.js:78</div>
         </header>
         <pre class="signature"><code>Clone(x, y, w, h)</code></pre>
         
@@ -471,7 +500,7 @@
                 <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
                 <h2><a class="anchor" href="#CreateRawBitmap">CreateRawBitmap</a></h2>
             </div>
-            <div class="source-location">jsdoc/objects/d2d.js:70</div>
+            <div class="source-location">jsdoc/objects/d2d.js:90</div>
         </header>
         <pre class="signature"><code>CreateRawBitmap()</code></pre>
         
@@ -497,7 +526,7 @@
                 <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
                 <h2><a class="anchor" href="#GetColourScheme">GetColourScheme</a></h2>
             </div>
-            <div class="source-location">jsdoc/objects/d2d.js:78</div>
+            <div class="source-location">jsdoc/objects/d2d.js:98</div>
         </header>
         <pre class="signature"><code>GetColourScheme(max_count)</code></pre>
         
@@ -530,7 +559,7 @@
                 <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
                 <h2><a class="anchor" href="#GetColourSchemeJSON">GetColourSchemeJSON</a></h2>
             </div>
-            <div class="source-location">jsdoc/objects/d2d.js:90</div>
+            <div class="source-location">jsdoc/objects/d2d.js:110</div>
         </header>
         <pre class="signature"><code>GetColourSchemeJSON(max_count)</code></pre>
         
@@ -572,7 +601,7 @@ console.log(toRGB(colours[<span class="tok-number">0</span>].col)); <span class=
                 <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
                 <h2><a class="anchor" href="#GetColourSchemeJSONV2">GetColourSchemeJSONV2</a></h2>
             </div>
-            <div class="source-location">jsdoc/objects/d2d.js:112</div>
+            <div class="source-location">jsdoc/objects/d2d.js:132</div>
         </header>
         <pre class="signature"><code>GetColourSchemeJSONV2(max_count, min_chroma)</code></pre>
         
@@ -614,7 +643,7 @@ console.log(toRGB(colours[<span class="tok-number">0</span>].col)); <span class=
                 <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
                 <h2><a class="anchor" href="#GetGraphics">GetGraphics</a></h2>
             </div>
-            <div class="source-location">jsdoc/objects/d2d.js:176</div>
+            <div class="source-location">jsdoc/objects/d2d.js:196</div>
         </header>
         <pre class="signature"><code>GetGraphics()</code></pre>
         
@@ -640,7 +669,7 @@ console.log(toRGB(colours[<span class="tok-number">0</span>].col)); <span class=
                 <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
                 <h2><a class="anchor" href="#GetPixelData">GetPixelData</a></h2>
             </div>
-            <div class="source-location">jsdoc/objects/d2d.js:185</div>
+            <div class="source-location">jsdoc/objects/d2d.js:205</div>
         </header>
         <pre class="signature"><code>GetPixelData(format)</code></pre>
         
@@ -658,7 +687,7 @@ console.log(toRGB(colours[<span class="tok-number">0</span>].col)); <span class=
         
         <section class="member-section compact-section">
             <h3>Returns</h3>
-            <div><code>Uint8Array</code> — <p>null if was an error (for example, bitmap in unsupported format or unsupported format specified)</p></div>
+            <div><code>?Uint8Array</code> — <p>null if was an error (for example, bitmap in unsupported format or unsupported format specified)</p></div>
         </section>
         
         
@@ -677,7 +706,7 @@ console.log(toRGB(colours[<span class="tok-number">0</span>].col)); <span class=
                 <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
                 <h2><a class="anchor" href="#GetThemeColourSchemeJSON">GetThemeColourSchemeJSON</a></h2>
             </div>
-            <div class="source-location">jsdoc/objects/d2d.js:136</div>
+            <div class="source-location">jsdoc/objects/d2d.js:156</div>
         </header>
         <pre class="signature"><code>GetThemeColourSchemeJSON(paletteSize)</code></pre>
         
@@ -724,13 +753,53 @@ console.log(toRGB(colours[<span class="tok-number">0</span>].col)); <span class=
         </section>
     </article>
 
+    <article class="api-item" id="HasTransparency" data-kind="method" data-name="hastransparency">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
+                <h2><a class="anchor" href="#HasTransparency">HasTransparency</a></h2>
+            </div>
+            <div class="source-location">jsdoc/objects/d2d.js:221</div>
+        </header>
+        <pre class="signature"><code>HasTransparency()</code></pre>
+        
+        <div class="description"><p>Checks whether the current bitmap contains at least one fully or partially transparent pixel (alpha less than 255). An image with an alpha channel may still be fully opaque. Unlike <a href="D2DBitmap.html#SourceFormat">SourceFormat</a>, this method checks the current pixel data, not the original image format. The result is not cached, so subsequent calls reflect changes to the bitmap. This operation may require reading bitmap data back from the GPU. No pixel array is created in JavaScript. Avoid calling this method repeatedly inside <a href="module-Callbacks.html#on_paint">on_paint</a>.</p></div>
+        
+        
+        
+        
+        <section class="member-section compact-section">
+            <h3>Returns</h3>
+            <div><code>boolean</code> — <p>true if any pixel is not fully opaque; otherwise false.</p></div>
+        </section>
+        
+        <section class="member-section compact-section">
+            <h3>Throws</h3>
+            <div><code><a class="type-link" href="globals.html#Error">Error</a></code> — <p>If the required pixel data cannot be accessed.</p></div>
+        </section>
+        
+        
+        <section class="member-section">
+            <h3>Example</h3>
+            <pre class="example"><code><span class="tok-keyword">const</span> img = d2d.Image(<span class="tok-string">&#39;D:\\Images\\cover.png&#39;</span>);
+<span class="tok-keyword">if</span> (img) {
+    <span class="tok-keyword">const</span> preview = img.Resize(<span class="tok-number">200</span>, <span class="tok-number">200</span>);
+    <span class="tok-keyword">const</span> transparent = preview.HasTransparency();
+    preview.SaveAs(transparent ? <span class="tok-string">&#39;D:\\preview.png&#39;</span> : <span class="tok-string">&#39;D:\\preview.jpg&#39;</span>,
+        transparent ? <span class="tok-string">&#39;image/png&#39;</span> : <span class="tok-string">&#39;image/jpeg&#39;</span>);
+}</code></pre>
+        </section>
+        
+        
+    </article>
+
     <article class="api-item" id="InvertColours" data-kind="method" data-name="invertcolours">
         <header class="api-item-header">
             <div>
                 <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
                 <h2><a class="anchor" href="#InvertColours">InvertColours</a></h2>
             </div>
-            <div class="source-location">jsdoc/objects/d2d.js:201</div>
+            <div class="source-location">jsdoc/objects/d2d.js:242</div>
         </header>
         <pre class="signature"><code>InvertColours()</code></pre>
         
@@ -756,7 +825,7 @@ console.log(toRGB(colours[<span class="tok-number">0</span>].col)); <span class=
                 <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
                 <h2><a class="anchor" href="#ReleaseGraphics">ReleaseGraphics</a></h2>
             </div>
-            <div class="source-location">jsdoc/objects/d2d.js:209</div>
+            <div class="source-location">jsdoc/objects/d2d.js:250</div>
         </header>
         <pre class="signature"><code>ReleaseGraphics(gr)</code></pre>
         
@@ -789,7 +858,7 @@ console.log(toRGB(colours[<span class="tok-number">0</span>].col)); <span class=
                 <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
                 <h2><a class="anchor" href="#Resize">Resize</a></h2>
             </div>
-            <div class="source-location">jsdoc/objects/d2d.js:216</div>
+            <div class="source-location">jsdoc/objects/d2d.js:257</div>
         </header>
         <pre class="signature"><code>Resize(w, h, mode)</code></pre>
         
@@ -822,7 +891,7 @@ console.log(toRGB(colours[<span class="tok-number">0</span>].col)); <span class=
                 <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
                 <h2><a class="anchor" href="#ResizeIndirect">ResizeIndirect</a></h2>
             </div>
-            <div class="source-location">jsdoc/objects/d2d.js:225</div>
+            <div class="source-location">jsdoc/objects/d2d.js:266</div>
         </header>
         <pre class="signature"><code>ResizeIndirect(w, h, mode)</code></pre>
         
@@ -851,7 +920,7 @@ console.log(toRGB(colours[<span class="tok-number">0</span>].col)); <span class=
                 <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
                 <h2><a class="anchor" href="#RotateFlip">RotateFlip</a></h2>
             </div>
-            <div class="source-location">jsdoc/objects/d2d.js:238</div>
+            <div class="source-location">jsdoc/objects/d2d.js:279</div>
         </header>
         <pre class="signature"><code>RotateFlip(mode)</code></pre>
         
@@ -880,7 +949,7 @@ console.log(toRGB(colours[<span class="tok-number">0</span>].col)); <span class=
                 <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
                 <h2><a class="anchor" href="#SaveAs">SaveAs</a></h2>
             </div>
-            <div class="source-location">jsdoc/objects/d2d.js:246</div>
+            <div class="source-location">jsdoc/objects/d2d.js:287</div>
         </header>
         <pre class="signature"><code>SaveAs(path, format)</code></pre>
         
@@ -921,7 +990,7 @@ console.log(toRGB(colours[<span class="tok-number">0</span>].col)); <span class=
                 <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
                 <h2><a class="anchor" href="#StackBlur">StackBlur</a></h2>
             </div>
-            <div class="source-location">jsdoc/objects/d2d.js:269</div>
+            <div class="source-location">jsdoc/objects/d2d.js:310</div>
         </header>
         <pre class="signature"><code>StackBlur(radius)</code></pre>
         

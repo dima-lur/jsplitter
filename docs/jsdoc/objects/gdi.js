@@ -22,6 +22,26 @@ function GdiBitmap(arg) {
     this.Width = undefined;// (uint) (read)
 
     /**
+     * Original encoded image format, as an uppercase string (e.g. "JPEG", "PNG", "WEBP" or "SVG").
+     * The format is determined by the decoder, not by the file extension. This also applies to embedded album artwork.
+     * Returns null for bitmaps created from scratch or raw pixel data, or when the original format is unknown.
+     * The original format is preserved by operations such as Clone, Resize and ApplyAlpha, as well as Worker cloning and transfer.
+     * Saving the bitmap does not change this property.
+     *
+     * Recognized formats: BMP, JPEG, PNG, GIF, TIFF, ICO, WEBP, SVG, WMF, EMF, WMP, DDS, HEIF, DNG, RAW and JXL.
+     * Actual format support depends on the backend and available image decoders.
+     *
+     * @type {?string}
+     * @readonly
+     * @example
+     * const img = gdi.Image('D:\\Images\\cover.png');
+     * if (img) console.log(img.SourceFormat); // "PNG"
+     * console.log(gdi.CreateImage(100, 100).SourceFormat); // null
+     * @worker
+     */
+    this.SourceFormat = undefined;
+
+    /**
      * @param {number} alpha Valid values 0-255.
      * @return {GdiBitmap}
      * @worker
@@ -163,7 +183,8 @@ function GdiBitmap(arg) {
     this.GetGraphics = function () { };
 
     /**
-     * Extract raw pixels from bitmap as a byte array in specified pixel format
+     * Extract raw pixels from bitmap as a byte array in specified pixel format.
+     * Indexed and other uncommon source pixel formats are converted when necessary, without modifying the original bitmap.
      *
      * @param {string} [format="bgra32"] Pixel format string (default: "bgra32")
      * Supported formats:<br>
@@ -171,7 +192,7 @@ function GdiBitmap(arg) {
      *   "rgba32"  32bpp RGBA<br>
      *   "bgr24"   24bpp BGR<br>
      *   "rgb24"   24bpp RGB<br>
-     * @returns {Uint8Array} null if was an error (for example, bitmap in unsupported format or unsupported format specified)
+     * @returns {?Uint8Array} null if the requested format is unsupported or pixel extraction or conversion fails.
      * @example
      * const img = gdi.Image(`${fb.ComponentPath}\\samples\\d2d\\images\\Field.jpg`);
      * 
@@ -189,6 +210,28 @@ function GdiBitmap(arg) {
      * @worker
      */
     this.GetPixelData = function(format) { };
+
+    /**
+     * Checks whether the current bitmap contains at least one fully or partially transparent pixel (alpha less than 255).
+     * An image with an alpha channel may still be fully opaque. Unlike {@link GdiBitmap#SourceFormat SourceFormat}, this method checks the current pixel data, not the original image format.
+     * The result is not cached, so subsequent calls reflect changes to the bitmap.
+     * Images without an alpha channel can be rejected without scanning their pixels.
+     * Indexed images are checked using the palette entries actually referenced by their pixels.
+     * No pixel array is created in JavaScript. Avoid calling this method repeatedly inside {@link module:Callbacks.on_paint on_paint}.
+     *
+     * @return {boolean} true if any pixel is not fully opaque; otherwise false.
+     * @throws {Error} If the required pixel data cannot be accessed.
+     * @example
+     * const img = gdi.Image('D:\\Images\\cover.png');
+     * if (img) {
+     *     const preview = img.Resize(200, 200);
+     *     const transparent = preview.HasTransparency();
+     *     preview.SaveAs(transparent ? 'D:\\preview.png' : 'D:\\preview.jpg',
+     *         transparent ? 'image/png' : 'image/jpeg');
+     * }
+     * @worker
+     */
+    this.HasTransparency = function () { }; // (boolean)
 
     /**
      * Inverts the colours in a bitmap, to create a negative image.
