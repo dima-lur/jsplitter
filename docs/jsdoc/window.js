@@ -341,7 +341,8 @@ let window = {
 
      /**
      * Open the current panel script in the default text editor.<br>
-     * Default text editor can be changed via <b>Edit</b> button on the main tab of {@link window.ShowConfigureV2 ShowConfigureV2}.
+     * Default text editor can be changed via <b>Edit</b> button on the main tab of {@link window.ShowConfigureV2 ShowConfigureV2}.<br>
+     * For development and editing inside a {@link ScriptDialog}, see its reduced panel menu (Shift+Win+right-click).
      */
     EditScript: function () { },
 
@@ -482,7 +483,8 @@ let window = {
     NotifyOthers: function (name, info) { }, // (void)
 
     /**
-     * Reloads panel.
+     * Reloads panel.<br>
+     * In a {@link ScriptDialog}, a script-requested reload closes the dialog. To reload the child script without closing the dialog, use Reload or Apply in the development menu/editor (Shift+Win+right-click).
      * @param {boolean=} [clear_properties=false] If true, all panel properties will be cleared before reload
      */
     Reload: function (clear_properties) { }, // (void)
@@ -562,6 +564,7 @@ let window = {
      * Property will be removed, if val is undefined or null.<br>
      * <br>
      * Property values are saved per panel instance and are remembered between foobar2000 restarts.<br>
+     * Exception: properties in a {@link ScriptDialog} belong to its temporary panel configuration. They survive development reloads but are discarded when the dialog closes and are not saved automatically between sessions.<br>
      * <br>
      * Note: leading and trailing whitespace are removed from property name.
      *
