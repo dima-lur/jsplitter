@@ -30,6 +30,9 @@
     </div><div class="nav-page-tree" data-nav-root="gdi">
         <a class="nav-link nav-page-link" href="gdi.html">gdi</a>
         <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="net">
+        <a class="nav-link nav-page-link" href="net.html">net</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="performance">
         <a class="nav-link nav-page-link" href="performance.html">performance</a>
         <div class="nav-page-members" data-nav-members hidden></div>
@@ -168,6 +171,9 @@
     </div><div class="nav-page-tree" data-nav-root="MessageEvent">
         <a class="nav-link nav-page-link" href="MessageEvent.html">MessageEvent</a>
         <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="NetworkTask">
+        <a class="nav-link nav-page-link" href="NetworkTask.html">NetworkTask</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="PanelObject">
         <a class="nav-link nav-page-link" href="PanelObject.html">PanelObject</a>
         <div class="nav-page-members" data-nav-members hidden></div>
@@ -282,7 +288,7 @@
 <p>The directory names <b>jsplitter_fb2k</b> and <b>jsplitter_fb2k_profile</b> are also set as Windows environment variables in the foobar2000 process. Their values are the same paths as the Title Formatting fields. Child processes inherit them when they inherit foobar2000's environment. The system-wide and user environment are not modified.</p>
 <p>A path input field can expand <b>%jsplitter_fb2k%</b> or <b>%jsplitter_fb2k_profile%</b> if its component supports the corresponding Title Formatting or environment-variable expansion. Registration does not make every text field perform expansion automatically.</p>
 <h2 id="relative-paths-inside-scripts">Relative paths inside scripts <a class="section-permalink" href="#relative-paths-inside-scripts" title="Copy section link" aria-label="Copy link to Relative paths inside scripts"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
-<p>Supported file and image methods resolve relative paths as described in <a href="utils.html#ReadTextFile">utils.ReadTextFile</a>. To obtain the main script's own full path for custom path handling or external tools, use the <a href="globals.html#Path">Path</a> property of <a href="window.html#ScriptInfo">window.ScriptInfo</a>. Directory fields identify foobar2000 directories, not the main script's directory.</p></div>
+<p>Supported file and image methods resolve relative paths as described in <a href="utils.html#ReadTextFile">utils.ReadTextFile</a>. To obtain the main script's own full path for custom path handling or external tools, use the <a href="globals.html#ScriptInfo.Path">Path</a> property of <a href="window.html#ScriptInfo">window.ScriptInfo</a>. Directory fields identify foobar2000 directories, not the main script's directory.</p></div>
         
         
         

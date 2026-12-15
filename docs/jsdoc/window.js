@@ -134,6 +134,8 @@ let window = {
     IsTransparent: undefined, // (boolean) (read)
 
     /**
+     * Effective visibility of the panel, including its parent windows. Minimizing the main window alone does not change this state.
+     * See {@link module:Callbacks.on_visibility_changed on_visibility_changed} for visibility changes.
      * @type {boolean}
      * @readonly
      */

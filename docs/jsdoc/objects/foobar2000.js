@@ -292,6 +292,8 @@ function FbMetadbHandleList(arg) {
     this.Add = function (handle) { }; // (uint)
 
     /**
+     * Appends the items from the supplied list. The list may be appended to itself; the original items are appended once.
+     *
      * @param {FbMetadbHandleList} handle_list
      *
      * @example
@@ -436,6 +438,7 @@ function FbMetadbHandleList(arg) {
     /**
      * Provides all the information viewable on the Details tab in the main Properties dialog. This can be technical/location info as well as database fields from 3rd party components if present.<br>
      * This returns a JSON object in string form so you need to use JSON.parse on the result.<br>
+     * When called from a Worker, property providers that require the main thread are invoked there; thread-safe providers run in the Worker. The call is synchronous from the script's perspective.
      *
      * @return {string}
      *
@@ -459,6 +462,8 @@ function FbMetadbHandleList(arg) {
     this.Insert = function (index, handle) { }; // (void)
 
     /**
+     * Inserts the items from the supplied list. Self-insertion is supported: the source items are taken from the list before insertion.
+     *
      * @param {number} index
      * @param {FbMetadbHandleList} handle_list
      * @worker
@@ -466,7 +471,7 @@ function FbMetadbHandleList(arg) {
     this.InsertRange = function (index, handle_list) { }; // (void)
 
     /**
-     * Note: sort with {@link FbMetadbHandleList#Sort Sort} before using.
+     * Both the current list and the argument must be sorted with {@link FbMetadbHandleList#Sort Sort} before calling this method. An unsorted input causes a JavaScript exception; the current list is left unchanged.
      *
      * @param {FbMetadbHandleList} handle_list Sorted handle list.
      *
@@ -485,7 +490,7 @@ function FbMetadbHandleList(arg) {
     this.MakeDifference = function (handle_list) { }; // (void)
 
     /**
-     * Note: sort with {@link FbMetadbHandleList#Sort Sort} before using.
+     * Both the current list and the argument must be sorted with {@link FbMetadbHandleList#Sort Sort} before calling this method. An unsorted input causes a JavaScript exception; the current list is left unchanged.
      *
      * @param {FbMetadbHandleList} handle_list Sorted handle list.
      *
@@ -503,7 +508,7 @@ function FbMetadbHandleList(arg) {
     this.MakeIntersection = function (handle_list) { }; // (void)
 
     /**
-     * Note: sort with {@link FbMetadbHandleList#Sort Sort} before using.
+     * Both the current list and the argument must be sorted with {@link FbMetadbHandleList#Sort Sort} before calling this method. An unsorted input causes a JavaScript exception; the current list is left unchanged.
      *
      * @param {FbMetadbHandleList} handle_list Sorted handle list.
      *
@@ -551,6 +556,8 @@ function FbMetadbHandleList(arg) {
     this.OrderByPath = function () { }; // (void)
 
     /**
+     * Sorts the list in place by Media Library-relative paths, preserving all handles and their multiplicities.
+     *
      * @method
      * @worker
      * @mainthread
@@ -604,6 +611,8 @@ function FbMetadbHandleList(arg) {
     this.RemoveById = function (idx) { }; // (void)
 
     /**
+     * Removes up to num items starting at the zero-based index from. If from is outside the list or num is zero, nothing is removed. If num exceeds the remaining item count, the range is truncated at the end of the list.
+     *
      * @param {number} from
      * @param {number} num
      *

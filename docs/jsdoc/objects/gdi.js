@@ -640,7 +640,7 @@ function GdiGraphics() {
      *
      * @param {*} colour_or_brush colour ARGB or {@link GdiBrush} object
      * @param {number} line_width
-     * @param {Array<number>} points array of connected points [x1, y1, x2, y2, ...]
+     * @param {Array<number>} points Flat array of numeric coordinate pairs [x1, y1, x2, y2, ...]. The array length must be even; do not pass nested arrays such as [[x1, y1], [x2, y2]].
      * @worker
      */
     this.DrawLines = function (colour_or_brush, line_width, points) { };
@@ -650,7 +650,7 @@ function GdiGraphics() {
      * 
      * @param {*} colour_or_brush colour ARGB or {@link GdiBrush} object
      * @param {number} line_width
-     * @param {Array<number>} points array of connected points [x1, y1, x2, y2, ...]
+     * @param {Array<number>} points Flat array of numeric coordinate pairs [x1, y1, x2, y2, ...]. The array length must be even; do not pass nested arrays such as [[x1, y1], [x2, y2]].
      * @worker
      */
     this.DrawPolygon = function (colour_or_brush, line_width, points) { }; // (void)
@@ -698,15 +698,14 @@ function GdiGraphics() {
      * @param {string} str
      * @param {GdiFont} font
      * @param {number} max_width
-     * @return {Array<Array>}
-     *    index | meaning <br>
-     *    [0] text line 1 <br>
-     *    [1] width of text line 1 (in pixel) <br>
-     *    [2] text line 2 <br>
-     *    [3] width of text line 2 (in pixel) <br>
-     *    ... <br>
-     *    [2n + 2] text line n <br>
-     *    [2n + 3] width of text line n (px)
+     * @return {Array<(string|number)>} A flat array of alternating line text and measured width in pixels: [text1, width1, text2, width2, ...]. For the nth line (1-based), text is at index 2 * (n - 1) and width at index 2 * (n - 1) + 1.
+     * @example
+     * const lines = gr.EstimateLineWrap("Some text to wrap", font, 150);
+     * for (let i = 0; i < lines.length; i += 2) {
+     *     const text = lines[i];
+     *     const width = lines[i + 1];
+     *     console.log(text, width);
+     * }
      * @worker
      */
     this.EstimateLineWrap = function (str, font, max_width) { }; // (Array)
@@ -754,7 +753,10 @@ function GdiGraphics() {
     /**
      * @param {*} colour_or_brush colour ARGB or {@link GdiBrush} object
      * @param {number} fillmode 0 alternate, 1 winding.
-     * @param {Array<Array<number>>} points
+     * @param {Array<number>} points Flat array of numeric coordinate pairs [x1, y1, x2, y2, ...]. The array length must be even; do not pass nested arrays such as [[x1, y1], [x2, y2]].
+     * @example
+     * const points = [10, 10, 100, 10, 55, 80];
+     * gr.FillPolygon(0xFF336699, 0, points);
      * @worker
      */
     this.FillPolygon = function (colour_or_brush, fillmode, points) { }; // (void)

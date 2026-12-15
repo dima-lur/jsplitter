@@ -30,6 +30,9 @@
     </div><div class="nav-page-tree" data-nav-root="gdi">
         <a class="nav-link nav-page-link" href="gdi.html">gdi</a>
         <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="net">
+        <a class="nav-link nav-page-link" href="net.html">net</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="performance">
         <a class="nav-link nav-page-link" href="performance.html">performance</a>
         <div class="nav-page-members" data-nav-members hidden></div>
@@ -167,6 +170,9 @@
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="MessageEvent">
         <a class="nav-link nav-page-link" href="MessageEvent.html">MessageEvent</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="NetworkTask">
+        <a class="nav-link nav-page-link" href="NetworkTask.html">NetworkTask</a>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="PanelObject">
         <a class="nav-link nav-page-link" href="PanelObject.html">PanelObject</a>
@@ -497,7 +503,7 @@ worker.postMessage(
 <p><a href="MainMenuManager.html#MainMenuManager">MainMenuManager</a> and <a href="ContextMenuManager.html#ContextMenuManager">ContextMenuManager</a> are additionally panel-only because their factories are not exposed in Workers.</p>
 </details>
 <h2 id="panel-realm-versus-worker-realm">Panel realm versus Worker realm <a class="section-permalink" href="#panel-realm-versus-worker-realm" title="Copy section link" aria-label="Copy link to Panel realm versus Worker realm"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
-<p>A Worker is not another panel. It has no panel HWND, no <a href="window.html#window">window</a> object, no panel graphics render target, and no panel UI/input callbacks such as <a href="module-Callbacks.html#on_paint">on_paint</a>, <a href="module-Callbacks.html#on_key_down">on_key_down</a> or <a href="module-Callbacks.html#on_mouse_move">on_mouse_move</a>. This does not mean Worker code has no callbacks at all: message/event handlers and completion callbacks belonging to Worker-capable asynchronous host APIs remain available where documented. A Worker has its own <a href="fb.html#fb">fb</a>, <a href="plman.html#plman">plman</a>, <a href="utils.html#utils">utils</a>, <a href="gdi.html#gdi">gdi</a>, <a href="console.html#console">console</a> and <a href="performance.html#performance">performance</a> namespace objects. When Direct2D is initialized before the Worker is created, <a href="d2d.html#d2d">d2d</a> is available as well. These APIs are exposed in the Worker realm, but this does not mean that every operation runs on the Worker thread: methods marked <strong>MAIN THREAD</strong> cross to the main thread internally but, for example, GDI and Direct2D resources can be created and used by the Worker for offscreen rendering in its own thread.</p>
+<p>A Worker is not another panel. It has no panel HWND, no <a href="window.html#window">window</a> object, no panel graphics render target, and no panel UI/input callbacks such as <a href="module-Callbacks.html#on_paint">on_paint</a>, <a href="module-Callbacks.html#on_key_down">on_key_down</a> or <a href="module-Callbacks.html#on_mouse_move">on_mouse_move</a>. This does not mean Worker code has no callbacks at all: message/event handlers and completion callbacks belonging to Worker-capable asynchronous host APIs remain available where documented. A Worker has its own <a href="fb.html#fb">fb</a>, <a href="plman.html#plman">plman</a>, <a href="utils.html#utils">utils</a>, <a href="net.html#net">net</a>, <a href="gdi.html#gdi">gdi</a>, <a href="console.html#console">console</a> and <a href="performance.html#performance">performance</a> namespace objects. When Direct2D is initialized before the Worker is created, <a href="d2d.html#d2d">d2d</a> is available as well. These APIs are exposed in the Worker realm, but this does not mean that every operation runs on the Worker thread: methods marked <strong>MAIN THREAD</strong> cross to the main thread internally but, for example, GDI and Direct2D resources can be created and used by the Worker for offscreen rendering in its own thread.</p>
 <p>The Worker environment implements the JSplitter subset of familiar Worker primitives: <a href="EventTarget.html#EventTarget">EventTarget</a>, <a href="Event.html#Event">Event</a>, <a href="MessageEvent.html#MessageEvent">MessageEvent</a>, <a href="ErrorEvent.html#ErrorEvent">ErrorEvent</a>, <a href="PromiseRejectionEvent.html#PromiseRejectionEvent">PromiseRejectionEvent</a>, <a href="WorkerGlobalScope.html#WorkerGlobalScope">WorkerGlobalScope</a>, timers and promises. The local JSplitter interface pages describe the supported surface and behaviour.</p>
 <h2 id="worker-api-coverage">Worker API coverage <a class="section-permalink" href="#worker-api-coverage" title="Copy section link" aria-label="Copy link to Worker API coverage"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
 <p>Most useful non-UI JSplitter API is available inside a Worker. Namespaces marked <b>mostly available</b> below expose the large majority of their normal surface; the relatively small set of exclusions is listed separately in <b>APIs intentionally unavailable in Workers</b>.</p>
@@ -506,6 +512,7 @@ worker.postMessage(
 <li><a href="fb.html#fb">fb</a> — <b>mostly available</b>. Playback, library/selection data, title formatting, DSP/output state and most non-modal host operations are exposed.</li>
 <li><a href="plman.html#plman">plman</a> — <b>mostly available</b>. Playlist manipulation, playback queue, sorting, undo/redo and the playlist recycler are exposed.</li>
 <li><a href="utils.html#utils">utils</a> — <b>mostly available</b>. Filesystem, hashing, text/binary/INI, package/system information, HTML parsing, drives, image/album-art loading, process, HTTP and download helpers are exposed.</li>
+<li><a href="net.html#net">net</a> — <b>fully available</b>. Asynchronous HTTP requests and file downloads, including <a href="NetworkTask.html#NetworkTask">NetworkTask</a> cancellation and progress. Tasks belong to the Worker that creates them and are cancelled on termination; send ordinary response data, not the task object, through messages.</li>
 <li><a href="gdi.html#gdi">gdi</a> — <b>fully available</b> as a <a href="window.html#DrawMode">DrawMode</a>-aware Worker namespace. In GDI mode its factories create GDI+ resources; when the Worker is created from a Direct2D panel, the same <b>gdi.*</b> factories route to the Worker Direct2D backend and create the corresponding D2D resources.</li>
 <li><a href="d2d.html#d2d">d2d</a> — <b>fully available</b> as a Worker namespace when Direct2D is initialized before Worker creation, including effects, <a href="d2d.html#CompileAsync">asynchronous HLSL compilation</a> and Worker-local offscreen rendering. <a href="d2d.html#CompileAsync">d2d.CompileAsync</a> returns a Promise of <a href="D2DCompileInfo.html#D2DCompileInfo">D2DCompileInfo</a>; the resulting DXBC bytes can be sent to the panel. Compiler errors resolve in <a href="D2DCompileInfo.html#Error">D2DCompileInfo.Error</a>, rather than rejecting the Promise. Set <a href="window.html#DrawMode">window.DrawMode</a> to <b>1</b> in the panel <b>before</b> creating a Worker that needs Direct2D.</li>
 <li><a href="console.html#console">console</a> — <b>fully available</b> inside a Worker.</li>
@@ -818,7 +825,7 @@ worker.onmessage = <span class="tok-keyword">function</span> (event) {
                 <div class="eyebrow"><span class="kind kind-property">property</span></div>
                 <h2><a class="anchor" href="#onerror">onerror</a></h2>
             </div>
-            <div class="source-location">jsdoc/worker.js:750</div>
+            <div class="source-location">jsdoc/worker.js:751</div>
         </header>
         <pre class="signature"><code>onerror: ?<a class="type-link" href="globals.html#WorkerErrorCallback">WorkerErrorCallback</a> = null</code></pre>
         
@@ -840,7 +847,7 @@ worker.onmessage = <span class="tok-keyword">function</span> (event) {
                 <div class="eyebrow"><span class="kind kind-property">property</span></div>
                 <h2><a class="anchor" href="#onmessage">onmessage</a></h2>
             </div>
-            <div class="source-location">jsdoc/worker.js:743</div>
+            <div class="source-location">jsdoc/worker.js:744</div>
         </header>
         <pre class="signature"><code>onmessage: ?<a class="type-link" href="globals.html#WorkerMessageCallback">WorkerMessageCallback</a> = null</code></pre>
         
@@ -862,7 +869,7 @@ worker.onmessage = <span class="tok-keyword">function</span> (event) {
                 <div class="eyebrow"><span class="kind kind-property">property</span></div>
                 <h2><a class="anchor" href="#onmessageerror">onmessageerror</a></h2>
             </div>
-            <div class="source-location">jsdoc/worker.js:759</div>
+            <div class="source-location">jsdoc/worker.js:760</div>
         </header>
         <pre class="signature"><code>onmessageerror: ?<a class="type-link" href="globals.html#WorkerMessageCallback">WorkerMessageCallback</a> = null</code></pre>
         
@@ -884,7 +891,7 @@ worker.onmessage = <span class="tok-keyword">function</span> (event) {
                 <div class="eyebrow"><span class="kind kind-method">method</span></div>
                 <h2><a class="anchor" href="#postMessage">postMessage</a></h2>
             </div>
-            <div class="source-location">jsdoc/worker.js:767</div>
+            <div class="source-location">jsdoc/worker.js:768</div>
         </header>
         <pre class="signature"><code>postMessage(data, transfer)</code></pre>
         
@@ -917,7 +924,7 @@ worker.onmessage = <span class="tok-keyword">function</span> (event) {
                 <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag">static</span></div>
                 <h2><a class="anchor" href="#RunAsync">RunAsync</a></h2>
             </div>
-            <div class="source-location">jsdoc/worker.js:717</div>
+            <div class="source-location">jsdoc/worker.js:718</div>
         </header>
         <pre class="signature"><code>RunAsync(callback, ...args)</code></pre>
         
@@ -969,7 +976,7 @@ console.log(result); <span class="tok-comment">// 22</span></code></pre>
                 <div class="eyebrow"><span class="kind kind-method">method</span></div>
                 <h2><a class="anchor" href="#terminate">terminate</a></h2>
             </div>
-            <div class="source-location">jsdoc/worker.js:776</div>
+            <div class="source-location">jsdoc/worker.js:777</div>
         </header>
         <pre class="signature"><code>terminate()</code></pre>
         

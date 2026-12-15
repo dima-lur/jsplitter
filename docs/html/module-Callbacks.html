@@ -30,6 +30,9 @@
     </div><div class="nav-page-tree" data-nav-root="gdi">
         <a class="nav-link nav-page-link" href="gdi.html">gdi</a>
         <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="net">
+        <a class="nav-link nav-page-link" href="net.html">net</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="performance">
         <a class="nav-link nav-page-link" href="performance.html">performance</a>
         <div class="nav-page-members" data-nav-members hidden></div>
@@ -168,6 +171,9 @@
     </div><div class="nav-page-tree" data-nav-root="MessageEvent">
         <a class="nav-link nav-page-link" href="MessageEvent.html">MessageEvent</a>
         <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="NetworkTask">
+        <a class="nav-link nav-page-link" href="NetworkTask.html">NetworkTask</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="PanelObject">
         <a class="nav-link nav-page-link" href="PanelObject.html">PanelObject</a>
         <div class="nav-page-members" data-nav-members hidden></div>
@@ -291,7 +297,7 @@
                 <div class="eyebrow"><span class="kind kind-function">function</span></div>
                 <h2><a class="anchor" href="#on_button_click">on_button_click</a></h2>
             </div>
-            <div class="source-location">Callbacks.js:653</div>
+            <div class="source-location">Callbacks.js:664</div>
         </header>
         <pre class="signature"><code>on_button_click(id)</code></pre>
         
@@ -422,7 +428,7 @@
                 <div class="eyebrow"><span class="kind kind-function">function</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
                 <h2><a class="anchor" href="#on_download_file_done">on_download_file_done</a></h2>
             </div>
-            <div class="source-location">Callbacks.js:686</div>
+            <div class="source-location">Callbacks.js:697</div>
         </header>
         <pre class="signature"><code>on_download_file_done(path, success, error_text)</code></pre>
         
@@ -678,7 +684,7 @@
                 <div class="eyebrow"><span class="kind kind-function">function</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
                 <h2><a class="anchor" href="#on_get_folder_size_done">on_get_folder_size_done</a></h2>
             </div>
-            <div class="source-location">Callbacks.js:761</div>
+            <div class="source-location">Callbacks.js:772</div>
         </header>
         <pre class="signature"><code>on_get_folder_size_done(task_id, success, size, error_text)</code></pre>
         
@@ -707,7 +713,7 @@
                 <div class="eyebrow"><span class="kind kind-function">function</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
                 <h2><a class="anchor" href="#on_http_request_done">on_http_request_done</a></h2>
             </div>
-            <div class="source-location">Callbacks.js:719</div>
+            <div class="source-location">Callbacks.js:730</div>
         </header>
         <pre class="signature"><code>on_http_request_done(task_id, success, response_text, status, response_headers)</code></pre>
         
@@ -1053,7 +1059,7 @@
                 <div class="eyebrow"><span class="kind kind-function">function</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
                 <h2><a class="anchor" href="#on_locations_added">on_locations_added</a></h2>
             </div>
-            <div class="source-location">Callbacks.js:697</div>
+            <div class="source-location">Callbacks.js:708</div>
         </header>
         <pre class="signature"><code>on_locations_added(task_id, handles)</code></pre>
         
@@ -1650,7 +1656,7 @@
                 <div class="eyebrow"><span class="kind kind-function">function</span></div>
                 <h2><a class="anchor" href="#on_panel_mouse_enter">on_panel_mouse_enter</a></h2>
             </div>
-            <div class="source-location">Callbacks.js:659</div>
+            <div class="source-location">Callbacks.js:670</div>
         </header>
         <pre class="signature"><code>on_panel_mouse_enter(name)</code></pre>
         
@@ -1679,7 +1685,7 @@
                 <div class="eyebrow"><span class="kind kind-function">function</span></div>
                 <h2><a class="anchor" href="#on_panel_mouse_leave">on_panel_mouse_leave</a></h2>
             </div>
-            <div class="source-location">Callbacks.js:678</div>
+            <div class="source-location">Callbacks.js:689</div>
         </header>
         <pre class="signature"><code>on_panel_mouse_leave(name)</code></pre>
         
@@ -1708,7 +1714,7 @@
                 <div class="eyebrow"><span class="kind kind-function">function</span></div>
                 <h2><a class="anchor" href="#on_panel_mouse_move">on_panel_mouse_move</a></h2>
             </div>
-            <div class="source-location">Callbacks.js:667</div>
+            <div class="source-location">Callbacks.js:678</div>
         </header>
         <pre class="signature"><code>on_panel_mouse_move(name, x, y, mask)</code></pre>
         
@@ -2311,7 +2317,7 @@
                 <div class="eyebrow"><span class="kind kind-function">function</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
                 <h2><a class="anchor" href="#on_run_cmd_async_done">on_run_cmd_async_done</a></h2>
             </div>
-            <div class="source-location">Callbacks.js:740</div>
+            <div class="source-location">Callbacks.js:751</div>
         </header>
         <pre class="signature"><code>on_run_cmd_async_done(task_id, success, exit_code, stdout, stderr)</code></pre>
         
@@ -2407,13 +2413,42 @@
         
     </article>
 
+    <article class="api-item" id="on_visibility_changed" data-kind="function" data-name="on_visibility_changed">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-function">function</span></div>
+                <h2><a class="anchor" href="#on_visibility_changed">on_visibility_changed</a></h2>
+            </div>
+            <div class="source-location">Callbacks.js:647</div>
+        </header>
+        <pre class="signature"><code>on_visibility_changed(is_visible)</code></pre>
+        
+        <div class="description"><p>Called when effective panel visibility changes, including visibility changes of parent windows. The argument matches <a href="window.html#IsVisible">window.IsVisible</a>. Minimizing the main window alone does not change this state. Read <a href="window.html#IsVisible">window.IsVisible</a> to obtain initial visibility; this callback reports subsequent changes only. Rapid visibility changes may be coalesced.</p></div>
+        
+        <section class="member-section">
+            <h3>Parameters</h3>
+            <div class="table-wrap"><table class="params-table">
+                <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+                <tbody><tr><td><code>is_visible</code></td><td><code>boolean</code></td><td></td></tr></tbody>
+            </table></div>
+        </section>
+        
+        
+        
+        
+        
+        
+        
+        
+    </article>
+
     <article class="api-item" id="on_volume_change" data-kind="function" data-name="on_volume_change">
         <header class="api-item-header">
             <div>
                 <div class="eyebrow"><span class="kind kind-function">function</span></div>
                 <h2><a class="anchor" href="#on_volume_change">on_volume_change</a></h2>
             </div>
-            <div class="source-location">Callbacks.js:647</div>
+            <div class="source-location">Callbacks.js:658</div>
         </header>
         <pre class="signature"><code>on_volume_change(val)</code></pre>
         
@@ -2442,7 +2477,7 @@
                 <div class="eyebrow"><span class="kind kind-function">function</span></div>
                 <h2><a class="anchor" href="#PerformanceObserverCallback">PerformanceObserverCallback</a></h2>
             </div>
-            <div class="source-location">Callbacks.js:732</div>
+            <div class="source-location">Callbacks.js:743</div>
         </header>
         <pre class="signature"><code>PerformanceObserverCallback(entries, observer)</code></pre>
         

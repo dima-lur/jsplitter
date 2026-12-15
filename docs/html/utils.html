@@ -30,6 +30,9 @@
     </div><div class="nav-page-tree" data-nav-root="gdi">
         <a class="nav-link nav-page-link" href="gdi.html">gdi</a>
         <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="net">
+        <a class="nav-link nav-page-link" href="net.html">net</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="performance">
         <a class="nav-link nav-page-link" href="performance.html">performance</a>
         <div class="nav-page-members" data-nav-members hidden></div>
@@ -167,6 +170,9 @@
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="MessageEvent">
         <a class="nav-link nav-page-link" href="MessageEvent.html">MessageEvent</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="NetworkTask">
+        <a class="nav-link nav-page-link" href="NetworkTask.html">NetworkTask</a>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="PanelObject">
         <a class="nav-link nav-page-link" href="PanelObject.html">PanelObject</a>
@@ -767,16 +773,16 @@ utils.CheckFont(<span class="tok-string">&#39;Arial&#39;</span>, <span class="to
             </div>
             <div class="source-location">jsdoc/utils.js:267</div>
         </header>
-        <pre class="signature"><code>DownloadFileAsync(url, path)</code></pre>
+        <pre class="signature"><code>DownloadFileAsync(url, path, user_agent_or_headers)</code></pre>
         
-        <div class="description"><p>Downloads file from specified URL to save file path. Result of asyncronous operation can be found in callback <a href="module-Callbacks.html#on_download_file_done">on_download_file_done</a></p>
+        <div class="description"><p>Downloads file from specified URL to save file path.<br> For new scripts, see <a href="net.html#DownloadAsync">net.DownloadAsync</a> for Promise results, progress and cancellation. Result of asynchronous operation can be found in callback <a href="module-Callbacks.html#on_download_file_done">on_download_file_done</a></p>
 <p>Relative filesystem paths are resolved as described in <a href="utils.html#ReadTextFile">ReadTextFile</a>.</p></div>
         
         <section class="member-section">
             <h3>Parameters</h3>
             <div class="table-wrap"><table class="params-table">
                 <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
-                <tbody><tr><td><code>url</code></td><td><code>string</code></td><td><p>File URL</p></td></tr><tr><td><code>path</code></td><td><code>string</code></td><td><p>Save file path</p></td></tr></tbody>
+                <tbody><tr><td><code>url</code></td><td><code>string</code></td><td><p>File URL</p></td></tr><tr><td><code>path</code></td><td><code>string</code></td><td><p>Save file path</p></td></tr><tr><td><code>user_agent_or_headers = &quot;&quot;</code><span class="mini-flag">optional</span></td><td><code>(string|boolean)</code></td><td><p>User-Agent string or a stringified JSON object containing HTTP request headers, as in <a href="utils.html#HTTPRequestAsync">HTTPRequestAsync</a>. The existing default User-Agent is used when no custom User-Agent is supplied. Legacy boolean arguments (true or false) are accepted and ignored for backward compatibility.</p></td></tr></tbody>
             </table></div>
         </section>
         
@@ -807,7 +813,7 @@ utils.CheckFont(<span class="tok-string">&#39;Arial&#39;</span>, <span class="to
                 <div class="eyebrow"><span class="kind kind-method">method</span></div>
                 <h2><a class="anchor" href="#EditTextFile">EditTextFile</a></h2>
             </div>
-            <div class="source-location">jsdoc/utils.js:320</div>
+            <div class="source-location">jsdoc/utils.js:323</div>
         </header>
         <pre class="signature"><code>EditTextFile(path)</code></pre>
         
@@ -841,7 +847,7 @@ utils.CheckFont(<span class="tok-string">&#39;Arial&#39;</span>, <span class="to
                 <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
                 <h2><a class="anchor" href="#FileExists">FileExists</a></h2>
             </div>
-            <div class="source-location">jsdoc/utils.js:331</div>
+            <div class="source-location">jsdoc/utils.js:334</div>
         </header>
         <pre class="signature"><code>FileExists(path)</code></pre>
         
@@ -874,7 +880,7 @@ utils.CheckFont(<span class="tok-string">&#39;Arial&#39;</span>, <span class="to
                 <div class="eyebrow"><span class="kind kind-method">method</span></div>
                 <h2><a class="anchor" href="#FilePicker">FilePicker</a></h2>
             </div>
-            <div class="source-location">jsdoc/utils.js:340</div>
+            <div class="source-location">jsdoc/utils.js:343</div>
         </header>
         <pre class="signature"><code>FilePicker(title, default_path, filter, mode, window_id)</code></pre>
         
@@ -912,7 +918,7 @@ utils.CheckFont(<span class="tok-string">&#39;Arial&#39;</span>, <span class="to
                 <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span><span class="flag deprecated">deprecated</span></div>
                 <h2><a class="anchor" href="#FileTest">FileTest</a></h2>
             </div>
-            <div class="source-location">jsdoc/utils.js:355</div>
+            <div class="source-location">jsdoc/utils.js:358</div>
         </header>
         <pre class="signature"><code>FileTest(path, mode)</code></pre>
         <div class="notice notice-deprecated"><b>Deprecated.</b></div>
@@ -957,7 +963,7 @@ utils.CheckFont(<span class="tok-string">&#39;Arial&#39;</span>, <span class="to
                 <div class="eyebrow"><span class="kind kind-method">method</span></div>
                 <h2><a class="anchor" href="#FolderPicker">FolderPicker</a></h2>
             </div>
-            <div class="source-location">jsdoc/utils.js:385</div>
+            <div class="source-location">jsdoc/utils.js:388</div>
         </header>
         <pre class="signature"><code>FolderPicker(title, default_path, window_id)</code></pre>
         
@@ -995,7 +1001,7 @@ utils.CheckFont(<span class="tok-string">&#39;Arial&#39;</span>, <span class="to
                 <div class="eyebrow"><span class="kind kind-method">method</span></div>
                 <h2><a class="anchor" href="#FontPicker">FontPicker</a></h2>
             </div>
-            <div class="source-location">jsdoc/utils.js:398</div>
+            <div class="source-location">jsdoc/utils.js:401</div>
         </header>
         <pre class="signature"><code>FontPicker(default_font, window_id)</code></pre>
         
@@ -1036,7 +1042,7 @@ utils.CheckFont(<span class="tok-string">&#39;Arial&#39;</span>, <span class="to
                 <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
                 <h2><a class="anchor" href="#FormatDuration">FormatDuration</a></h2>
             </div>
-            <div class="source-location">jsdoc/utils.js:410</div>
+            <div class="source-location">jsdoc/utils.js:413</div>
         </header>
         <pre class="signature"><code>FormatDuration(seconds)</code></pre>
         
@@ -1073,7 +1079,7 @@ utils.CheckFont(<span class="tok-string">&#39;Arial&#39;</span>, <span class="to
                 <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
                 <h2><a class="anchor" href="#FormatFileSize">FormatFileSize</a></h2>
             </div>
-            <div class="source-location">jsdoc/utils.js:420</div>
+            <div class="source-location">jsdoc/utils.js:423</div>
         </header>
         <pre class="signature"><code>FormatFileSize(bytes)</code></pre>
         
@@ -1110,7 +1116,7 @@ utils.CheckFont(<span class="tok-string">&#39;Arial&#39;</span>, <span class="to
                 <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
                 <h2><a class="anchor" href="#GetAlbumArtAsync">GetAlbumArtAsync</a></h2>
             </div>
-            <div class="source-location">jsdoc/utils.js:430</div>
+            <div class="source-location">jsdoc/utils.js:433</div>
         </header>
         <pre class="signature"><code>GetAlbumArtAsync(window_id, handle, art_id, need_stub, only_embed, no_load)</code></pre>
         
@@ -1147,7 +1153,7 @@ utils.CheckFont(<span class="tok-string">&#39;Arial&#39;</span>, <span class="to
                 <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
                 <h2><a class="anchor" href="#GetAlbumArtAsyncV2">GetAlbumArtAsyncV2</a></h2>
             </div>
-            <div class="source-location">jsdoc/utils.js:452</div>
+            <div class="source-location">jsdoc/utils.js:455</div>
         </header>
         <pre class="signature"><code>GetAlbumArtAsyncV2(window_id, handle, art_id, need_stub, only_embed, no_load)</code></pre>
         
@@ -1188,7 +1194,7 @@ utils.CheckFont(<span class="tok-string">&#39;Arial&#39;</span>, <span class="to
                 <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
                 <h2><a class="anchor" href="#GetAlbumArtEmbedded">GetAlbumArtEmbedded</a></h2>
             </div>
-            <div class="source-location">jsdoc/utils.js:470</div>
+            <div class="source-location">jsdoc/utils.js:473</div>
         </header>
         <pre class="signature"><code>GetAlbumArtEmbedded(rawpath, art_id)</code></pre>
         
@@ -1226,7 +1232,7 @@ utils.CheckFont(<span class="tok-string">&#39;Arial&#39;</span>, <span class="to
                 <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
                 <h2><a class="anchor" href="#GetAlbumArtV2">GetAlbumArtV2</a></h2>
             </div>
-            <div class="source-location">jsdoc/utils.js:487</div>
+            <div class="source-location">jsdoc/utils.js:490</div>
         </header>
         <pre class="signature"><code>GetAlbumArtV2(handle, art_id, need_stub)</code></pre>
         
@@ -1267,7 +1273,7 @@ utils.CheckFont(<span class="tok-string">&#39;Arial&#39;</span>, <span class="to
                 <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span><span class="flag capability main-thread" title="Available in Worker, but the host operation executes on the foobar2000 main thread.">MAIN THREAD</span></div>
                 <h2><a class="anchor" href="#GetClipboardText">GetClipboardText</a></h2>
             </div>
-            <div class="source-location">jsdoc/utils.js:503</div>
+            <div class="source-location">jsdoc/utils.js:506</div>
         </header>
         <pre class="signature"><code>GetClipboardText()</code></pre>
         
@@ -1293,7 +1299,7 @@ utils.CheckFont(<span class="tok-string">&#39;Arial&#39;</span>, <span class="to
                 <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
                 <h2><a class="anchor" href="#GetCountryFlag">GetCountryFlag</a></h2>
             </div>
-            <div class="source-location">jsdoc/utils.js:510</div>
+            <div class="source-location">jsdoc/utils.js:513</div>
         </header>
         <pre class="signature"><code>GetCountryFlag(country_or_code)</code></pre>
         
@@ -1330,7 +1336,7 @@ utils.CheckFont(<span class="tok-string">&#39;Arial&#39;</span>, <span class="to
                 <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
                 <h2><a class="anchor" href="#GetDriveInfo">GetDriveInfo</a></h2>
             </div>
-            <div class="source-location">jsdoc/utils.js:523</div>
+            <div class="source-location">jsdoc/utils.js:526</div>
         </header>
         <pre class="signature"><code>GetDriveInfo(path)</code></pre>
         
@@ -1368,7 +1374,7 @@ utils.CheckFont(<span class="tok-string">&#39;Arial&#39;</span>, <span class="to
                 <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
                 <h2><a class="anchor" href="#GetDrives">GetDrives</a></h2>
             </div>
-            <div class="source-location">jsdoc/utils.js:538</div>
+            <div class="source-location">jsdoc/utils.js:541</div>
         </header>
         <pre class="signature"><code>GetDrives()</code></pre>
         
@@ -1398,7 +1404,7 @@ utils.CheckFont(<span class="tok-string">&#39;Arial&#39;</span>, <span class="to
                 <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
                 <h2><a class="anchor" href="#GetFileSize">GetFileSize</a></h2>
             </div>
-            <div class="source-location">jsdoc/utils.js:549</div>
+            <div class="source-location">jsdoc/utils.js:552</div>
         </header>
         <pre class="signature"><code>GetFileSize(path)</code></pre>
         
@@ -1431,7 +1437,7 @@ utils.CheckFont(<span class="tok-string">&#39;Arial&#39;</span>, <span class="to
                 <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
                 <h2><a class="anchor" href="#GetFolderSize">GetFolderSize</a></h2>
             </div>
-            <div class="source-location">jsdoc/utils.js:558</div>
+            <div class="source-location">jsdoc/utils.js:561</div>
         </header>
         <pre class="signature"><code>GetFolderSize(path)</code></pre>
         
@@ -1469,7 +1475,7 @@ utils.CheckFont(<span class="tok-string">&#39;Arial&#39;</span>, <span class="to
                 <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
                 <h2><a class="anchor" href="#GetFolderSizeAsync">GetFolderSizeAsync</a></h2>
             </div>
-            <div class="source-location">jsdoc/utils.js:573</div>
+            <div class="source-location">jsdoc/utils.js:576</div>
         </header>
         <pre class="signature"><code>GetFolderSizeAsync(path)</code></pre>
         
@@ -1511,7 +1517,7 @@ utils.CheckFont(<span class="tok-string">&#39;Arial&#39;</span>, <span class="to
                 <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
                 <h2><a class="anchor" href="#GetLastModified">GetLastModified</a></h2>
             </div>
-            <div class="source-location">jsdoc/utils.js:591</div>
+            <div class="source-location">jsdoc/utils.js:594</div>
         </header>
         <pre class="signature"><code>GetLastModified(path)</code></pre>
         
@@ -1544,7 +1550,7 @@ utils.CheckFont(<span class="tok-string">&#39;Arial&#39;</span>, <span class="to
                 <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span><span class="flag capability main-thread" title="Available in Worker, but the host operation executes on the foobar2000 main thread.">MAIN THREAD</span></div>
                 <h2><a class="anchor" href="#GetPackageInfo">GetPackageInfo</a></h2>
             </div>
-            <div class="source-location">jsdoc/utils.js:633</div>
+            <div class="source-location">jsdoc/utils.js:636</div>
         </header>
         <pre class="signature"><code>GetPackageInfo(package_id)</code></pre>
         
@@ -1577,7 +1583,7 @@ utils.CheckFont(<span class="tok-string">&#39;Arial&#39;</span>, <span class="to
                 <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span><span class="flag capability main-thread" title="Available in Worker, but the host operation executes on the foobar2000 main thread.">MAIN THREAD</span><span class="flag deprecated">deprecated</span></div>
                 <h2><a class="anchor" href="#GetPackagePath">GetPackagePath</a></h2>
             </div>
-            <div class="source-location">jsdoc/utils.js:643</div>
+            <div class="source-location">jsdoc/utils.js:646</div>
         </header>
         <pre class="signature"><code>GetPackagePath(package_id)</code></pre>
         <div class="notice notice-deprecated"><b>Deprecated.</b></div>
@@ -1614,7 +1620,7 @@ utils.CheckFont(<span class="tok-string">&#39;Arial&#39;</span>, <span class="to
                 <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
                 <h2><a class="anchor" href="#GetShortPath">GetShortPath</a></h2>
             </div>
-            <div class="source-location">jsdoc/utils.js:601</div>
+            <div class="source-location">jsdoc/utils.js:604</div>
         </header>
         <pre class="signature"><code>GetShortPath(path)</code></pre>
         
@@ -1652,7 +1658,7 @@ utils.CheckFont(<span class="tok-string">&#39;Arial&#39;</span>, <span class="to
                 <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
                 <h2><a class="anchor" href="#GetSysColour">GetSysColour</a></h2>
             </div>
-            <div class="source-location">jsdoc/utils.js:659</div>
+            <div class="source-location">jsdoc/utils.js:662</div>
         </header>
         <pre class="signature"><code>GetSysColour(index)</code></pre>
         
@@ -1693,7 +1699,7 @@ utils.CheckFont(<span class="tok-string">&#39;Arial&#39;</span>, <span class="to
                 <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
                 <h2><a class="anchor" href="#GetSystemMetrics">GetSystemMetrics</a></h2>
             </div>
-            <div class="source-location">jsdoc/utils.js:670</div>
+            <div class="source-location">jsdoc/utils.js:673</div>
         </header>
         <pre class="signature"><code>GetSystemMetrics(index)</code></pre>
         
@@ -1726,7 +1732,7 @@ utils.CheckFont(<span class="tok-string">&#39;Arial&#39;</span>, <span class="to
                 <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
                 <h2><a class="anchor" href="#GetWaveformAsync">GetWaveformAsync</a></h2>
             </div>
-            <div class="source-location">jsdoc/utils.js:677</div>
+            <div class="source-location">jsdoc/utils.js:680</div>
         </header>
         <pre class="signature"><code>GetWaveformAsync(handle, points, start, duration, on_progress)</code></pre>
         
@@ -1831,7 +1837,7 @@ utils.CheckFont(<span class="tok-string">&#39;Arial&#39;</span>, <span class="to
                 <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
                 <h2><a class="anchor" href="#Glob">Glob</a></h2>
             </div>
-            <div class="source-location">jsdoc/utils.js:772</div>
+            <div class="source-location">jsdoc/utils.js:775</div>
         </header>
         <pre class="signature"><code>Glob(pattern, exc_mask, inc_mask)</code></pre>
         
@@ -1870,11 +1876,11 @@ utils.CheckFont(<span class="tok-string">&#39;Arial&#39;</span>, <span class="to
                 <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
                 <h2><a class="anchor" href="#HTTPRequestAsync">HTTPRequestAsync</a></h2>
             </div>
-            <div class="source-location">jsdoc/utils.js:288</div>
+            <div class="source-location">jsdoc/utils.js:290</div>
         </header>
         <pre class="signature"><code>HTTPRequestAsync(type, url, user_agent_or_headers, post_data)</code></pre>
         
-        <div class="description"><p>Does HTTP request of specified type to URL with optional user headers and post data</p></div>
+        <div class="description"><p>Does HTTP request of specified type to URL with optional user headers and post data.<br> For new scripts, see <a href="net.html#RequestAsync">net.RequestAsync</a> for Promise results, progress, cancellation and binary responses.</p></div>
         
         <section class="member-section">
             <h3>Parameters</h3>
@@ -1925,7 +1931,7 @@ utils.CheckFont(<span class="tok-string">&#39;Arial&#39;</span>, <span class="to
                 <div class="eyebrow"><span class="kind kind-method">method</span></div>
                 <h2><a class="anchor" href="#InputBox">InputBox</a></h2>
             </div>
-            <div class="source-location">jsdoc/utils.js:789</div>
+            <div class="source-location">jsdoc/utils.js:792</div>
         </header>
         <pre class="signature"><code>InputBox(window_id, prompt, caption, default_val, error_on_cancel, help_text)</code></pre>
         
@@ -1976,7 +1982,7 @@ utils.CheckFont(<span class="tok-string">&#39;Arial&#39;</span>, <span class="to
                 <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
                 <h2><a class="anchor" href="#IsDirectory">IsDirectory</a></h2>
             </div>
-            <div class="source-location">jsdoc/utils.js:834</div>
+            <div class="source-location">jsdoc/utils.js:837</div>
         </header>
         <pre class="signature"><code>IsDirectory(path)</code></pre>
         
@@ -2009,7 +2015,7 @@ utils.CheckFont(<span class="tok-string">&#39;Arial&#39;</span>, <span class="to
                 <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
                 <h2><a class="anchor" href="#IsFile">IsFile</a></h2>
             </div>
-            <div class="source-location">jsdoc/utils.js:843</div>
+            <div class="source-location">jsdoc/utils.js:846</div>
         </header>
         <pre class="signature"><code>IsFile(path)</code></pre>
         
@@ -2042,7 +2048,7 @@ utils.CheckFont(<span class="tok-string">&#39;Arial&#39;</span>, <span class="to
                 <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
                 <h2><a class="anchor" href="#IsKeyPressed">IsKeyPressed</a></h2>
             </div>
-            <div class="source-location">jsdoc/utils.js:852</div>
+            <div class="source-location">jsdoc/utils.js:855</div>
         </header>
         <pre class="signature"><code>IsKeyPressed(vkey)</code></pre>
         
@@ -2075,7 +2081,7 @@ utils.CheckFont(<span class="tok-string">&#39;Arial&#39;</span>, <span class="to
                 <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
                 <h2><a class="anchor" href="#ListFonts">ListFonts</a></h2>
             </div>
-            <div class="source-location">jsdoc/utils.js:902</div>
+            <div class="source-location">jsdoc/utils.js:905</div>
         </header>
         <pre class="signature"><code>ListFonts(mode)</code></pre>
         
@@ -2112,7 +2118,7 @@ utils.CheckFont(<span class="tok-string">&#39;Arial&#39;</span>, <span class="to
                 <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
                 <h2><a class="anchor" href="#LoadFont">LoadFont</a></h2>
             </div>
-            <div class="source-location">jsdoc/utils.js:860</div>
+            <div class="source-location">jsdoc/utils.js:863</div>
         </header>
         <pre class="signature"><code>LoadFont(path)</code></pre>
         
@@ -2162,7 +2168,7 @@ Direct2D does not have this limitation.
                 <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
                 <h2><a class="anchor" href="#MapString">MapString</a></h2>
             </div>
-            <div class="source-location">jsdoc/utils.js:915</div>
+            <div class="source-location">jsdoc/utils.js:918</div>
         </header>
         <pre class="signature"><code>MapString(text, lcid, flags)</code></pre>
         
@@ -2195,7 +2201,7 @@ Direct2D does not have this limitation.
                 <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
                 <h2><a class="anchor" href="#MD5">MD5</a></h2>
             </div>
-            <div class="source-location">jsdoc/utils.js:925</div>
+            <div class="source-location">jsdoc/utils.js:928</div>
         </header>
         <pre class="signature"><code>MD5(str)</code></pre>
         
@@ -2228,7 +2234,7 @@ Direct2D does not have this limitation.
                 <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
                 <h2><a class="anchor" href="#MD5FromFile">MD5FromFile</a></h2>
             </div>
-            <div class="source-location">jsdoc/utils.js:934</div>
+            <div class="source-location">jsdoc/utils.js:937</div>
         </header>
         <pre class="signature"><code>MD5FromFile(path)</code></pre>
         
@@ -2262,7 +2268,7 @@ Direct2D does not have this limitation.
                 <div class="eyebrow"><span class="kind kind-method">method</span></div>
                 <h2><a class="anchor" href="#MessageBox">MessageBox</a></h2>
             </div>
-            <div class="source-location">jsdoc/utils.js:945</div>
+            <div class="source-location">jsdoc/utils.js:948</div>
         </header>
         <pre class="signature"><code>MessageBox(msg, title, buttons, icon, default_button, help_text, window_id)</code></pre>
         
@@ -2295,7 +2301,7 @@ Direct2D does not have this limitation.
                 <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
                 <h2><a class="anchor" href="#OpenBinaryReader">OpenBinaryReader</a></h2>
             </div>
-            <div class="source-location">jsdoc/utils.js:994</div>
+            <div class="source-location">jsdoc/utils.js:997</div>
         </header>
         <pre class="signature"><code>OpenBinaryReader(filename)</code></pre>
         
@@ -2350,7 +2356,7 @@ reader.Close();</code></pre>
                 <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
                 <h2><a class="anchor" href="#OpenBinaryWriter">OpenBinaryWriter</a></h2>
             </div>
-            <div class="source-location">jsdoc/utils.js:1027</div>
+            <div class="source-location">jsdoc/utils.js:1030</div>
         </header>
         <pre class="signature"><code>OpenBinaryWriter(filename)</code></pre>
         
@@ -2399,7 +2405,7 @@ reader.Close();</code></pre>
                 <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
                 <h2><a class="anchor" href="#OpenDatabase">OpenDatabase</a></h2>
             </div>
-            <div class="source-location">jsdoc/utils.js:1054</div>
+            <div class="source-location">jsdoc/utils.js:1057</div>
         </header>
         <pre class="signature"><code>OpenDatabase(filename)</code></pre>
         
@@ -2455,7 +2461,7 @@ reader.Close();</code></pre>
                 <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
                 <h2><a class="anchor" href="#OpenTextReader">OpenTextReader</a></h2>
             </div>
-            <div class="source-location">jsdoc/utils.js:1087</div>
+            <div class="source-location">jsdoc/utils.js:1090</div>
         </header>
         <pre class="signature"><code>OpenTextReader(filename, codepage)</code></pre>
         
@@ -2511,7 +2517,7 @@ reader.Close();</code></pre>
                 <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
                 <h2><a class="anchor" href="#OpenTextWriter">OpenTextWriter</a></h2>
             </div>
-            <div class="source-location">jsdoc/utils.js:1505</div>
+            <div class="source-location">jsdoc/utils.js:1508</div>
         </header>
         <pre class="signature"><code>OpenTextWriter(filename, write_bom, codepage)</code></pre>
         
@@ -2565,7 +2571,7 @@ reader.Close();</code></pre>
                 <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
                 <h2><a class="anchor" href="#ParseHtml">ParseHtml</a></h2>
             </div>
-            <div class="source-location">jsdoc/utils.js:959</div>
+            <div class="source-location">jsdoc/utils.js:962</div>
         </header>
         <pre class="signature"><code>ParseHtml(html)</code></pre>
         
@@ -2607,7 +2613,7 @@ reader.Close();</code></pre>
                 <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
                 <h2><a class="anchor" href="#PathWildcardMatch">PathWildcardMatch</a></h2>
             </div>
-            <div class="source-location">jsdoc/utils.js:983</div>
+            <div class="source-location">jsdoc/utils.js:986</div>
         </header>
         <pre class="signature"><code>PathWildcardMatch(pattern, str)</code></pre>
         
@@ -2640,7 +2646,7 @@ reader.Close();</code></pre>
                 <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
                 <h2><a class="anchor" href="#ReadBinaryFile">ReadBinaryFile</a></h2>
             </div>
-            <div class="source-location">jsdoc/utils.js:1202</div>
+            <div class="source-location">jsdoc/utils.js:1205</div>
         </header>
         <pre class="signature"><code>ReadBinaryFile(path)</code></pre>
         
@@ -2677,7 +2683,7 @@ reader.Close();</code></pre>
                 <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
                 <h2><a class="anchor" href="#ReadINI">ReadINI</a></h2>
             </div>
-            <div class="source-location">jsdoc/utils.js:1215</div>
+            <div class="source-location">jsdoc/utils.js:1218</div>
         </header>
         <pre class="signature"><code>ReadINI(filename, section, key, default_val)</code></pre>
         
@@ -2715,7 +2721,7 @@ reader.Close();</code></pre>
                 <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
                 <h2><a class="anchor" href="#ReadTextFile">ReadTextFile</a></h2>
             </div>
-            <div class="source-location">jsdoc/utils.js:1125</div>
+            <div class="source-location">jsdoc/utils.js:1128</div>
         </header>
         <pre class="signature"><code>ReadTextFile(filename, codepage)</code></pre>
         
@@ -2755,7 +2761,7 @@ reader.Close();</code></pre>
                 <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
                 <h2><a class="anchor" href="#ReadUTF8">ReadUTF8</a></h2>
             </div>
-            <div class="source-location">jsdoc/utils.js:1144</div>
+            <div class="source-location">jsdoc/utils.js:1147</div>
         </header>
         <pre class="signature"><code>ReadUTF8(path)</code></pre>
         
@@ -2790,7 +2796,7 @@ reader.Close();</code></pre>
                 <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span><span class="flag capability main-thread" title="Available in Worker, but the host operation executes on the foobar2000 main thread.">MAIN THREAD</span></div>
                 <h2><a class="anchor" href="#RecyclePath">RecyclePath</a></h2>
             </div>
-            <div class="source-location">jsdoc/utils.js:1157</div>
+            <div class="source-location">jsdoc/utils.js:1160</div>
         </header>
         <pre class="signature"><code>RecyclePath(path)</code></pre>
         
@@ -2824,7 +2830,7 @@ reader.Close();</code></pre>
                 <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
                 <h2><a class="anchor" href="#RemovePath">RemovePath</a></h2>
             </div>
-            <div class="source-location">jsdoc/utils.js:1169</div>
+            <div class="source-location">jsdoc/utils.js:1172</div>
         </header>
         <pre class="signature"><code>RemovePath(path)</code></pre>
         
@@ -2857,7 +2863,7 @@ reader.Close();</code></pre>
                 <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
                 <h2><a class="anchor" href="#RenamePath">RenamePath</a></h2>
             </div>
-            <div class="source-location">jsdoc/utils.js:1180</div>
+            <div class="source-location">jsdoc/utils.js:1183</div>
         </header>
         <pre class="signature"><code>RenamePath(from, to)</code></pre>
         
@@ -2891,7 +2897,7 @@ reader.Close();</code></pre>
                 <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
                 <h2><a class="anchor" href="#ReplaceIllegalChars">ReplaceIllegalChars</a></h2>
             </div>
-            <div class="source-location">jsdoc/utils.js:1192</div>
+            <div class="source-location">jsdoc/utils.js:1195</div>
         </header>
         <pre class="signature"><code>ReplaceIllegalChars(str, strip_trailing_periods)</code></pre>
         
@@ -2924,7 +2930,7 @@ reader.Close();</code></pre>
                 <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span><span class="flag capability main-thread" title="Available in Worker, but the host operation executes on the foobar2000 main thread.">MAIN THREAD</span></div>
                 <h2><a class="anchor" href="#Run">Run</a></h2>
             </div>
-            <div class="source-location">jsdoc/utils.js:1232</div>
+            <div class="source-location">jsdoc/utils.js:1235</div>
         </header>
         <pre class="signature"><code>Run(target, args, working_dir, verb, show, wait)</code></pre>
         
@@ -2986,7 +2992,7 @@ console.log(result.Win32Error); <span class="tok-comment">// 0: process was star
                 <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
                 <h2><a class="anchor" href="#RunCmdAsync">RunCmdAsync</a></h2>
             </div>
-            <div class="source-location">jsdoc/utils.js:1316</div>
+            <div class="source-location">jsdoc/utils.js:1319</div>
         </header>
         <pre class="signature"><code>RunCmdAsync(app, args, working_dir, show, timeout_ms)</code></pre>
         
@@ -3023,7 +3029,7 @@ console.log(result.Win32Error); <span class="tok-comment">// 0: process was star
                 <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span><span class="flag capability main-thread" title="Available in Worker, but the host operation executes on the foobar2000 main thread.">MAIN THREAD</span></div>
                 <h2><a class="anchor" href="#SetClipboardText">SetClipboardText</a></h2>
             </div>
-            <div class="source-location">jsdoc/utils.js:1354</div>
+            <div class="source-location">jsdoc/utils.js:1357</div>
         </header>
         <pre class="signature"><code>SetClipboardText(text)</code></pre>
         
@@ -3052,7 +3058,7 @@ console.log(result.Win32Error); <span class="tok-comment">// 0: process was star
                 <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
                 <h2><a class="anchor" href="#SHA1">SHA1</a></h2>
             </div>
-            <div class="source-location">jsdoc/utils.js:1361</div>
+            <div class="source-location">jsdoc/utils.js:1364</div>
         </header>
         <pre class="signature"><code>SHA1(str)</code></pre>
         
@@ -3085,7 +3091,7 @@ console.log(result.Win32Error); <span class="tok-comment">// 0: process was star
                 <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
                 <h2><a class="anchor" href="#SHA1FromFile">SHA1FromFile</a></h2>
             </div>
-            <div class="source-location">jsdoc/utils.js:1370</div>
+            <div class="source-location">jsdoc/utils.js:1373</div>
         </header>
         <pre class="signature"><code>SHA1FromFile(path)</code></pre>
         
@@ -3119,7 +3125,7 @@ console.log(result.Win32Error); <span class="tok-comment">// 0: process was star
                 <div class="eyebrow"><span class="kind kind-method">method</span></div>
                 <h2><a class="anchor" href="#ShowHtmlDialog">ShowHtmlDialog</a></h2>
             </div>
-            <div class="source-location">jsdoc/utils.js:1381</div>
+            <div class="source-location">jsdoc/utils.js:1384</div>
         </header>
         <pre class="signature"><code>ShowHtmlDialog(window_id, code_or_path, options)</code></pre>
         
@@ -3238,7 +3244,7 @@ console.log(result.Win32Error); <span class="tok-comment">// 0: process was star
                 <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
                 <h2><a class="anchor" href="#SplitFilePath">SplitFilePath</a></h2>
             </div>
-            <div class="source-location">jsdoc/utils.js:1450</div>
+            <div class="source-location">jsdoc/utils.js:1453</div>
         </header>
         <pre class="signature"><code>SplitFilePath(path)</code></pre>
         
@@ -3278,7 +3284,7 @@ console.log(result.Win32Error); <span class="tok-comment">// 0: process was star
                 <div class="eyebrow"><span class="kind kind-method">method</span></div>
                 <h2><a class="anchor" href="#TextBox">TextBox</a></h2>
             </div>
-            <div class="source-location">jsdoc/utils.js:817</div>
+            <div class="source-location">jsdoc/utils.js:820</div>
         </header>
         <pre class="signature"><code>TextBox(window_id, prompt, caption, default_val, error_on_cancel, help_text)</code></pre>
         
@@ -3319,7 +3325,7 @@ console.log(result.Win32Error); <span class="tok-comment">// 0: process was star
                 <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
                 <h2><a class="anchor" href="#WriteBinaryFile">WriteBinaryFile</a></h2>
             </div>
-            <div class="source-location">jsdoc/utils.js:1463</div>
+            <div class="source-location">jsdoc/utils.js:1466</div>
         </header>
         <pre class="signature"><code>WriteBinaryFile(path, data)</code></pre>
         
@@ -3372,7 +3378,7 @@ utils.WriteBinaryFile(<span class="tok-string">&quot;D:\\Field.bin&quot;</span>,
                 <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
                 <h2><a class="anchor" href="#WriteINI">WriteINI</a></h2>
             </div>
-            <div class="source-location">jsdoc/utils.js:1490</div>
+            <div class="source-location">jsdoc/utils.js:1493</div>
         </header>
         <pre class="signature"><code>WriteINI(filename, section, key, val)</code></pre>
         
@@ -3409,7 +3415,7 @@ utils.WriteBinaryFile(<span class="tok-string">&quot;D:\\Field.bin&quot;</span>,
                 <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
                 <h2><a class="anchor" href="#WriteTextFile">WriteTextFile</a></h2>
             </div>
-            <div class="source-location">jsdoc/utils.js:1541</div>
+            <div class="source-location">jsdoc/utils.js:1544</div>
         </header>
         <pre class="signature"><code>WriteTextFile(filename, content, write_bom, codepage)</code></pre>
         

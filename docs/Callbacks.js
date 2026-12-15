@@ -645,6 +645,17 @@ function on_selection_changed() { }
 function on_size(width, height) { }
 
 /**
+ * Called when effective panel visibility changes, including visibility changes of parent windows.
+ * The argument matches {@link window.IsVisible}. Minimizing the main window alone does not change this state.
+ * Read {@link window.IsVisible} to obtain initial visibility; this callback reports subsequent changes only.
+ * Rapid visibility changes may be coalesced.
+ *
+ * @memberof module:Callbacks
+ * @param {boolean} is_visible
+ */
+function on_visibility_changed(is_visible) { }
+
+/**
  * @memberof module:Callbacks
  * @param {float} val volume level in dB. Minimum is -100. Maximum is 0.
  */

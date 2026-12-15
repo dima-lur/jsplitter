@@ -265,13 +265,15 @@ let utils = {
     DetectCharset: function (path) { },
 
     /**
-     * Downloads file from specified URL to save file path.
-     * Result of asyncronous operation can be found in callback {@link module:Callbacks.on_download_file_done on_download_file_done}
+     * Downloads file from specified URL to save file path.<br>
+     * For new scripts, see {@link net.DownloadAsync} for Promise results, progress and cancellation.
+     * Result of asynchronous operation can be found in callback {@link module:Callbacks.on_download_file_done on_download_file_done}
      * 
      * Relative filesystem paths are resolved as described in {@link utils.ReadTextFile ReadTextFile}.
      *
      * @param {string} url File URL
      * @param {string} path Save file path
+     * @param {(string|boolean)=} [user_agent_or_headers=""] User-Agent string or a stringified JSON object containing HTTP request headers, as in {@link utils.HTTPRequestAsync HTTPRequestAsync}. The existing default User-Agent is used when no custom User-Agent is supplied. Legacy boolean arguments (true or false) are accepted and ignored for backward compatibility.
      * 
      * @throws {Error} If called from a panel before foobar2000 is fully initialized.
      * @example
@@ -283,11 +285,12 @@ let utils = {
      * 
      * @worker
      */
-    DownloadFileAsync: function (url, path) { },
+    DownloadFileAsync: function (url, path, user_agent_or_headers) { },
 
     /**
      * Does HTTP request of specified type to URL
-     * with optional user headers and post data
+     * with optional user headers and post data.<br>
+     * For new scripts, see {@link net.RequestAsync} for Promise results, progress, cancellation and binary responses.
      *
      * @param {number} type Use 0 for GET, 1 for POST.
      * @param {number} url
