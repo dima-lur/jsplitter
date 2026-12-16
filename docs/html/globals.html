@@ -30,8 +30,8 @@
     </div><div class="nav-page-tree" data-nav-root="gdi">
         <a class="nav-link nav-page-link" href="gdi.html">gdi</a>
         <div class="nav-page-members" data-nav-members hidden></div>
-    </div><div class="nav-page-tree" data-nav-root="net">
-        <a class="nav-link nav-page-link" href="net.html">net</a>
+    </div><div class="nav-page-tree" data-nav-root="http">
+        <a class="nav-link nav-page-link" href="http.html">http</a>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="performance">
         <a class="nav-link nav-page-link" href="performance.html">performance</a>
@@ -86,6 +86,9 @@
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="D2DStrokeStyle">
         <a class="nav-link nav-page-link" href="D2DStrokeStyle.html">D2DStrokeStyle</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="D2DTextLayout">
+        <a class="nav-link nav-page-link" href="D2DTextLayout.html">D2DTextLayout</a>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="DriveInfo">
         <a class="nav-link nav-page-link" href="DriveInfo.html">DriveInfo</a>
@@ -162,6 +165,9 @@
     </div><div class="nav-page-tree" data-nav-root="HtmlNode">
         <a class="nav-link nav-page-link" href="HtmlNode.html">HtmlNode</a>
         <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="HttpTask">
+        <a class="nav-link nav-page-link" href="HttpTask.html">HttpTask</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="MainMenuManager">
         <a class="nav-link nav-page-link" href="MainMenuManager.html">MainMenuManager</a>
         <div class="nav-page-members" data-nav-members hidden></div>
@@ -170,9 +176,6 @@
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="MessageEvent">
         <a class="nav-link nav-page-link" href="MessageEvent.html">MessageEvent</a>
-        <div class="nav-page-members" data-nav-members hidden></div>
-    </div><div class="nav-page-tree" data-nav-root="NetworkTask">
-        <a class="nav-link nav-page-link" href="NetworkTask.html">NetworkTask</a>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="PanelObject">
         <a class="nav-link nav-page-link" href="PanelObject.html">PanelObject</a>
@@ -482,7 +485,7 @@
                 <div class="eyebrow"><span class="kind kind-typedef">typedef</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
                 <h2><a class="anchor" href="#D2DStrokeStyleOptions">D2DStrokeStyleOptions</a></h2>
             </div>
-            <div class="source-location">jsdoc/objects/d2d.js:709</div>
+            <div class="source-location">jsdoc/objects/d2d.js:834</div>
         </header>
         
         
@@ -547,6 +550,122 @@
         <div class="description"></div>
         
         
+        
+        
+        
+        
+        
+        
+        
+    </article>
+
+    <article class="api-item" id="HttpDownloadResponse" data-kind="typedef" data-name="httpdownloadresponse">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-typedef">typedef</span></div>
+                <h2><a class="anchor" href="#HttpDownloadResponse">HttpDownloadResponse</a></h2>
+            </div>
+            <div class="source-location">jsdoc/http.js:39</div>
+        </header>
+        
+        
+        <div class="description"><p>Response returned by <a href="http.html#DownloadAsync">http.DownloadAsync</a> through <a href="HttpTask.html#Result">Result</a> after a successful file commit.</p></div>
+        
+        
+        <section class="member-section">
+            <h3>Properties</h3>
+            <div class="table-wrap"><table class="properties-table">
+                <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+                <tbody><tr id="HttpDownloadResponse.Status"><td><code>Status</code></td><td><code>number</code></td><td><p>HTTP status code (2xx).</p></td></tr><tr id="HttpDownloadResponse.Url"><td><code>Url</code></td><td><code>string</code></td><td><p>Effective URL after redirects.</p></td></tr><tr id="HttpDownloadResponse.Headers"><td><code>Headers</code></td><td><code>Object.&lt;string, Array&lt;string&gt;&gt;</code></td><td><p>Response headers, keyed by lowercase name. Each value is an array of strings; repeated headers are preserved.</p></td></tr><tr id="Path"><td><code>Path</code></td><td><code>string</code></td><td><p>Resolved destination file path.</p></td></tr></tbody>
+            </table></div>
+        </section>
+        
+        
+        
+        
+        
+        
+        
+    </article>
+
+    <article class="api-item" id="HttpOptions" data-kind="typedef" data-name="httpoptions">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-typedef">typedef</span></div>
+                <h2><a class="anchor" href="#HttpOptions">HttpOptions</a></h2>
+            </div>
+            <div class="source-location">jsdoc/http.js:13</div>
+        </header>
+        
+        
+        <div class="description"><p>Optional settings for <a href="http.html#RequestAsync">http.RequestAsync</a> and <a href="http.html#DownloadAsync">http.DownloadAsync</a>. All property names are case-sensitive.</p></div>
+        
+        
+        <section class="member-section">
+            <h3>Properties</h3>
+            <div class="table-wrap"><table class="properties-table">
+                <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+                <tbody><tr id="Method"><td><code>Method = &quot;GET&quot;</code><span class="mini-flag">optional</span></td><td><code>string</code></td><td><p>HTTP method: GET, HEAD, POST, PUT, PATCH, DELETE or OPTIONS (case-insensitive). HEAD is supported only by RequestAsync.</p></td></tr><tr id="Headers"><td><code>Headers</code><span class="mini-flag">optional</span></td><td><code>Object.&lt;string, string&gt;</code></td><td><p>HTTP header names and string values. The default User-Agent is JSplitter/&lt;version&gt;. Header names and values must be valid HTTP headers.</p></td></tr><tr id="Body"><td><code>Body</code><span class="mini-flag">optional</span></td><td><code>string|Uint8Array</code></td><td><p>Request body. Strings are encoded as UTF-8; a non-shared Uint8Array supplies raw bytes. Not accepted for GET or HEAD. Set Content-Type in Headers as appropriate.</p></td></tr><tr id="Timeout"><td><code>Timeout = 60000</code><span class="mini-flag">optional</span></td><td><code>number</code></td><td><p>Overall transfer timeout in milliseconds, excluding time spent waiting in the background task queue. 0 disables this timeout.</p></td></tr><tr id="ConnectTimeout"><td><code>ConnectTimeout = 15000</code><span class="mini-flag">optional</span></td><td><code>number</code></td><td><p>Connection timeout in milliseconds. 0 uses the transport's default. Both timeout values must be non-negative integers no greater than 2,147,483,647.</p></td></tr><tr id="FollowRedirects"><td><code>FollowRedirects = true</code><span class="mini-flag">optional</span></td><td><code>boolean</code></td><td><p>Follow up to 10 HTTP(S) redirects. Redirect handling follows the underlying HTTP client's semantics, including for custom methods.</p></td></tr><tr id="ResponseType"><td><code>ResponseType = &quot;text&quot;</code><span class="mini-flag">optional</span></td><td><code>string</code></td><td><p>RequestAsync only. Use <b>text</b> for a UTF-8 string (invalid sequences are replaced) or <b>binary</b> for a Uint8Array. This option must be omitted for DownloadAsync.</p></td></tr><tr id="OnProgress"><td><code>OnProgress</code><span class="mini-flag">optional</span></td><td><code>function(<a class="type-link" href="globals.html#HttpProgress">HttpProgress</a>):void</code></td><td><p>Optional callback invoked in the JS context that started the operation. Notifications are throttled to approximately 100 ms and coalesced if that context is busy.<br> On successful completion the last actual progress sample, if available, is delivered before the <a href="HttpTask.html#Result">Result</a> Promise resolves; it may repeat the preceding sample. No synthetic 100% notification is generated. Pending progress is discarded on failure or cancellation; no progress is delivered after settlement.<br> Returning false does not cancel the operation. Call <a href="HttpTask.html#Abort">Abort</a> explicitly. If the callback throws, Result rejects with that exception and cancellation is attempted; the native operation may already have completed.</p></td></tr></tbody>
+            </table></div>
+        </section>
+        
+        
+        
+        
+        
+        
+        
+    </article>
+
+    <article class="api-item" id="HttpProgress" data-kind="typedef" data-name="httpprogress">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-typedef">typedef</span></div>
+                <h2><a class="anchor" href="#HttpProgress">HttpProgress</a></h2>
+            </div>
+            <div class="source-location">jsdoc/http.js:1</div>
+        </header>
+        
+        
+        <div class="description"><p>Transfer progress passed to <a href="globals.html#OnProgress">OnProgress</a>. All values are byte counts. Totals are <b>-1</b> when the server or transport has not reported a positive total. Counters can reset on redirects; compressed transfers may report wire-byte counts rather than decoded response size.</p></div>
+        
+        
+        <section class="member-section">
+            <h3>Properties</h3>
+            <div class="table-wrap"><table class="properties-table">
+                <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+                <tbody><tr id="Downloaded"><td><code>Downloaded</code></td><td><code>number</code></td><td><p>Bytes received.</p></td></tr><tr id="DownloadTotal"><td><code>DownloadTotal</code></td><td><code>number</code></td><td><p>Total download size, or -1 when unknown.</p></td></tr><tr id="Uploaded"><td><code>Uploaded</code></td><td><code>number</code></td><td><p>Bytes sent.</p></td></tr><tr id="UploadTotal"><td><code>UploadTotal</code></td><td><code>number</code></td><td><p>Total upload size, or -1 when unknown.</p></td></tr></tbody>
+            </table></div>
+        </section>
+        
+        
+        
+        
+        
+        
+        
+    </article>
+
+    <article class="api-item" id="HttpResponse" data-kind="typedef" data-name="httpresponse">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-typedef">typedef</span></div>
+                <h2><a class="anchor" href="#HttpResponse">HttpResponse</a></h2>
+            </div>
+            <div class="source-location">jsdoc/http.js:29</div>
+        </header>
+        
+        
+        <div class="description"><p>Response returned by <a href="http.html#RequestAsync">http.RequestAsync</a> through <a href="HttpTask.html#Result">Result</a>.</p></div>
+        
+        
+        <section class="member-section">
+            <h3>Properties</h3>
+            <div class="table-wrap"><table class="properties-table">
+                <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+                <tbody><tr id="Status"><td><code>Status</code></td><td><code>number</code></td><td><p>HTTP status code.</p></td></tr><tr id="Url"><td><code>Url</code></td><td><code>string</code></td><td><p>Effective URL after redirects.</p></td></tr><tr id="HttpResponse.Headers"><td><code>Headers</code></td><td><code>Object.&lt;string, Array&lt;string&gt;&gt;</code></td><td><p>Response headers, keyed by lowercase name. Each value is an array of strings, including for headers that occur only once. Repeated headers are preserved.</p></td></tr><tr id="HttpResponse.Body"><td><code>Body</code></td><td><code>string|Uint8Array</code></td><td><p>Response body according to <a href="globals.html#ResponseType">ResponseType</a>.</p></td></tr></tbody>
+            </table></div>
+        </section>
         
         
         
@@ -695,122 +814,6 @@
             <div class="table-wrap"><table class="properties-table">
                 <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
                 <tbody><tr id="Name"><td><code>Name</code></td><td><code>string</code></td><td><p>The Worker's immutable constructor name, identical to Worker-global <b>self.name</b>. The value is an empty string if no name was supplied. The same identity is used by unhandled Worker exception diagnostics, where an empty name is displayed as <b>&lt;unnamed&gt;</b>.</p></td></tr><tr id="HeapUsage"><td><code>HeapUsage</code></td><td><code>number</code></td><td><p>SpiderMonkey heap usage of this Worker (in bytes). The per-Worker heap limit is configured by <b>Worker maximum heap size (in MB, per Worker)</b>; see <a href="globals.html#WorkerHeapLimit">JsMemoryStats.WorkerHeapLimit</a>. Automatic GC based on heap growth is controlled by <b>Heap growth before GC (in MB)</b>.</p></td></tr><tr id="ExternalUsage"><td><code>ExternalUsage</code></td><td><code>number</code></td><td><p>Tracked native/external memory retained by this Worker (in bytes). This is an accounting estimate, not process working set or physical RAM/VRAM residency. Automatic GC based on external-memory growth is controlled by <b>External memory growth before GC (in MB)</b>.</p></td></tr></tbody>
-            </table></div>
-        </section>
-        
-        
-        
-        
-        
-        
-        
-    </article>
-
-    <article class="api-item" id="NetworkDownloadResponse" data-kind="typedef" data-name="networkdownloadresponse">
-        <header class="api-item-header">
-            <div>
-                <div class="eyebrow"><span class="kind kind-typedef">typedef</span></div>
-                <h2><a class="anchor" href="#NetworkDownloadResponse">NetworkDownloadResponse</a></h2>
-            </div>
-            <div class="source-location">jsdoc/net.js:39</div>
-        </header>
-        
-        
-        <div class="description"><p>Response returned by <a href="net.html#DownloadAsync">net.DownloadAsync</a> through <a href="NetworkTask.html#Result">Result</a> after a successful file commit.</p></div>
-        
-        
-        <section class="member-section">
-            <h3>Properties</h3>
-            <div class="table-wrap"><table class="properties-table">
-                <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
-                <tbody><tr id="NetworkDownloadResponse.Status"><td><code>Status</code></td><td><code>number</code></td><td><p>HTTP status code (2xx).</p></td></tr><tr id="NetworkDownloadResponse.Url"><td><code>Url</code></td><td><code>string</code></td><td><p>Effective URL after redirects.</p></td></tr><tr id="NetworkDownloadResponse.Headers"><td><code>Headers</code></td><td><code>Object.&lt;string, Array&lt;string&gt;&gt;</code></td><td><p>Response headers, keyed by lowercase name. Each value is an array of strings; repeated headers are preserved.</p></td></tr><tr id="Path"><td><code>Path</code></td><td><code>string</code></td><td><p>Resolved destination file path.</p></td></tr></tbody>
-            </table></div>
-        </section>
-        
-        
-        
-        
-        
-        
-        
-    </article>
-
-    <article class="api-item" id="NetworkOptions" data-kind="typedef" data-name="networkoptions">
-        <header class="api-item-header">
-            <div>
-                <div class="eyebrow"><span class="kind kind-typedef">typedef</span></div>
-                <h2><a class="anchor" href="#NetworkOptions">NetworkOptions</a></h2>
-            </div>
-            <div class="source-location">jsdoc/net.js:13</div>
-        </header>
-        
-        
-        <div class="description"><p>Optional settings for <a href="net.html#RequestAsync">net.RequestAsync</a> and <a href="net.html#DownloadAsync">net.DownloadAsync</a>. All property names are case-sensitive.</p></div>
-        
-        
-        <section class="member-section">
-            <h3>Properties</h3>
-            <div class="table-wrap"><table class="properties-table">
-                <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
-                <tbody><tr id="Method"><td><code>Method = &quot;GET&quot;</code><span class="mini-flag">optional</span></td><td><code>string</code></td><td><p>HTTP method: GET, HEAD, POST, PUT, PATCH, DELETE or OPTIONS (case-insensitive). HEAD is supported only by RequestAsync.</p></td></tr><tr id="Headers"><td><code>Headers</code><span class="mini-flag">optional</span></td><td><code>Object.&lt;string, string&gt;</code></td><td><p>HTTP header names and string values. The default User-Agent is JSplitter/&lt;version&gt;. Header names and values must be valid HTTP headers.</p></td></tr><tr id="Body"><td><code>Body</code><span class="mini-flag">optional</span></td><td><code>string|Uint8Array</code></td><td><p>Request body. Strings are encoded as UTF-8; a non-shared Uint8Array supplies raw bytes. Not accepted for GET or HEAD. Set Content-Type in Headers as appropriate.</p></td></tr><tr id="Timeout"><td><code>Timeout = 60000</code><span class="mini-flag">optional</span></td><td><code>number</code></td><td><p>Overall transfer timeout in milliseconds, excluding time spent waiting in the background task queue. 0 disables this timeout.</p></td></tr><tr id="ConnectTimeout"><td><code>ConnectTimeout = 15000</code><span class="mini-flag">optional</span></td><td><code>number</code></td><td><p>Connection timeout in milliseconds. 0 uses the transport's default. Both timeout values must be non-negative integers no greater than 2,147,483,647.</p></td></tr><tr id="FollowRedirects"><td><code>FollowRedirects = true</code><span class="mini-flag">optional</span></td><td><code>boolean</code></td><td><p>Follow up to 10 HTTP(S) redirects. Redirect handling follows the underlying HTTP client's semantics, including for custom methods.</p></td></tr><tr id="ResponseType"><td><code>ResponseType = &quot;text&quot;</code><span class="mini-flag">optional</span></td><td><code>string</code></td><td><p>RequestAsync only. Use <b>text</b> for a UTF-8 string (invalid sequences are replaced) or <b>binary</b> for a Uint8Array. This option must be omitted for DownloadAsync.</p></td></tr><tr id="OnProgress"><td><code>OnProgress</code><span class="mini-flag">optional</span></td><td><code>function(<a class="type-link" href="globals.html#NetworkProgress">NetworkProgress</a>):void</code></td><td><p>Optional callback invoked in the JS context that started the operation. Notifications are throttled to approximately 100 ms and coalesced if that context is busy.<br> On successful completion the last actual progress sample, if available, is delivered before the <a href="NetworkTask.html#Result">Result</a> Promise resolves; it may repeat the preceding sample. No synthetic 100% notification is generated. Pending progress is discarded on failure or cancellation; no progress is delivered after settlement.<br> Returning false does not cancel the operation. Call <a href="NetworkTask.html#Abort">Abort</a> explicitly. If the callback throws, Result rejects with that exception and cancellation is attempted; the native operation may already have completed.</p></td></tr></tbody>
-            </table></div>
-        </section>
-        
-        
-        
-        
-        
-        
-        
-    </article>
-
-    <article class="api-item" id="NetworkProgress" data-kind="typedef" data-name="networkprogress">
-        <header class="api-item-header">
-            <div>
-                <div class="eyebrow"><span class="kind kind-typedef">typedef</span></div>
-                <h2><a class="anchor" href="#NetworkProgress">NetworkProgress</a></h2>
-            </div>
-            <div class="source-location">jsdoc/net.js:1</div>
-        </header>
-        
-        
-        <div class="description"><p>Transfer progress passed to <a href="globals.html#OnProgress">OnProgress</a>. All values are byte counts. Totals are <b>-1</b> when the server or transport has not reported a positive total. Counters can reset on redirects; compressed transfers may report wire-byte counts rather than decoded response size.</p></div>
-        
-        
-        <section class="member-section">
-            <h3>Properties</h3>
-            <div class="table-wrap"><table class="properties-table">
-                <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
-                <tbody><tr id="Downloaded"><td><code>Downloaded</code></td><td><code>number</code></td><td><p>Bytes received.</p></td></tr><tr id="DownloadTotal"><td><code>DownloadTotal</code></td><td><code>number</code></td><td><p>Total download size, or -1 when unknown.</p></td></tr><tr id="Uploaded"><td><code>Uploaded</code></td><td><code>number</code></td><td><p>Bytes sent.</p></td></tr><tr id="UploadTotal"><td><code>UploadTotal</code></td><td><code>number</code></td><td><p>Total upload size, or -1 when unknown.</p></td></tr></tbody>
-            </table></div>
-        </section>
-        
-        
-        
-        
-        
-        
-        
-    </article>
-
-    <article class="api-item" id="NetworkResponse" data-kind="typedef" data-name="networkresponse">
-        <header class="api-item-header">
-            <div>
-                <div class="eyebrow"><span class="kind kind-typedef">typedef</span></div>
-                <h2><a class="anchor" href="#NetworkResponse">NetworkResponse</a></h2>
-            </div>
-            <div class="source-location">jsdoc/net.js:29</div>
-        </header>
-        
-        
-        <div class="description"><p>Response returned by <a href="net.html#RequestAsync">net.RequestAsync</a> through <a href="NetworkTask.html#Result">Result</a>.</p></div>
-        
-        
-        <section class="member-section">
-            <h3>Properties</h3>
-            <div class="table-wrap"><table class="properties-table">
-                <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
-                <tbody><tr id="Status"><td><code>Status</code></td><td><code>number</code></td><td><p>HTTP status code.</p></td></tr><tr id="Url"><td><code>Url</code></td><td><code>string</code></td><td><p>Effective URL after redirects.</p></td></tr><tr id="NetworkResponse.Headers"><td><code>Headers</code></td><td><code>Object.&lt;string, Array&lt;string&gt;&gt;</code></td><td><p>Response headers, keyed by lowercase name. Each value is an array of strings, including for headers that occur only once. Repeated headers are preserved.</p></td></tr><tr id="NetworkResponse.Body"><td><code>Body</code></td><td><code>string|Uint8Array</code></td><td><p>Response body according to <a href="globals.html#ResponseType">ResponseType</a>.</p></td></tr></tbody>
             </table></div>
         </section>
         

@@ -266,7 +266,7 @@ let utils = {
 
     /**
      * Downloads file from specified URL to save file path.<br>
-     * For new scripts, see {@link net.DownloadAsync} for Promise results, progress and cancellation.
+     * For new scripts, see {@link http.DownloadAsync} for Promise results, progress and cancellation.
      * Result of asynchronous operation can be found in callback {@link module:Callbacks.on_download_file_done on_download_file_done}
      * 
      * Relative filesystem paths are resolved as described in {@link utils.ReadTextFile ReadTextFile}.
@@ -290,7 +290,7 @@ let utils = {
     /**
      * Does HTTP request of specified type to URL
      * with optional user headers and post data.<br>
-     * For new scripts, see {@link net.RequestAsync} for Promise results, progress, cancellation and binary responses.
+     * For new scripts, see {@link http.RequestAsync} for Promise results, progress, cancellation and binary responses.
      *
      * @param {number} type Use 0 for GET, 1 for POST.
      * @param {number} url

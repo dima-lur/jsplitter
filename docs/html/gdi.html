@@ -30,8 +30,8 @@
     </div><div class="nav-page-tree" data-nav-root="gdi">
         <a class="nav-link nav-page-link active" href="gdi.html">gdi</a>
         <div class="nav-page-members" data-nav-members hidden></div>
-    </div><div class="nav-page-tree" data-nav-root="net">
-        <a class="nav-link nav-page-link" href="net.html">net</a>
+    </div><div class="nav-page-tree" data-nav-root="http">
+        <a class="nav-link nav-page-link" href="http.html">http</a>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="performance">
         <a class="nav-link nav-page-link" href="performance.html">performance</a>
@@ -86,6 +86,9 @@
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="D2DStrokeStyle">
         <a class="nav-link nav-page-link" href="D2DStrokeStyle.html">D2DStrokeStyle</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="D2DTextLayout">
+        <a class="nav-link nav-page-link" href="D2DTextLayout.html">D2DTextLayout</a>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="DriveInfo">
         <a class="nav-link nav-page-link" href="DriveInfo.html">DriveInfo</a>
@@ -162,6 +165,9 @@
     </div><div class="nav-page-tree" data-nav-root="HtmlNode">
         <a class="nav-link nav-page-link" href="HtmlNode.html">HtmlNode</a>
         <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="HttpTask">
+        <a class="nav-link nav-page-link" href="HttpTask.html">HttpTask</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="MainMenuManager">
         <a class="nav-link nav-page-link" href="MainMenuManager.html">MainMenuManager</a>
         <div class="nav-page-members" data-nav-members hidden></div>
@@ -170,9 +176,6 @@
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="MessageEvent">
         <a class="nav-link nav-page-link" href="MessageEvent.html">MessageEvent</a>
-        <div class="nav-page-members" data-nav-members hidden></div>
-    </div><div class="nav-page-tree" data-nav-root="NetworkTask">
-        <a class="nav-link nav-page-link" href="NetworkTask.html">NetworkTask</a>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="PanelObject">
         <a class="nav-link nav-page-link" href="PanelObject.html">PanelObject</a>
@@ -250,7 +253,8 @@
         </header>
         
         
-        <div class="description"><p><a href="window.html#DrawMode">DrawMode</a>-aware graphics facade. With <a href="window.html#DrawMode">window.DrawMode</a> set to <b>0</b> its resource factories use GDI+; with <a href="window.html#DrawMode">window.DrawMode</a> set to <b>1</b> they create the corresponding Direct2D resources instead. A Worker uses the <a href="window.html#DrawMode">DrawMode</a> captured when that Worker is created, so the same <b>gdi.*</b> calls match the parent panel graphics backend.</p></div>
+        <div class="description"><p><a href="window.html#DrawMode">DrawMode</a>-aware graphics facade. With <a href="window.html#DrawMode">window.DrawMode</a> set to <b>0</b> its resource factories use GDI+; with <a href="window.html#DrawMode">window.DrawMode</a> set to <b>1</b> they create the corresponding Direct2D resources instead. A Worker uses the <a href="window.html#DrawMode">DrawMode</a> captured when that Worker is created, so the same <b>gdi.*</b> calls match the parent panel graphics backend.</p>
+<p>Most resource factories throw on failure; Image and LoadSVG return null for ordinary file/decode failures. In Direct2D mode these methods delegate to d2d.* and return Direct2D objects, with the same creation/error semantics as the corresponding d2d method.</p></div>
         
         
         
@@ -268,7 +272,7 @@
                 <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
                 <h2><a class="anchor" href="#Brush">Brush</a></h2>
             </div>
-            <div class="source-location">jsdoc/gdi.js:9</div>
+            <div class="source-location">jsdoc/gdi.js:11</div>
         </header>
         <pre class="signature"><code>Brush(type, param1, param2, param3, param4)</code></pre>
         
@@ -286,12 +290,12 @@
         
         <section class="member-section compact-section">
             <h3>Returns</h3>
-            <div><code><a class="type-link" href="GdiBrush.html#GdiBrush">GdiBrush</a></code> — <p>Brush object used in Draw/Fill methods</p></div>
+            <div><code><a class="type-link" href="GdiBrush.html#GdiBrush">GdiBrush</a>|<a class="type-link" href="D2DBrush.html#D2DBrush">D2DBrush</a></code> — <p>Brush object for the active graphics backend, used in Draw/Fill methods.</p></div>
         </section>
         
         <section class="member-section compact-section">
             <h3>Throws</h3>
-            <div><code><a class="type-link" href="globals.html#Error">Error</a></code> — <p>If the brush parameters are invalid, including malformed points, radius values, gradient stops, or bitmap input.</p></div>
+            <div><code><a class="type-link" href="globals.html#Error">Error</a></code> — <p>If the brush parameters are invalid or brush creation fails. In Direct2D mode the corresponding Direct2D resource errors also apply.</p></div>
         </section>
         
         
@@ -309,7 +313,7 @@
                 <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
                 <h2><a class="anchor" href="#CreateImage">CreateImage</a></h2>
             </div>
-            <div class="source-location">jsdoc/gdi.js:40</div>
+            <div class="source-location">jsdoc/gdi.js:42</div>
         </header>
         <pre class="signature"><code>CreateImage(w, h)</code></pre>
         
@@ -327,9 +331,13 @@
         
         <section class="member-section compact-section">
             <h3>Returns</h3>
-            <div><code><a class="type-link" href="GdiBitmap.html#GdiBitmap">GdiBitmap</a></code></div>
+            <div><code><a class="type-link" href="GdiBitmap.html#GdiBitmap">GdiBitmap</a>|<a class="type-link" href="D2DBitmap.html#D2DBitmap">D2DBitmap</a></code> — <p>Created bitmap for the active graphics backend.</p></div>
         </section>
         
+        <section class="member-section compact-section">
+            <h3>Throws</h3>
+            <div><code><a class="type-link" href="globals.html#Error">Error</a></code> — <p>If bitmap creation fails (or Direct2D is unavailable/uninitialized in Direct2D mode).</p></div>
+        </section>
         
         
         
@@ -342,7 +350,7 @@
                 <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
                 <h2><a class="anchor" href="#CreateImageFromPixelData">CreateImageFromPixelData</a></h2>
             </div>
-            <div class="source-location">jsdoc/gdi.js:48</div>
+            <div class="source-location">jsdoc/gdi.js:51</div>
         </header>
         <pre class="signature"><code>CreateImageFromPixelData(pixelData, width, height, format = &quot;bgra32&quot;)</code></pre>
         
@@ -360,12 +368,12 @@
         
         <section class="member-section compact-section">
             <h3>Returns</h3>
-            <div><code><a class="type-link" href="GdiBitmap.html#GdiBitmap">GdiBitmap</a></code> — <p>null if was an error (for example pixelData array length is not suitable for the specified parameters)</p></div>
+            <div><code><a class="type-link" href="GdiBitmap.html#GdiBitmap">GdiBitmap</a>|<a class="type-link" href="D2DBitmap.html#D2DBitmap">D2DBitmap</a></code> — <p>The created bitmap for the active backend; not null on creation failure.</p></div>
         </section>
         
         <section class="member-section compact-section">
             <h3>Throws</h3>
-            <div><code><a class="type-link" href="globals.html#Error">Error</a></code> — <p>If <b>data</b> is not a non-empty <b>Uint8Array</b>.</p></div>
+            <div><code><a class="type-link" href="globals.html#Error">Error</a></code> — <p>If pixelData is not a non-empty Uint8Array, the pixel data/format is invalid, or bitmap creation fails (including Direct2D initialization failures when using that backend).</p></div>
         </section>
         
         
@@ -383,7 +391,7 @@
                 <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
                 <h2><a class="anchor" href="#Font">Font</a></h2>
             </div>
-            <div class="source-location">jsdoc/gdi.js:68</div>
+            <div class="source-location">jsdoc/gdi.js:71</div>
         </header>
         <pre class="signature"><code>Font(name, size_px, style)</code></pre>
         
@@ -401,9 +409,13 @@
         
         <section class="member-section compact-section">
             <h3>Returns</h3>
-            <div><code>?<a class="type-link" href="GdiFont.html#GdiFont">GdiFont</a></code> — <p>null, if font is not present.</p></div>
+            <div><code><a class="type-link" href="GdiFont.html#GdiFont">GdiFont</a>|<a class="type-link" href="D2DFont.html#D2DFont">D2DFont</a></code> — <p>The created font for the active graphics backend; creation failures are exceptions, not null.</p></div>
         </section>
         
+        <section class="member-section compact-section">
+            <h3>Throws</h3>
+            <div><code><a class="type-link" href="globals.html#Error">Error</a></code> — <p>If font creation fails (including Direct2D initialization failures when using that backend).</p></div>
+        </section>
         
         
         
@@ -416,7 +428,7 @@
                 <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
                 <h2><a class="anchor" href="#Image">Image</a></h2>
             </div>
-            <div class="source-location">jsdoc/gdi.js:82</div>
+            <div class="source-location">jsdoc/gdi.js:86</div>
         </header>
         <pre class="signature"><code>Image(path)</code></pre>
         
@@ -435,7 +447,7 @@
         
         <section class="member-section compact-section">
             <h3>Returns</h3>
-            <div><code>?<a class="type-link" href="GdiBitmap.html#GdiBitmap">GdiBitmap</a></code> — <p>null, if image failed to load.</p></div>
+            <div><code>?(<a class="type-link" href="GdiBitmap.html#GdiBitmap">GdiBitmap</a>|<a class="type-link" href="D2DBitmap.html#D2DBitmap">D2DBitmap</a>)</code> — <p>Bitmap for the active backend, or null if the image could not be loaded.</p></div>
         </section>
         
         
@@ -454,7 +466,7 @@
                 <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
                 <h2><a class="anchor" href="#LoadImageAsync">LoadImageAsync</a></h2>
             </div>
-            <div class="source-location">jsdoc/gdi.js:99</div>
+            <div class="source-location">jsdoc/gdi.js:103</div>
         </header>
         <pre class="signature"><code>LoadImageAsync(window_id, path)</code></pre>
         
@@ -496,7 +508,7 @@
                 <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
                 <h2><a class="anchor" href="#LoadImageAsyncV2">LoadImageAsyncV2</a></h2>
             </div>
-            <div class="source-location">jsdoc/gdi.js:114</div>
+            <div class="source-location">jsdoc/gdi.js:118</div>
         </header>
         <pre class="signature"><code>LoadImageAsyncV2(window_id, path)</code></pre>
         
@@ -515,7 +527,7 @@
         
         <section class="member-section compact-section">
             <h3>Returns</h3>
-            <div><code>Promise.&lt;?<a class="type-link" href="GdiBitmap.html#GdiBitmap">GdiBitmap</a>&gt;</code></div>
+            <div><code>Promise.&lt;?(<a class="type-link" href="GdiBitmap.html#GdiBitmap">GdiBitmap</a>|<a class="type-link" href="D2DBitmap.html#D2DBitmap">D2DBitmap</a>)&gt;</code> — <p>Resolves to the bitmap type for the active graphics backend, or null if loading failed.</p></div>
         </section>
         
         <section class="member-section compact-section">
@@ -538,7 +550,7 @@
                 <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
                 <h2><a class="anchor" href="#LoadSVG">LoadSVG</a></h2>
             </div>
-            <div class="source-location">jsdoc/gdi.js:130</div>
+            <div class="source-location">jsdoc/gdi.js:134</div>
         </header>
         <pre class="signature"><code>LoadSVG(path_or_xml, max_width)</code></pre>
         
@@ -557,7 +569,7 @@
         
         <section class="member-section compact-section">
             <h3>Returns</h3>
-            <div><code>?<a class="type-link" href="GdiBitmap.html#GdiBitmap">GdiBitmap</a></code> — <p>Rasterized bitmap, null in case of error</p></div>
+            <div><code>?(<a class="type-link" href="GdiBitmap.html#GdiBitmap">GdiBitmap</a>|<a class="type-link" href="D2DBitmap.html#D2DBitmap">D2DBitmap</a>)</code> — <p>Rasterized bitmap for the active backend, or null on an ordinary SVG load/decode failure.</p></div>
         </section>
         
         

@@ -1,0 +1,362 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>TextLayout.js — JSplitter source example</title>
+    <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+    <aside class="sidebar">
+        <a class="brand" href="index.html">JSplitter API</a>
+        <div class="search-box">
+            <input id="doc-search" type="search" placeholder="Search API" autocomplete="off">
+            <div id="search-results" class="search-results" hidden></div>
+        </div>
+        <nav class="nav-groups">
+            <div class="nav-page-tree" data-nav-root="__globals__">
+        <a class="nav-link nav-page-link" href="globals.html">Globals</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div>
+            <div class="nav-group"><div class="nav-title">Namespaces</div><div class="nav-page-tree" data-nav-root="console">
+        <a class="nav-link nav-page-link" href="console.html">console</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="d2d">
+        <a class="nav-link nav-page-link" href="d2d.html">d2d</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="fb">
+        <a class="nav-link nav-page-link" href="fb.html">fb</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="gdi">
+        <a class="nav-link nav-page-link" href="gdi.html">gdi</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="http">
+        <a class="nav-link nav-page-link" href="http.html">http</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="performance">
+        <a class="nav-link nav-page-link" href="performance.html">performance</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="plman">
+        <a class="nav-link nav-page-link" href="plman.html">plman</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="utils">
+        <a class="nav-link nav-page-link" href="utils.html">utils</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="vis">
+        <a class="nav-link nav-page-link" href="vis.html">vis</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="window">
+        <a class="nav-link nav-page-link" href="window.html">window</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div></div><div class="nav-group"><div class="nav-title">Classes</div><div class="nav-page-tree" data-nav-root="ActiveXObject">
+        <a class="nav-link nav-page-link" href="ActiveXObject.html">ActiveXObject</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="BinaryReader">
+        <a class="nav-link nav-page-link" href="BinaryReader.html">BinaryReader</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="BinaryWriter">
+        <a class="nav-link nav-page-link" href="BinaryWriter.html">BinaryWriter</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="BroadcastChannel">
+        <a class="nav-link nav-page-link" href="BroadcastChannel.html">BroadcastChannel</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="ButtonObject">
+        <a class="nav-link nav-page-link" href="ButtonObject.html">ButtonObject</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="ContextMenuManager">
+        <a class="nav-link nav-page-link" href="ContextMenuManager.html">ContextMenuManager</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="D2DBitmap">
+        <a class="nav-link nav-page-link" href="D2DBitmap.html">D2DBitmap</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="D2DBrush">
+        <a class="nav-link nav-page-link" href="D2DBrush.html">D2DBrush</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="D2DCompileInfo">
+        <a class="nav-link nav-page-link" href="D2DCompileInfo.html">D2DCompileInfo</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="D2DEffect">
+        <a class="nav-link nav-page-link" href="D2DEffect.html">D2DEffect</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="D2DFont">
+        <a class="nav-link nav-page-link" href="D2DFont.html">D2DFont</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="D2DGraphics">
+        <a class="nav-link nav-page-link" href="D2DGraphics.html">D2DGraphics</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="D2DStrokeStyle">
+        <a class="nav-link nav-page-link" href="D2DStrokeStyle.html">D2DStrokeStyle</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="D2DTextLayout">
+        <a class="nav-link nav-page-link" href="D2DTextLayout.html">D2DTextLayout</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="DriveInfo">
+        <a class="nav-link nav-page-link" href="DriveInfo.html">DriveInfo</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="DropTargetAction">
+        <a class="nav-link nav-page-link" href="DropTargetAction.html">DropTargetAction</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="Enumerator">
+        <a class="nav-link nav-page-link" href="Enumerator.html">Enumerator</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="ErrorEvent">
+        <a class="nav-link nav-page-link" href="ErrorEvent.html">ErrorEvent</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="Event">
+        <a class="nav-link nav-page-link" href="Event.html">Event</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="EventTarget">
+        <a class="nav-link nav-page-link" href="EventTarget.html">EventTarget</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="FbAudioChunk">
+        <a class="nav-link nav-page-link" href="FbAudioChunk.html">FbAudioChunk</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="FbFileInfo">
+        <a class="nav-link nav-page-link" href="FbFileInfo.html">FbFileInfo</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="FbMetadbHandle">
+        <a class="nav-link nav-page-link" href="FbMetadbHandle.html">FbMetadbHandle</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="FbMetadbHandleList">
+        <a class="nav-link nav-page-link" href="FbMetadbHandleList.html">FbMetadbHandleList</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="FbPlaybackQueueItem">
+        <a class="nav-link nav-page-link" href="FbPlaybackQueueItem.html">FbPlaybackQueueItem</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="FbPlayingItemLocation">
+        <a class="nav-link nav-page-link" href="FbPlayingItemLocation.html">FbPlayingItemLocation</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="FbPlaylistRecycler">
+        <a class="nav-link nav-page-link" href="FbPlaylistRecycler.html">FbPlaylistRecycler</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="FbProfiler">
+        <a class="nav-link nav-page-link" href="FbProfiler.html">FbProfiler</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="FbTitleFormat">
+        <a class="nav-link nav-page-link" href="FbTitleFormat.html">FbTitleFormat</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="FbTooltip">
+        <a class="nav-link nav-page-link" href="FbTooltip.html">FbTooltip</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="FbUiSelectionHolder">
+        <a class="nav-link nav-page-link" href="FbUiSelectionHolder.html">FbUiSelectionHolder</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="FbWindow">
+        <a class="nav-link nav-page-link" href="FbWindow.html">FbWindow</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="GdiBitmap">
+        <a class="nav-link nav-page-link" href="GdiBitmap.html">GdiBitmap</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="GdiBrush">
+        <a class="nav-link nav-page-link" href="GdiBrush.html">GdiBrush</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="GdiFont">
+        <a class="nav-link nav-page-link" href="GdiFont.html">GdiFont</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="GdiGraphics">
+        <a class="nav-link nav-page-link" href="GdiGraphics.html">GdiGraphics</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="GdiRawBitmap">
+        <a class="nav-link nav-page-link" href="GdiRawBitmap.html">GdiRawBitmap</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="HtmlDocument">
+        <a class="nav-link nav-page-link" href="HtmlDocument.html">HtmlDocument</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="HtmlNode">
+        <a class="nav-link nav-page-link" href="HtmlNode.html">HtmlNode</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="HttpTask">
+        <a class="nav-link nav-page-link" href="HttpTask.html">HttpTask</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="MainMenuManager">
+        <a class="nav-link nav-page-link" href="MainMenuManager.html">MainMenuManager</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="MenuObject">
+        <a class="nav-link nav-page-link" href="MenuObject.html">MenuObject</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="MessageEvent">
+        <a class="nav-link nav-page-link" href="MessageEvent.html">MessageEvent</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="PanelObject">
+        <a class="nav-link nav-page-link" href="PanelObject.html">PanelObject</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="PerformanceObserver">
+        <a class="nav-link nav-page-link" href="PerformanceObserver.html">PerformanceObserver</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="PerformanceObserverEntryList">
+        <a class="nav-link nav-page-link" href="PerformanceObserverEntryList.html">PerformanceObserverEntryList</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="PromiseRejectionEvent">
+        <a class="nav-link nav-page-link" href="PromiseRejectionEvent.html">PromiseRejectionEvent</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="RunResult">
+        <a class="nav-link nav-page-link" href="RunResult.html">RunResult</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="ScriptDialog">
+        <a class="nav-link nav-page-link" href="ScriptDialog.html">ScriptDialog</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="SQLiteDatabase">
+        <a class="nav-link nav-page-link" href="SQLiteDatabase.html">SQLiteDatabase</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="SQLiteStatement">
+        <a class="nav-link nav-page-link" href="SQLiteStatement.html">SQLiteStatement</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="TextReader">
+        <a class="nav-link nav-page-link" href="TextReader.html">TextReader</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="TextWriter">
+        <a class="nav-link nav-page-link" href="TextWriter.html">TextWriter</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="ThemeManager">
+        <a class="nav-link nav-page-link" href="ThemeManager.html">ThemeManager</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="Visualization">
+        <a class="nav-link nav-page-link" href="Visualization.html">Visualization</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="Worker">
+        <a class="nav-link nav-page-link" href="Worker.html">Worker</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="WorkerGlobalScope">
+        <a class="nav-link nav-page-link" href="WorkerGlobalScope.html">WorkerGlobalScope</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div></div><div class="nav-group"><div class="nav-title">Modules</div><div class="nav-page-tree" data-nav-root="module:Callbacks">
+        <a class="nav-link nav-page-link" href="module-Callbacks.html">Callbacks</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="module:Codepages">
+        <a class="nav-link nav-page-link" href="module-Codepages.html">Codepages</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="module:Effects">
+        <a class="nav-link nav-page-link" href="module-Effects.html">Effects</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><a class="nav-link" href="module-ESModules.html">ESModules</a><div class="nav-page-tree" data-nav-root="module:Flags">
+        <a class="nav-link nav-page-link" href="module-Flags.html">Flags</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="module:Helpers">
+        <a class="nav-link nav-page-link" href="module-Helpers.html">Helpers</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="module:Matrix">
+        <a class="nav-link nav-page-link" href="module-Matrix.html">Matrix</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><a class="nav-link" href="module-TitleFormatting.html">TitleFormatting</a><a class="nav-link" href="module-Visualizations.html">Visualizations</a><a class="nav-link" href="module-WebAssembly.html">WebAssembly</a></div>
+            <div class="nav-group"><div class="nav-title">Tools</div><a class="nav-link " href="audit.html">Documentation audit</a></div>
+        </nav></aside>
+    <main class="content">
+        <div class="page-top"><a href="index.html">Documentation</a><span>/</span><b>Source example</b></div>
+        <header class="source-header">
+            <div class="eyebrow">Example source</div>
+            <h1>samples/d2d/TextLayout.js</h1>
+            <div class="source-references"><b>Referenced by:</b><a href="d2d.html#TextLayout">d2d.TextLayout</a><a href="D2DTextLayout.html#D2DTextLayout">D2DTextLayout</a><a href="D2DGraphics.html#DrawTextLayout">D2DGraphics#DrawTextLayout</a></div>
+        </header>
+        <pre class="source-code"><code><span class="tok-string">&quot;use strict&quot;</span>;
+
+<span class="tok-comment">// Persistent DirectWrite layout: resize it, do not recreate it in on_paint.</span>
+window.DrawMode = <span class="tok-number">1</span>;
+
+<span class="tok-keyword">const</span> BG = <span class="tok-number">0xFF171B24</span>;
+<span class="tok-keyword">const</span> TEXT = <span class="tok-number">0xFFF0F2F6</span>;
+<span class="tok-keyword">const</span> MUTED = <span class="tok-number">0xFFAEB9CB</span>;
+<span class="tok-keyword">const</span> SELECTED = <span class="tok-number">0x994F85D4</span>;
+<span class="tok-keyword">const</span> CARET = <span class="tok-number">0xFFFFC86A</span>;
+<span class="tok-keyword">const</span> MARGIN = <span class="tok-number">22</span>;
+<span class="tok-keyword">const</span> BODY_TOP = <span class="tok-number">74</span>;
+
+<span class="tok-keyword">const</span> font = d2d.Font(<span class="tok-string">&quot;Segoe UI&quot;</span>, <span class="tok-number">17</span>, <span class="tok-number">0</span>);
+<span class="tok-keyword">const</span> captionFont = d2d.Font(<span class="tok-string">&quot;Segoe UI&quot;</span>, <span class="tok-number">12</span>, <span class="tok-number">0</span>);
+
+<span class="tok-keyword">const</span> text =
+    <span class="tok-string">&quot;D2DTextLayout creates a native DirectWrite layout once and reuses it across paint calls. &quot;</span> +
+    <span class="tok-string">&quot;Resizing changes MaxWidth without rebuilding the text from JavaScript.\n\n&quot;</span> +
+    <span class="tok-string">&quot;Drag across these words to select a range. Click to position a caret. &quot;</span> +
+    <span class="tok-string">&quot;Press W to toggle wrapping, A to cycle alignment, or L to change line spacing.\n\n&quot;</span> +
+    <span class="tok-string">&quot;HitTestPoint maps mouse coordinates to text positions; HitTestTextPosition returns &quot;</span> +
+    <span class="tok-string">&quot;the caret geometry; HitTestTextRange provides one or more rectangles for the selection.&quot;</span>;
+
+<span class="tok-keyword">const</span> layout = d2d.TextLayout(text, font, <span class="tok-number">400</span>, <span class="tok-number">4096</span>);
+<span class="tok-keyword">let</span> ww = <span class="tok-number">400</span>;
+<span class="tok-keyword">let</span> wh = <span class="tok-number">280</span>;
+<span class="tok-keyword">let</span> anchor = <span class="tok-number">0</span>;
+<span class="tok-keyword">let</span> caret = <span class="tok-number">0</span>;
+<span class="tok-keyword">let</span> dragging = <span class="tok-literal">false</span>;
+<span class="tok-keyword">let</span> selectionRects = [];
+<span class="tok-keyword">let</span> caretMetrics = layout.HitTestTextPosition(<span class="tok-number">0</span>, <span class="tok-literal">false</span>);
+<span class="tok-keyword">let</span> lineSpacingUniform = <span class="tok-literal">false</span>;
+
+<span class="tok-keyword">function</span> refreshGeometry() {
+    <span class="tok-keyword">const</span> begin = Math.min(anchor, caret);
+    <span class="tok-keyword">const</span> length = Math.abs(anchor - caret);
+    selectionRects = length ? layout.HitTestTextRange(begin, length) : [];
+    caretMetrics = layout.HitTestTextPosition(caret, <span class="tok-literal">false</span>);
+}
+
+<span class="tok-keyword">function</span> on_size(width, height) {
+    ww = width;
+    wh = height;
+    layout.MaxWidth = Math.max(<span class="tok-number">1</span>, width - MARGIN * <span class="tok-number">2</span>);
+    refreshGeometry();
+}
+
+<span class="tok-keyword">function</span> hitPosition(x, y) {
+    <span class="tok-keyword">const</span> hit = layout.HitTestPoint(x - MARGIN, y - BODY_TOP);
+    <span class="tok-keyword">return</span> Math.min(text.length, hit.TextPosition + (hit.IsTrailingHit ? hit.Length : <span class="tok-number">0</span>));
+}
+
+<span class="tok-keyword">function</span> on_mouse_lbtn_down(x, y) {
+    <span class="tok-keyword">if</span> (y &lt; BODY_TOP) <span class="tok-keyword">return</span>;
+    anchor = caret = hitPosition(x, y);
+    dragging = <span class="tok-literal">true</span>;
+    refreshGeometry();
+    window.Repaint();
+}
+
+<span class="tok-keyword">function</span> on_mouse_move(x, y) {
+    <span class="tok-keyword">if</span> (!dragging) <span class="tok-keyword">return</span>;
+    <span class="tok-keyword">const</span> position = hitPosition(x, y);
+    <span class="tok-keyword">if</span> (caret === position) <span class="tok-keyword">return</span>;
+    caret = position;
+    refreshGeometry();
+    window.Repaint();
+}
+
+<span class="tok-keyword">function</span> on_mouse_lbtn_up() {
+    dragging = <span class="tok-literal">false</span>;
+}
+
+<span class="tok-keyword">function</span> on_key_down(vkey) {
+    <span class="tok-keyword">if</span> (vkey === <span class="tok-number">0x57</span>) { <span class="tok-comment">// W: wrapping</span>
+        layout.WordWrapping = layout.WordWrapping === <span class="tok-number">0</span> ? <span class="tok-number">1</span> : <span class="tok-number">0</span>;
+    }
+    <span class="tok-keyword">else</span> <span class="tok-keyword">if</span> (vkey === <span class="tok-number">0x41</span>) { <span class="tok-comment">// A: leading / trailing / center</span>
+        layout.TextAlignment = (layout.TextAlignment + <span class="tok-number">1</span>) % <span class="tok-number">3</span>;
+    }
+    <span class="tok-keyword">else</span> <span class="tok-keyword">if</span> (vkey === <span class="tok-number">0x4C</span>) { <span class="tok-comment">// L: default / uniform line spacing</span>
+        lineSpacingUniform = !lineSpacingUniform;
+        layout.SetLineSpacing(lineSpacingUniform ? <span class="tok-number">1</span> : <span class="tok-number">0</span>, lineSpacingUniform ? <span class="tok-number">27</span> : <span class="tok-number">0</span>, lineSpacingUniform ? <span class="tok-number">20</span> : <span class="tok-number">0</span>);
+    }
+    <span class="tok-keyword">else</span> <span class="tok-keyword">return</span>;
+    refreshGeometry();
+    window.Repaint();
+}
+
+<span class="tok-keyword">function</span> on_paint(gr) {
+    gr.FillSolidRect(<span class="tok-number">0</span>, <span class="tok-number">0</span>, ww, wh, BG);
+    gr.DrawText(<span class="tok-string">&quot;DirectWrite text layout&quot;</span>, captionFont, TEXT, MARGIN, <span class="tok-number">10</span>, ww - <span class="tok-number">2</span> * MARGIN, <span class="tok-number">23</span>, <span class="tok-number">0</span>);
+    gr.DrawText(<span class="tok-string">&quot;Drag to select  |  W: wrap  A: align  L: spacing&quot;</span>, captionFont, MUTED,
+        MARGIN, <span class="tok-number">37</span>, ww - <span class="tok-number">2</span> * MARGIN, <span class="tok-number">24</span>, <span class="tok-number">0</span>);
+
+    gr.PushClip(MARGIN, BODY_TOP, Math.max(<span class="tok-number">0</span>, ww - <span class="tok-number">2</span> * MARGIN), Math.max(<span class="tok-number">0</span>, wh - BODY_TOP - <span class="tok-number">10</span>));
+    <span class="tok-keyword">for</span> (<span class="tok-keyword">const</span> region <span class="tok-keyword">of</span> selectionRects) {
+        gr.FillSolidRect(MARGIN + region.Left, BODY_TOP + region.Top,
+            region.Width, region.Height, SELECTED);
+    }
+    gr.DrawTextLayout(layout, MARGIN, BODY_TOP, TEXT);
+    <span class="tok-keyword">if</span> (!dragging &amp;&amp; anchor === caret) {
+        gr.DrawLine(MARGIN + caretMetrics.X, BODY_TOP + caretMetrics.Y,
+            MARGIN + caretMetrics.X, BODY_TOP + caretMetrics.Y + caretMetrics.Height,
+            <span class="tok-number">1</span>, CARET);
+    }
+    gr.PopClip();
+}
+</code></pre></main>
+    <script src="assets/search-data.js"></script><script src="assets/app.js"></script>
+</body>
+</html>

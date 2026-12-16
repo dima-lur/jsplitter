@@ -376,6 +376,131 @@ function D2DBitmap(arg) {
 }
 
 /**
+ * Reusable DirectWrite text layout created by {@link d2d.TextLayout d2d.TextLayout}.
+ * Stores the text, its line wrapping and measured geometry natively. Reuse it for painting and
+ * hit testing; do not create a layout inside {@link module:Callbacks.on_paint on_paint}.
+ * Changing MaxWidth, MaxHeight, WordWrapping, TextAlignment or line spacing recomputes geometry
+ * as needed. Coordinates from hit testing are relative to the layout origin; DrawTextLayout
+ * adds its own drawing origin.
+ *
+ * Positions and Length count UTF-16 code units (JavaScript string indices).
+ * This object cannot be constructed with `new`, and is neither cloneable nor transferable.
+ *
+ * @constructor
+ * @sourceFile ../../component/samples/d2d/TextLayout.js
+ * @worker
+ */
+function D2DTextLayout() {
+    /**
+     * Layout text length in UTF-16 code units (including newline characters).
+     * @type {number}
+     * @readonly
+     * @worker
+     */
+    this.Length = undefined;
+
+    /**
+     * Maximum width in DIPs. Reassign on resize to reuse the same layout.
+     * @type {number}
+     * @worker
+     */
+    this.MaxWidth = undefined;
+
+    /**
+     * Maximum height in DIPs. Does not change the source string.
+     * @type {number}
+     * @worker
+     */
+    this.MaxHeight = undefined;
+
+    /**
+     * Paragraph text alignment: 0 Leading, 1 Trailing, 2 Center, 3 Justified.
+     * Leading and Trailing respect the text reading direction.
+     * @type {number}
+     * @worker
+     */
+    this.TextAlignment = undefined;
+
+    /**
+     * Wrapping mode: 0 Wrap, 1 NoWrap, 2 EmergencyBreak, 3 WholeWord, 4 Character.
+     * @type {number}
+     * @worker
+     */
+    this.WordWrapping = undefined;
+
+    /**
+     * Overall DirectWrite text metrics. Width and Height measure laid-out text;
+     * LayoutWidth and LayoutHeight are the limits of the layout box.
+     * @return {Object} Left, Top, Width, WidthIncludingTrailingWhitespace, Height, LayoutWidth, LayoutHeight, MaxBidiReorderingDepth and LineCount.
+     * @throws {Error} If DirectWrite cannot measure the text.
+     * @worker
+     */
+    this.GetMetrics = function () { };
+
+    /**
+     * Per-line geometry and text ranges. Newline characters are included in Length.
+     * TextPosition is the first UTF-16 code unit of that line.
+     * Avoid calling this on every paint for very long documents.
+     * @return {Array<Object>} Each entry contains TextPosition, Length, TrailingWhitespaceLength, NewlineLength, Height, Baseline and IsTrimmed.
+     * @throws {Error} If DirectWrite cannot retrieve the line metrics.
+     * @worker
+     */
+    this.GetLineMetrics = function () { };
+
+    /**
+     * Returns the current line spacing configuration.
+     * @return {Object} Method (0 Default or 1 Uniform), Spacing and Baseline.
+     * @worker
+     */
+    this.GetLineSpacing = function () { };
+
+    /**
+     * Changes the native line-spacing mode. Method 0 uses DirectWrite's default line spacing;
+     * method 1 applies the specified uniform spacing and baseline (both in DIPs).
+     * Both numeric arguments must be finite and non-negative. To restore defaults, use (0, 0, 0).
+     * @param {number} method 0 Default or 1 Uniform.
+     * @param {number} spacing Line height in DIPs for Uniform mode.
+     * @param {number} baseline Baseline offset in DIPs for Uniform mode.
+     * @throws {Error} If the arguments are invalid or DirectWrite rejects the settings.
+     * @worker
+     */
+    this.SetLineSpacing = function (method, spacing, baseline) { };
+
+    /**
+     * Maps a point in layout-local DIPs to a text cluster. Returns flags indicating whether
+     * the point lies inside the text and whether the trailing edge of the cluster was hit.
+     * @param {number} x X relative to the layout's drawing origin.
+     * @param {number} y Y relative to the layout's drawing origin.
+     * @return {Object} TextPosition, Length, Left, Top, Width, Height, BidiLevel, IsText, IsTrimmed, IsTrailingHit and IsInside.
+     * @throws {Error} If coordinates are invalid or the hit test fails.
+     * @worker
+     */
+    this.HitTestPoint = function (x, y) { };
+
+    /**
+     * Maps a UTF-16 text offset to its caret position in local layout DIPs.
+     * Position may equal Length to address the end of the text.
+     * @param {number} position UTF-16 code-unit offset from 0 through Length.
+     * @param {boolean} trailing True to use the trailing edge of the cluster.
+     * @return {Object} X, Y, TextPosition, Length, Left, Top, Width, Height, BidiLevel, IsText and IsTrimmed.
+     * @throws {Error} If the offset is invalid or DirectWrite rejects the request.
+     * @worker
+     */
+    this.HitTestTextPosition = function (position, trailing) { };
+
+    /**
+     * Returns rectangles for a UTF-16 range in local layout DIPs. A range spanning multiple
+     * wrapped lines can return multiple rectangles. An empty range returns [].
+     * @param {number} position Range start from 0 through Length.
+     * @param {number} length Number of UTF-16 code units; position + length must not exceed Length.
+     * @return {Array<Object>} Each entry has TextPosition, Length, Left, Top, Width, Height, BidiLevel, IsText and IsTrimmed.
+     * @throws {Error} If the range is invalid or DirectWrite cannot calculate its geometry.
+     * @worker
+     */
+    this.HitTestTextRange = function (position, length) { };
+}
+
+/**
  * Constructor may fail if font is not present.<br>
  *
  * Performance note: try caching and reusing {@link D2DFont} objects,
@@ -924,6 +1049,23 @@ function D2DGraphics() {
      * @worker
      */
     this.DrawPolygon = function (colour_or_brush, line_width, points, strokeStyle) { }; // (void)
+
+    /**
+     * Draws a persistent {@link D2DTextLayout} at the specified origin (DIPs) using
+     * the supplied ARGB colour or {@link D2DBrush}. The same layout can be drawn many
+     * times or after MaxWidth changes without rebuilding its source text.
+     * Use {@link D2DGraphics#PushClip PushClip} / PopClip to clip scrolling text.
+     * Hit-test coordinates are relative to this drawing origin.
+     *
+     * @param {D2DTextLayout} layout Previously created DirectWrite layout.
+     * @param {number} x Drawing origin X in DIPs.
+     * @param {number} y Drawing origin Y in DIPs.
+     * @param {(number|D2DBrush)} colour_or_brush ARGB colour or Direct2D brush.
+     * @throws {Error} If the layout/brush is invalid or the drawing operation fails.
+     * @sourceFile ../../component/samples/d2d/TextLayout.js
+     * @worker
+     */
+    this.DrawTextLayout = function (layout, x, y, colour_or_brush) { };
 
     /**
      * Should be only used when {@link D2DGraphics#DrawText DrawText} is not applicable.

@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
-    <title>net — JSplitter API</title>
+    <title>D2DTextLayout — JSplitter API</title>
     <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
@@ -30,8 +30,8 @@
     </div><div class="nav-page-tree" data-nav-root="gdi">
         <a class="nav-link nav-page-link" href="gdi.html">gdi</a>
         <div class="nav-page-members" data-nav-members hidden></div>
-    </div><div class="nav-page-tree" data-nav-root="net">
-        <a class="nav-link nav-page-link active" href="net.html">net</a>
+    </div><div class="nav-page-tree" data-nav-root="http">
+        <a class="nav-link nav-page-link" href="http.html">http</a>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="performance">
         <a class="nav-link nav-page-link" href="performance.html">performance</a>
@@ -86,6 +86,9 @@
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="D2DStrokeStyle">
         <a class="nav-link nav-page-link" href="D2DStrokeStyle.html">D2DStrokeStyle</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="D2DTextLayout">
+        <a class="nav-link nav-page-link active" href="D2DTextLayout.html">D2DTextLayout</a>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="DriveInfo">
         <a class="nav-link nav-page-link" href="DriveInfo.html">DriveInfo</a>
@@ -162,6 +165,9 @@
     </div><div class="nav-page-tree" data-nav-root="HtmlNode">
         <a class="nav-link nav-page-link" href="HtmlNode.html">HtmlNode</a>
         <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="HttpTask">
+        <a class="nav-link nav-page-link" href="HttpTask.html">HttpTask</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="MainMenuManager">
         <a class="nav-link nav-page-link" href="MainMenuManager.html">MainMenuManager</a>
         <div class="nav-page-members" data-nav-members hidden></div>
@@ -170,9 +176,6 @@
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="MessageEvent">
         <a class="nav-link nav-page-link" href="MessageEvent.html">MessageEvent</a>
-        <div class="nav-page-members" data-nav-members hidden></div>
-    </div><div class="nav-page-tree" data-nav-root="NetworkTask">
-        <a class="nav-link nav-page-link" href="NetworkTask.html">NetworkTask</a>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="PanelObject">
         <a class="nav-link nav-page-link" href="PanelObject.html">PanelObject</a>
@@ -238,19 +241,46 @@
             <div class="nav-group"><div class="nav-title">Tools</div><a class="nav-link " href="audit.html">Documentation audit</a></div>
         </nav></aside>
     <main class="content">
-        <div class="page-top"><a href="index.html">Documentation</a><span>/</span><b>net</b></div>
+        <div class="page-top"><a href="index.html">Documentation</a><span>/</span><b>D2DTextLayout</b></div>
         
-    <article class="api-item" id="net" data-kind="namespace" data-name="net">
+    <article class="api-item" id="D2DTextLayout" data-kind="class" data-name="d2dtextlayout">
         <header class="api-item-header">
             <div>
-                <div class="eyebrow"><span class="kind kind-namespace">namespace</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
-                <h2><a class="anchor" href="#net">net</a></h2>
+                <div class="eyebrow"><span class="kind kind-class">class</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
+                <h2><a class="anchor" href="#D2DTextLayout">D2DTextLayout</a></h2>
             </div>
-            <div class="source-location">jsdoc/net.js:49</div>
+            <div class="source-location">jsdoc/objects/d2d.js:378</div>
         </header>
+        <pre class="signature"><code>D2DTextLayout()</code></pre>
+        
+        <div class="description"><p>Reusable DirectWrite text layout created by <a href="d2d.html#TextLayout">d2d.TextLayout</a>. Stores the text, its line wrapping and measured geometry natively. Reuse it for painting and hit testing; do not create a layout inside <a href="module-Callbacks.html#on_paint">on_paint</a>. Changing MaxWidth, MaxHeight, WordWrapping, TextAlignment or line spacing recomputes geometry as needed. Coordinates from hit testing are relative to the layout origin; DrawTextLayout adds its own drawing origin.</p>
+<p>Positions and Length count UTF-16 code units (JavaScript string indices). This object cannot be constructed with <code>new</code>, and is neither cloneable nor transferable.</p></div>
         
         
-        <div class="description"><p>Asynchronous HTTP(S) requests and file downloads with Promise results, optional progress notifications and cancellation.<br> Both methods return a <a href="NetworkTask.html#NetworkTask">NetworkTask</a> immediately. They use the same native network backend and execute outside the calling JS thread; no Worker is required to keep a panel responsive.<br> Available in panels, script dialogs and Workers. Unloading the owning script context or terminating its Worker requests cancellation of outstanding operations and prevents delivery to the destroyed context.<br> Only HTTP and HTTPS URLs are supported. TLS verification and proxy configuration follow the CPR HTTP client; foobar2000 SDK HTTP-client preferences are not explicitly imported.<br> The existing <a href="utils.html#HTTPRequestAsync">utils.HTTPRequestAsync</a> and <a href="utils.html#DownloadFileAsync">utils.DownloadFileAsync</a> methods remain available with their original callback-based interfaces.</p></div>
+        
+        
+        
+        
+        
+        
+        
+        <section class="member-section">
+            <h3>Example source</h3>
+            <div class="source-links"><a class="source-link" href="source-samples-d2d-TextLayout.js.html"><span>samples/d2d/TextLayout.js</span><small>open source</small></a></div>
+        </section>
+    </article>
+        
+    <article class="api-item" id="Length" data-kind="property" data-name="length">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-property">property</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span><span class="flag">readonly</span></div>
+                <h2><a class="anchor" href="#Length">Length</a></h2>
+            </div>
+            <div class="source-location">jsdoc/objects/d2d.js:394</div>
+        </header>
+        <pre class="signature"><code>Length: number</code></pre>
+        
+        <div class="description"><p>Layout text length in UTF-16 code units (including newline characters).</p></div>
         
         
         
@@ -261,98 +291,198 @@
         
         
     </article>
-        
-    <article class="api-item" id="DownloadAsync" data-kind="method" data-name="downloadasync">
+
+    <article class="api-item" id="MaxHeight" data-kind="property" data-name="maxheight">
         <header class="api-item-header">
             <div>
-                <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
-                <h2><a class="anchor" href="#DownloadAsync">DownloadAsync</a></h2>
+                <div class="eyebrow"><span class="kind kind-property">property</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
+                <h2><a class="anchor" href="#MaxHeight">MaxHeight</a></h2>
             </div>
-            <div class="source-location">jsdoc/net.js:97</div>
+            <div class="source-location">jsdoc/objects/d2d.js:409</div>
         </header>
-        <pre class="signature"><code>DownloadAsync(url, path, options)</code></pre>
+        <pre class="signature"><code>MaxHeight: number</code></pre>
         
-        <div class="description"><p>Downloads an HTTP response directly to a file without retaining the entire response body in memory.<br> The parent directory must already exist. Data is written to a unique temporary file in the destination directory, and the destination is replaced only after a successful 2xx response and entry into the non-cancellable commit phase. On transfer failure or cancellation the temporary file is removed and an existing destination is left unchanged.<br> Concurrent downloads to the same path are independent operations: the last successful commit wins. Use distinct paths when downloading unrelated files.<br> Unlike <a href="net.html#RequestAsync">net.RequestAsync</a>, a non-2xx HTTP status rejects the Result Promise. HEAD and ResponseType are not supported by this method.</p></div>
-        
-        <section class="member-section">
-            <h3>Parameters</h3>
-            <div class="table-wrap"><table class="params-table">
-                <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
-                <tbody><tr><td><code>url</code></td><td><code>string</code></td><td><p>HTTP or HTTPS URL.</p></td></tr><tr><td><code>path</code></td><td><code>string</code></td><td><p>Destination file path. Relative paths are resolved as described in <a href="utils.html#ReadTextFile">utils.ReadTextFile</a>.</p></td></tr><tr><td><code>options</code><span class="mini-flag">optional</span></td><td><code><a class="type-link" href="globals.html#NetworkOptions">NetworkOptions</a></code></td><td><p>Optional request settings.</p></td></tr></tbody>
-            </table></div>
-        </section>
+        <div class="description"><p>Maximum height in DIPs. Does not change the source string.</p></div>
         
         
         
-        <section class="member-section compact-section">
-            <h3>Returns</h3>
-            <div><code><a class="type-link" href="NetworkTask.html#NetworkTask">NetworkTask</a></code> — <p>The running or queued operation. Its Result Promise resolves to a NetworkDownloadResponse, or rejects on cancellation or failure (see <a href="NetworkTask.html#NetworkTask">NetworkTask</a>).</p></div>
-        </section>
-        
-        <section class="member-section compact-section">
-            <h3>Throws</h3>
-            <div><code><a class="type-link" href="globals.html#Error">Error</a></code> — <p>If the arguments are invalid or the operation cannot be started.</p></div>
-        </section>
         
         
-        <section class="member-section">
-            <h3>Example</h3>
-            <pre class="example"><code><span class="tok-keyword">let</span> activeTask = <span class="tok-literal">null</span>;
-
-<span class="tok-keyword">async</span> <span class="tok-keyword">function</span> download(url, path) {
-    <span class="tok-keyword">if</span> (activeTask) <span class="tok-keyword">return</span>;
-    <span class="tok-keyword">try</span> {
-        activeTask = net.DownloadAsync(url, path, {
-            OnProgress: p =&gt; {
-                <span class="tok-keyword">if</span> (p.DownloadTotal &gt; <span class="tok-number">0</span>)
-                    console.log(<span class="tok-string">`${Math.floor(100 * p.Downloaded / p.DownloadTotal)}%`</span>);
-                <span class="tok-keyword">else</span>
-                    console.log(<span class="tok-string">`${p.Downloaded} bytes received`</span>);
-            }
-        });
-        <span class="tok-keyword">const</span> response = <span class="tok-keyword">await</span> activeTask.Result;
-        console.log(<span class="tok-string">`Saved: ${response.Path}`</span>);
-    } <span class="tok-keyword">catch</span> (e) {
-        <span class="tok-keyword">if</span> (e.name === <span class="tok-string">&#39;AbortError&#39;</span>) console.log(<span class="tok-string">&#39;Cancelled&#39;</span>);
-        <span class="tok-keyword">else</span> console.log(<span class="tok-string">`${e.name}: ${e.message}`</span>);
-    } <span class="tok-keyword">finally</span> {
-        activeTask = <span class="tok-literal">null</span>;
-    }
-}
-
-<span class="tok-keyword">function</span> cancelDownload() {
-    <span class="tok-keyword">if</span> (activeTask) activeTask.Abort();
-}</code></pre>
-        </section>
         
-        <section class="member-section">
-            <h3>See also</h3>
-            <ul class="see-also-list"><li><p><a href="net.html#RequestAsync">net.RequestAsync</a></p></li></ul>
-        </section>
         
-        <section class="member-section">
-            <h3>Example source</h3>
-            <div class="source-links"><a class="source-link" href="source-samples-basic-Network.js.html"><span>samples/basic/Network.js</span><small>open source</small></a></div>
-        </section>
+        
+        
     </article>
 
-    <article class="api-item" id="RequestAsync" data-kind="method" data-name="requestasync">
+    <article class="api-item" id="MaxWidth" data-kind="property" data-name="maxwidth">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-property">property</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
+                <h2><a class="anchor" href="#MaxWidth">MaxWidth</a></h2>
+            </div>
+            <div class="source-location">jsdoc/objects/d2d.js:402</div>
+        </header>
+        <pre class="signature"><code>MaxWidth: number</code></pre>
+        
+        <div class="description"><p>Maximum width in DIPs. Reassign on resize to reuse the same layout.</p></div>
+        
+        
+        
+        
+        
+        
+        
+        
+        
+    </article>
+
+    <article class="api-item" id="TextAlignment" data-kind="property" data-name="textalignment">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-property">property</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
+                <h2><a class="anchor" href="#TextAlignment">TextAlignment</a></h2>
+            </div>
+            <div class="source-location">jsdoc/objects/d2d.js:416</div>
+        </header>
+        <pre class="signature"><code>TextAlignment: number</code></pre>
+        
+        <div class="description"><p>Paragraph text alignment: 0 Leading, 1 Trailing, 2 Center, 3 Justified. Leading and Trailing respect the text reading direction.</p></div>
+        
+        
+        
+        
+        
+        
+        
+        
+        
+    </article>
+
+    <article class="api-item" id="WordWrapping" data-kind="property" data-name="wordwrapping">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-property">property</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
+                <h2><a class="anchor" href="#WordWrapping">WordWrapping</a></h2>
+            </div>
+            <div class="source-location">jsdoc/objects/d2d.js:424</div>
+        </header>
+        <pre class="signature"><code>WordWrapping: number</code></pre>
+        
+        <div class="description"><p>Wrapping mode: 0 Wrap, 1 NoWrap, 2 EmergencyBreak, 3 WholeWord, 4 Character.</p></div>
+        
+        
+        
+        
+        
+        
+        
+        
+        
+    </article>
+
+    <article class="api-item" id="GetLineMetrics" data-kind="method" data-name="getlinemetrics">
         <header class="api-item-header">
             <div>
                 <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
-                <h2><a class="anchor" href="#RequestAsync">RequestAsync</a></h2>
+                <h2><a class="anchor" href="#GetLineMetrics">GetLineMetrics</a></h2>
             </div>
-            <div class="source-location">jsdoc/net.js:60</div>
+            <div class="source-location">jsdoc/objects/d2d.js:440</div>
         </header>
-        <pre class="signature"><code>RequestAsync(url, options)</code></pre>
+        <pre class="signature"><code>GetLineMetrics()</code></pre>
         
-        <div class="description"><p>Starts an HTTP request and receives the response body in memory.<br> <a href="NetworkTask.html#Result">Result</a> resolves to a <a href="globals.html#NetworkResponse">NetworkResponse</a> for any successfully transferred HTTP response, including 4xx and 5xx. Check <b>Status</b> before processing the body.<br> Text responses are decoded as UTF-8 regardless of Content-Type. For other encodings or binary data, use <b>ResponseType: "binary"</b> and process the returned bytes as needed. For large files, use <a href="net.html#DownloadAsync">net.DownloadAsync</a> instead of storing the whole response in memory.</p></div>
+        <div class="description"><p>Per-line geometry and text ranges. Newline characters are included in Length. TextPosition is the first UTF-16 code unit of that line. Avoid calling this on every paint for very long documents.</p></div>
+        
+        
+        
+        
+        <section class="member-section compact-section">
+            <h3>Returns</h3>
+            <div><code>Array&lt;Object&gt;</code> — <p>Each entry contains TextPosition, Length, TrailingWhitespaceLength, NewlineLength, Height, Baseline and IsTrimmed.</p></div>
+        </section>
+        
+        <section class="member-section compact-section">
+            <h3>Throws</h3>
+            <div><code><a class="type-link" href="globals.html#Error">Error</a></code> — <p>If DirectWrite cannot retrieve the line metrics.</p></div>
+        </section>
+        
+        
+        
+        
+    </article>
+
+    <article class="api-item" id="GetLineSpacing" data-kind="method" data-name="getlinespacing">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
+                <h2><a class="anchor" href="#GetLineSpacing">GetLineSpacing</a></h2>
+            </div>
+            <div class="source-location">jsdoc/objects/d2d.js:450</div>
+        </header>
+        <pre class="signature"><code>GetLineSpacing()</code></pre>
+        
+        <div class="description"><p>Returns the current line spacing configuration.</p></div>
+        
+        
+        
+        
+        <section class="member-section compact-section">
+            <h3>Returns</h3>
+            <div><code>Object</code> — <p>Method (0 Default or 1 Uniform), Spacing and Baseline.</p></div>
+        </section>
+        
+        
+        
+        
+        
+    </article>
+
+    <article class="api-item" id="GetMetrics" data-kind="method" data-name="getmetrics">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
+                <h2><a class="anchor" href="#GetMetrics">GetMetrics</a></h2>
+            </div>
+            <div class="source-location">jsdoc/objects/d2d.js:431</div>
+        </header>
+        <pre class="signature"><code>GetMetrics()</code></pre>
+        
+        <div class="description"><p>Overall DirectWrite text metrics. Width and Height measure laid-out text; LayoutWidth and LayoutHeight are the limits of the layout box.</p></div>
+        
+        
+        
+        
+        <section class="member-section compact-section">
+            <h3>Returns</h3>
+            <div><code>Object</code> — <p>Left, Top, Width, WidthIncludingTrailingWhitespace, Height, LayoutWidth, LayoutHeight, MaxBidiReorderingDepth and LineCount.</p></div>
+        </section>
+        
+        <section class="member-section compact-section">
+            <h3>Throws</h3>
+            <div><code><a class="type-link" href="globals.html#Error">Error</a></code> — <p>If DirectWrite cannot measure the text.</p></div>
+        </section>
+        
+        
+        
+        
+    </article>
+
+    <article class="api-item" id="HitTestPoint" data-kind="method" data-name="hittestpoint">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
+                <h2><a class="anchor" href="#HitTestPoint">HitTestPoint</a></h2>
+            </div>
+            <div class="source-location">jsdoc/objects/d2d.js:469</div>
+        </header>
+        <pre class="signature"><code>HitTestPoint(x, y)</code></pre>
+        
+        <div class="description"><p>Maps a point in layout-local DIPs to a text cluster. Returns flags indicating whether the point lies inside the text and whether the trailing edge of the cluster was hit.</p></div>
         
         <section class="member-section">
             <h3>Parameters</h3>
             <div class="table-wrap"><table class="params-table">
                 <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
-                <tbody><tr><td><code>url</code></td><td><code>string</code></td><td><p>HTTP or HTTPS URL.</p></td></tr><tr><td><code>options</code><span class="mini-flag">optional</span></td><td><code><a class="type-link" href="globals.html#NetworkOptions">NetworkOptions</a></code></td><td><p>Optional request settings.</p></td></tr></tbody>
+                <tbody><tr><td><code>x</code></td><td><code>number</code></td><td><p>X relative to the layout's drawing origin.</p></td></tr><tr><td><code>y</code></td><td><code>number</code></td><td><p>Y relative to the layout's drawing origin.</p></td></tr></tbody>
             </table></div>
         </section>
         
@@ -360,47 +490,124 @@
         
         <section class="member-section compact-section">
             <h3>Returns</h3>
-            <div><code><a class="type-link" href="NetworkTask.html#NetworkTask">NetworkTask</a></code> — <p>The running or queued operation. Its Result Promise resolves to a NetworkResponse, or rejects on cancellation or failure (see <a href="NetworkTask.html#NetworkTask">NetworkTask</a>).</p></div>
+            <div><code>Object</code> — <p>TextPosition, Length, Left, Top, Width, Height, BidiLevel, IsText, IsTrimmed, IsTrailingHit and IsInside.</p></div>
         </section>
         
         <section class="member-section compact-section">
             <h3>Throws</h3>
-            <div><code><a class="type-link" href="globals.html#Error">Error</a></code> — <p>If the arguments are invalid or the operation cannot be started.</p></div>
+            <div><code><a class="type-link" href="globals.html#Error">Error</a></code> — <p>If coordinates are invalid or the hit test fails.</p></div>
         </section>
         
         
-        <section class="member-section">
-            <h3>Examples</h3>
-            <pre class="example"><code><span class="tok-keyword">async</span> <span class="tok-keyword">function</span> request(url) {
-    <span class="tok-keyword">try</span> {
-        <span class="tok-keyword">const</span> task = net.RequestAsync(url, {
-            Headers: { <span class="tok-string">&#39;Accept&#39;</span>: <span class="tok-string">&#39;application/json&#39;</span> }
-        });
-        <span class="tok-keyword">const</span> response = <span class="tok-keyword">await</span> task.Result;
-        <span class="tok-keyword">if</span> (response.Status !== <span class="tok-number">200</span>) <span class="tok-keyword">throw</span> <span class="tok-keyword">new</span> Error(<span class="tok-string">`HTTP ${response.Status}`</span>);
-        <span class="tok-keyword">return</span> JSON.parse(response.Body);
-    } <span class="tok-keyword">catch</span> (e) {
-        console.log(<span class="tok-string">`${e.name}: ${e.message}`</span>);
-    }
-}</code></pre><pre class="example"><code><span class="tok-comment">// Send a JSON body using POST.</span>
-<span class="tok-keyword">const</span> task = net.RequestAsync(url, {
-    Method: <span class="tok-string">&#39;POST&#39;</span>,
-    Headers: { <span class="tok-string">&#39;Content-Type&#39;</span>: <span class="tok-string">&#39;application/json&#39;</span> },
-    Body: JSON.stringify({ name: <span class="tok-string">&#39;Example&#39;</span> })
-});
-task.Result.then(response =&gt; console.log(response.Status, response.Body))
-    .<span class="tok-keyword">catch</span>(e =&gt; console.log(e.message));</code></pre>
-        </section>
+        
+        
+    </article>
+
+    <article class="api-item" id="HitTestTextPosition" data-kind="method" data-name="hittesttextposition">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
+                <h2><a class="anchor" href="#HitTestTextPosition">HitTestTextPosition</a></h2>
+            </div>
+            <div class="source-location">jsdoc/objects/d2d.js:480</div>
+        </header>
+        <pre class="signature"><code>HitTestTextPosition(position, trailing)</code></pre>
+        
+        <div class="description"><p>Maps a UTF-16 text offset to its caret position in local layout DIPs. Position may equal Length to address the end of the text.</p></div>
         
         <section class="member-section">
-            <h3>See also</h3>
-            <ul class="see-also-list"><li><p><a href="net.html#DownloadAsync">net.DownloadAsync</a></p></li></ul>
+            <h3>Parameters</h3>
+            <div class="table-wrap"><table class="params-table">
+                <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+                <tbody><tr><td><code>position</code></td><td><code>number</code></td><td><p>UTF-16 code-unit offset from 0 through Length.</p></td></tr><tr><td><code>trailing</code></td><td><code>boolean</code></td><td><p>True to use the trailing edge of the cluster.</p></td></tr></tbody>
+            </table></div>
         </section>
         
-        <section class="member-section">
-            <h3>Example source</h3>
-            <div class="source-links"><a class="source-link" href="source-samples-basic-Network.js.html"><span>samples/basic/Network.js</span><small>open source</small></a></div>
+        
+        
+        <section class="member-section compact-section">
+            <h3>Returns</h3>
+            <div><code>Object</code> — <p>X, Y, TextPosition, Length, Left, Top, Width, Height, BidiLevel, IsText and IsTrimmed.</p></div>
         </section>
+        
+        <section class="member-section compact-section">
+            <h3>Throws</h3>
+            <div><code><a class="type-link" href="globals.html#Error">Error</a></code> — <p>If the offset is invalid or DirectWrite rejects the request.</p></div>
+        </section>
+        
+        
+        
+        
+    </article>
+
+    <article class="api-item" id="HitTestTextRange" data-kind="method" data-name="hittesttextrange">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
+                <h2><a class="anchor" href="#HitTestTextRange">HitTestTextRange</a></h2>
+            </div>
+            <div class="source-location">jsdoc/objects/d2d.js:491</div>
+        </header>
+        <pre class="signature"><code>HitTestTextRange(position, length)</code></pre>
+        
+        <div class="description"><p>Returns rectangles for a UTF-16 range in local layout DIPs. A range spanning multiple wrapped lines can return multiple rectangles. An empty range returns [].</p></div>
+        
+        <section class="member-section">
+            <h3>Parameters</h3>
+            <div class="table-wrap"><table class="params-table">
+                <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+                <tbody><tr><td><code>position</code></td><td><code>number</code></td><td><p>Range start from 0 through Length.</p></td></tr><tr><td><code>length</code></td><td><code>number</code></td><td><p>Number of UTF-16 code units; position + length must not exceed Length.</p></td></tr></tbody>
+            </table></div>
+        </section>
+        
+        
+        
+        <section class="member-section compact-section">
+            <h3>Returns</h3>
+            <div><code>Array&lt;Object&gt;</code> — <p>Each entry has TextPosition, Length, Left, Top, Width, Height, BidiLevel, IsText and IsTrimmed.</p></div>
+        </section>
+        
+        <section class="member-section compact-section">
+            <h3>Throws</h3>
+            <div><code><a class="type-link" href="globals.html#Error">Error</a></code> — <p>If the range is invalid or DirectWrite cannot calculate its geometry.</p></div>
+        </section>
+        
+        
+        
+        
+    </article>
+
+    <article class="api-item" id="SetLineSpacing" data-kind="method" data-name="setlinespacing">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
+                <h2><a class="anchor" href="#SetLineSpacing">SetLineSpacing</a></h2>
+            </div>
+            <div class="source-location">jsdoc/objects/d2d.js:457</div>
+        </header>
+        <pre class="signature"><code>SetLineSpacing(method, spacing, baseline)</code></pre>
+        
+        <div class="description"><p>Changes the native line-spacing mode. Method 0 uses DirectWrite's default line spacing; method 1 applies the specified uniform spacing and baseline (both in DIPs). Both numeric arguments must be finite and non-negative. To restore defaults, use (0, 0, 0).</p></div>
+        
+        <section class="member-section">
+            <h3>Parameters</h3>
+            <div class="table-wrap"><table class="params-table">
+                <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+                <tbody><tr><td><code>method</code></td><td><code>number</code></td><td><p>0 Default or 1 Uniform.</p></td></tr><tr><td><code>spacing</code></td><td><code>number</code></td><td><p>Line height in DIPs for Uniform mode.</p></td></tr><tr><td><code>baseline</code></td><td><code>number</code></td><td><p>Baseline offset in DIPs for Uniform mode.</p></td></tr></tbody>
+            </table></div>
+        </section>
+        
+        
+        
+        
+        <section class="member-section compact-section">
+            <h3>Throws</h3>
+            <div><code><a class="type-link" href="globals.html#Error">Error</a></code> — <p>If the arguments are invalid or DirectWrite rejects the settings.</p></div>
+        </section>
+        
+        
+        
+        
     </article></main>
     <script src="assets/search-data.js"></script><script src="assets/app.js"></script>
 </body>

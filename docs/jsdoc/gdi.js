@@ -1,6 +1,8 @@
 ﻿/**
  * {@link window.DrawMode DrawMode}-aware graphics facade. With {@link window.DrawMode} set to <b>0</b> its resource factories use GDI+; with {@link window.DrawMode} set to <b>1</b> they create the corresponding Direct2D resources instead. A Worker uses the {@link window.DrawMode DrawMode} captured when that Worker is created, so the same <b>gdi.*</b> calls match the parent panel graphics backend.
  *
+ * Most resource factories throw on failure; Image and LoadSVG return null for ordinary file/decode failures.
+ * In Direct2D mode these methods delegate to d2d.* and return Direct2D objects, with the same creation/error semantics as the corresponding d2d method.
  * @namespace
  * @worker
  */
@@ -29,9 +31,9 @@ let gdi = {
      * @param {*=} [param2=undefined]
      * @param {*=} [param3=undefined]
      * @param {*=} [param4=undefined]
-     * @return {GdiBrush} Brush object used in Draw/Fill methods
+     * @return {GdiBrush|D2DBrush} Brush object for the active graphics backend, used in Draw/Fill methods.
      * 
-     * @throws {Error} If the brush parameters are invalid, including malformed points, radius values, gradient stops, or bitmap input.
+     * @throws {Error} If the brush parameters are invalid or brush creation fails. In Direct2D mode the corresponding Direct2D resource errors also apply.
      * @sourceFile ../../component/samples/basic/Brushes.js
      * @worker
      */
@@ -40,7 +42,8 @@ let gdi = {
     /**
      * @param {number} w
      * @param {number} h
-     * @return {GdiBitmap}
+     * @return {GdiBitmap|D2DBitmap} Created bitmap for the active graphics backend.
+     * @throws {Error} If bitmap creation fails (or Direct2D is unavailable/uninitialized in Direct2D mode).
      * @worker
      */
     CreateImage: function (w, h) { }, // (GdiBitmap)
@@ -57,9 +60,9 @@ let gdi = {
      *   "rgba32"  32bpp RGBA<br>
      *   "bgr24"   24bpp BGR<br>
      *   "rgb24"   24bpp RGB<br>
-     * @returns {GdiBitmap} null if was an error (for example pixelData array length is not suitable for the specified parameters)
+     * @returns {GdiBitmap|D2DBitmap} The created bitmap for the active backend; not null on creation failure.
      * 
-     * @throws {Error} If <b>data</b> is not a non-empty <b>Uint8Array</b>.
+     * @throws {Error} If pixelData is not a non-empty Uint8Array, the pixel data/format is invalid, or bitmap creation fails (including Direct2D initialization failures when using that backend).
      * @sourceFile ../../component/samples/basic/CreateImageFromPixelData.js
      * @worker
      */
@@ -74,7 +77,8 @@ let gdi = {
      * @param {string} name
      * @param {number} size_px See {@link module:Helpers.Point2Pixel Point2Pixel} function for conversions
      * @param {number=} [style=0] See {@link module:Flags.FontStyle FontStyle} flags
-     * @return {?GdiFont} null, if font is not present.
+     * @return {GdiFont|D2DFont} The created font for the active graphics backend; creation failures are exceptions, not null.
+     * @throws {Error} If font creation fails (including Direct2D initialization failures when using that backend).
      * @worker
      */
     Font: function (name, size_px, style) { }, // (GdiFont) [, style]
@@ -88,7 +92,7 @@ let gdi = {
      * Relative filesystem paths are resolved as described in {@link utils.ReadTextFile}.
      *
      * @param {string} path
-     * @return {?GdiBitmap} null, if image failed to load.
+     * @return {?(GdiBitmap|D2DBitmap)} Bitmap for the active backend, or null if the image could not be loaded.
      *
      * @example
      * let img = gdi.Image('e:\\images folder\\my_image.png');
@@ -119,7 +123,7 @@ let gdi = {
      *
      * @param {number} window_id unused
      * @param {string} path
-     * @return {Promise.<?GdiBitmap>}
+     * @return {Promise.<?(GdiBitmap|D2DBitmap)>} Resolves to the bitmap type for the active graphics backend, or null if loading failed.
      *
      * @throws {Error} If the panel host is unavailable or foobar2000 is not fully initialized.
      * @sourceFile ../../component/samples/basic/LoadImageAsyncV2.js
@@ -134,7 +138,7 @@ let gdi = {
      *
      * @param {string} path_or_xml string containing SVG file path or raw XML
      * @param {number=} [max_width=0] If specified rasterizes with width = max_width and height according to the proportions, otherwise uses "width" and "height" attributes in SVG header if exist
-     * @return {?GdiBitmap} Rasterized bitmap, null in case of error
+     * @return {?(GdiBitmap|D2DBitmap)} Rasterized bitmap for the active backend, or null on an ordinary SVG load/decode failure.
      * 
      * @example
      * const svg_file = fb.ComponentPath + 'samples\\svg\\android.svg';

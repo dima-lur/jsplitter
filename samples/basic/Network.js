@@ -78,8 +78,8 @@ async function start(download) {
                 window.Repaint();
             }
         };
-        task = download ? net.DownloadAsync(url, path, options)
-                        : net.RequestAsync(url, { ...options, Method: "HEAD" });
+        task = download ? http.DownloadAsync(url, path, options)
+                        : http.RequestAsync(url, { ...options, Method: "HEAD" });
         window.Repaint();
 
         // Each operation has its own Promise: no global callback or task ID.

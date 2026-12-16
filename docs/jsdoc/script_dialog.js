@@ -7,7 +7,7 @@
 /**
  * Native modal script window created by {@link utils.ShowScriptDialog}.
  *
- * <p>A script dialog is a native Windows window containing a JSplitter panel. Its script can use the usual panel API, including drawing, input callbacks, timers, {@link net} and Workers.</p>
+ * <p>A script dialog is a native Windows window containing a JSplitter panel. Its script can use the usual panel API, including drawing, input callbacks, timers, {@link http} and Workers.</p>
  *
  * <p>While the dialog is open, user input to its owner window is blocked. Other panel scripts continue to run, receive callbacks and repaint.</p>
  *
