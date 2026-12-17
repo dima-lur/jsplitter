@@ -30,6 +30,9 @@
     </div><div class="nav-page-tree" data-nav-root="gdi">
         <a class="nav-link nav-page-link" href="gdi.html">gdi</a>
         <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="http">
+        <a class="nav-link nav-page-link" href="http.html">http</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="performance">
         <a class="nav-link nav-page-link" href="performance.html">performance</a>
         <div class="nav-page-members" data-nav-members hidden></div>
@@ -83,6 +86,9 @@
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="D2DStrokeStyle">
         <a class="nav-link nav-page-link" href="D2DStrokeStyle.html">D2DStrokeStyle</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="D2DTextLayout">
+        <a class="nav-link nav-page-link" href="D2DTextLayout.html">D2DTextLayout</a>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="DriveInfo">
         <a class="nav-link nav-page-link" href="DriveInfo.html">DriveInfo</a>
@@ -158,6 +164,9 @@
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="HtmlNode">
         <a class="nav-link nav-page-link" href="HtmlNode.html">HtmlNode</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="HttpTask">
+        <a class="nav-link nav-page-link" href="HttpTask.html">HttpTask</a>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="MainMenuManager">
         <a class="nav-link nav-page-link" href="MainMenuManager.html">MainMenuManager</a>
@@ -246,7 +255,7 @@
                 <div class="eyebrow"><span class="kind kind-typedef">typedef</span></div>
                 <h2><a class="anchor" href="#ArtPromiseResult">ArtPromiseResult</a></h2>
             </div>
-            <div class="source-location">jsdoc/utils.js:446</div>
+            <div class="source-location">jsdoc/utils.js:452</div>
         </header>
         
         
@@ -470,13 +479,42 @@
         
     </article>
 
+    <article class="api-item" id="D2DLineSpacingInfo" data-kind="typedef" data-name="d2dlinespacinginfo">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-typedef">typedef</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
+                <h2><a class="anchor" href="#D2DLineSpacingInfo">D2DLineSpacingInfo</a></h2>
+            </div>
+            <div class="source-location">jsdoc/objects/d2d.js:1529</div>
+        </header>
+        
+        
+        <div class="description"><p>Line-spacing configuration returned by <a href="D2DTextLayout.html#GetLineSpacing">D2DTextLayout.GetLineSpacing</a>.</p></div>
+        
+        
+        <section class="member-section">
+            <h3>Properties</h3>
+            <div class="table-wrap"><table class="properties-table">
+                <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+                <tbody><tr id="D2DLineSpacingInfo.Method"><td><code>Method</code></td><td><code><a class="type-link" href="module-Flags.html#D2DLineSpacingMethod">D2DLineSpacingMethod</a></code></td><td><p>Line-spacing mode.</p></td></tr><tr id="Spacing"><td><code>Spacing</code></td><td><code>number</code></td><td><p>Line spacing.</p></td></tr><tr id="Baseline"><td><code>Baseline</code></td><td><code>number</code></td><td><p>Baseline offset.</p></td></tr></tbody>
+            </table></div>
+        </section>
+        
+        
+        
+        
+        
+        
+        
+    </article>
+
     <article class="api-item" id="D2DStrokeStyleOptions" data-kind="typedef" data-name="d2dstrokestyleoptions">
         <header class="api-item-header">
             <div>
                 <div class="eyebrow"><span class="kind kind-typedef">typedef</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
                 <h2><a class="anchor" href="#D2DStrokeStyleOptions">D2DStrokeStyleOptions</a></h2>
             </div>
-            <div class="source-location">jsdoc/objects/d2d.js:709</div>
+            <div class="source-location">jsdoc/objects/d2d.js:832</div>
         </header>
         
         
@@ -550,6 +588,122 @@
         
     </article>
 
+    <article class="api-item" id="HttpDownloadResponse" data-kind="typedef" data-name="httpdownloadresponse">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-typedef">typedef</span></div>
+                <h2><a class="anchor" href="#HttpDownloadResponse">HttpDownloadResponse</a></h2>
+            </div>
+            <div class="source-location">jsdoc/http.js:39</div>
+        </header>
+        
+        
+        <div class="description"><p>Response returned by <a href="http.html#DownloadAsync">http.DownloadAsync</a> through <a href="HttpTask.html#Result">Result</a> after a successful file commit.</p></div>
+        
+        
+        <section class="member-section">
+            <h3>Properties</h3>
+            <div class="table-wrap"><table class="properties-table">
+                <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+                <tbody><tr id="HttpDownloadResponse.Status"><td><code>Status</code></td><td><code>number</code></td><td><p>HTTP status code (2xx).</p></td></tr><tr id="HttpDownloadResponse.Url"><td><code>Url</code></td><td><code>string</code></td><td><p>Effective URL after redirects.</p></td></tr><tr id="HttpDownloadResponse.Headers"><td><code>Headers</code></td><td><code>Object.&lt;string, Array&lt;string&gt;&gt;</code></td><td><p>Response headers, keyed by lowercase name. Each value is an array of strings; repeated headers are preserved.</p></td></tr><tr id="Path"><td><code>Path</code></td><td><code>string</code></td><td><p>Resolved destination file path.</p></td></tr></tbody>
+            </table></div>
+        </section>
+        
+        
+        
+        
+        
+        
+        
+    </article>
+
+    <article class="api-item" id="HttpOptions" data-kind="typedef" data-name="httpoptions">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-typedef">typedef</span></div>
+                <h2><a class="anchor" href="#HttpOptions">HttpOptions</a></h2>
+            </div>
+            <div class="source-location">jsdoc/http.js:13</div>
+        </header>
+        
+        
+        <div class="description"><p>Optional settings for <a href="http.html#RequestAsync">http.RequestAsync</a> and <a href="http.html#DownloadAsync">http.DownloadAsync</a>. All property names are case-sensitive.</p></div>
+        
+        
+        <section class="member-section">
+            <h3>Properties</h3>
+            <div class="table-wrap"><table class="properties-table">
+                <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+                <tbody><tr id="Method"><td><code>Method = &quot;GET&quot;</code><span class="mini-flag">optional</span></td><td><code><a class="type-link" href="module-Flags.html#HttpMethod">HttpMethod</a></code></td><td><p>HTTP method (case-insensitive). HEAD is supported only by <a href="http.html#RequestAsync">RequestAsync</a>.</p></td></tr><tr id="Headers"><td><code>Headers</code><span class="mini-flag">optional</span></td><td><code>Object.&lt;string, string&gt;</code></td><td><p>HTTP header names and string values. The default User-Agent is JSplitter/&lt;version&gt;. Header names and values must be valid HTTP headers.</p></td></tr><tr id="Body"><td><code>Body</code><span class="mini-flag">optional</span></td><td><code>string|Uint8Array</code></td><td><p>Request body. Strings are encoded as UTF-8; a non-shared Uint8Array supplies raw bytes. Not accepted for GET or HEAD. Set <b>Content-Type</b> in <a href="globals.html#Headers">Headers</a> as appropriate.</p></td></tr><tr id="Timeout"><td><code>Timeout = 60000</code><span class="mini-flag">optional</span></td><td><code>number</code></td><td><p>Overall transfer timeout in milliseconds, excluding time spent waiting in the background task queue. 0 disables this timeout.</p></td></tr><tr id="ConnectTimeout"><td><code>ConnectTimeout = 15000</code><span class="mini-flag">optional</span></td><td><code>number</code></td><td><p>Connection timeout in milliseconds. 0 uses the transport's default. Both timeout values must be non-negative integers no greater than 2,147,483,647.</p></td></tr><tr id="FollowRedirects"><td><code>FollowRedirects = true</code><span class="mini-flag">optional</span></td><td><code>boolean</code></td><td><p>Follow up to 10 HTTP(S) redirects. Redirect handling follows the underlying HTTP client's semantics, including for custom methods.</p></td></tr><tr id="ResponseType"><td><code>ResponseType = &quot;text&quot;</code><span class="mini-flag">optional</span></td><td><code><a class="type-link" href="module-Flags.html#HttpResponseType">HttpResponseType</a></code></td><td><p>Response body format for <a href="http.html#RequestAsync">RequestAsync</a>. This option must be omitted for <a href="http.html#DownloadAsync">DownloadAsync</a>.</p></td></tr><tr id="OnProgress"><td><code>OnProgress</code><span class="mini-flag">optional</span></td><td><code>function(<a class="type-link" href="globals.html#HttpProgress">HttpProgress</a>):void</code></td><td><p>Optional callback invoked in the JS context that started the operation. Notifications are throttled to approximately 100 ms and coalesced if that context is busy.<br> On successful completion the last actual progress sample, if available, is delivered before the <a href="HttpTask.html#Result">Result</a> Promise resolves; it may repeat the preceding sample. No synthetic 100% notification is generated. Pending progress is discarded on failure or cancellation; no progress is delivered after settlement.<br> Returning false does not cancel the operation. Call <a href="HttpTask.html#Abort">Abort</a> explicitly. If the callback throws, <a href="HttpTask.html#Result">Result</a> rejects with that exception and cancellation is attempted; the native operation may already have completed.</p></td></tr></tbody>
+            </table></div>
+        </section>
+        
+        
+        
+        
+        
+        
+        
+    </article>
+
+    <article class="api-item" id="HttpProgress" data-kind="typedef" data-name="httpprogress">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-typedef">typedef</span></div>
+                <h2><a class="anchor" href="#HttpProgress">HttpProgress</a></h2>
+            </div>
+            <div class="source-location">jsdoc/http.js:1</div>
+        </header>
+        
+        
+        <div class="description"><p>Transfer progress passed to <a href="globals.html#OnProgress">OnProgress</a>. All values are byte counts. Totals are <b>-1</b> when the server or transport has not reported a positive total. Counters can reset on redirects; compressed transfers may report wire-byte counts rather than decoded response size.</p></div>
+        
+        
+        <section class="member-section">
+            <h3>Properties</h3>
+            <div class="table-wrap"><table class="properties-table">
+                <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+                <tbody><tr id="Downloaded"><td><code>Downloaded</code></td><td><code>number</code></td><td><p>Bytes received.</p></td></tr><tr id="DownloadTotal"><td><code>DownloadTotal</code></td><td><code>number</code></td><td><p>Total download size, or -1 when unknown.</p></td></tr><tr id="Uploaded"><td><code>Uploaded</code></td><td><code>number</code></td><td><p>Bytes sent.</p></td></tr><tr id="UploadTotal"><td><code>UploadTotal</code></td><td><code>number</code></td><td><p>Total upload size, or -1 when unknown.</p></td></tr></tbody>
+            </table></div>
+        </section>
+        
+        
+        
+        
+        
+        
+        
+    </article>
+
+    <article class="api-item" id="HttpResponse" data-kind="typedef" data-name="httpresponse">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-typedef">typedef</span></div>
+                <h2><a class="anchor" href="#HttpResponse">HttpResponse</a></h2>
+            </div>
+            <div class="source-location">jsdoc/http.js:29</div>
+        </header>
+        
+        
+        <div class="description"><p>Response returned by <a href="http.html#RequestAsync">http.RequestAsync</a> through <a href="HttpTask.html#Result">Result</a>.</p></div>
+        
+        
+        <section class="member-section">
+            <h3>Properties</h3>
+            <div class="table-wrap"><table class="properties-table">
+                <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+                <tbody><tr id="Status"><td><code>Status</code></td><td><code>number</code></td><td><p>HTTP status code.</p></td></tr><tr id="Url"><td><code>Url</code></td><td><code>string</code></td><td><p>Effective URL after redirects.</p></td></tr><tr id="HttpResponse.Headers"><td><code>Headers</code></td><td><code>Object.&lt;string, Array&lt;string&gt;&gt;</code></td><td><p>Response headers, keyed by lowercase name. Each value is an array of strings, including for headers that occur only once. Repeated headers are preserved.</p></td></tr><tr id="HttpResponse.Body"><td><code>Body</code></td><td><code>string|Uint8Array</code></td><td><p>Response body according to <a href="globals.html#ResponseType">ResponseType</a>.</p></td></tr></tbody>
+            </table></div>
+        </section>
+        
+        
+        
+        
+        
+        
+        
+    </article>
+
     <article class="api-item" id="include" data-kind="function" data-name="include">
         <header class="api-item-header">
             <div>
@@ -589,7 +743,7 @@
                 <div class="eyebrow"><span class="kind kind-typedef">typedef</span></div>
                 <h2><a class="anchor" href="#JsMemoryStats">JsMemoryStats</a></h2>
             </div>
-            <div class="source-location">jsdoc/window.js:160</div>
+            <div class="source-location">jsdoc/window.js:162</div>
         </header>
         
         
@@ -618,7 +772,7 @@
                 <div class="eyebrow"><span class="kind kind-typedef">typedef</span></div>
                 <h2><a class="anchor" href="#JsPackageDirs">JsPackageDirs</a></h2>
             </div>
-            <div class="source-location">jsdoc/utils.js:615</div>
+            <div class="source-location">jsdoc/utils.js:621</div>
         </header>
         
         
@@ -647,7 +801,7 @@
                 <div class="eyebrow"><span class="kind kind-typedef">typedef</span></div>
                 <h2><a class="anchor" href="#JsPackageInfo">JsPackageInfo</a></h2>
             </div>
-            <div class="source-location">jsdoc/utils.js:625</div>
+            <div class="source-location">jsdoc/utils.js:631</div>
         </header>
         
         
@@ -676,7 +830,7 @@
                 <div class="eyebrow"><span class="kind kind-typedef">typedef</span></div>
                 <h2><a class="anchor" href="#JsWorkerMemoryStats">JsWorkerMemoryStats</a></h2>
             </div>
-            <div class="source-location">jsdoc/window.js:142</div>
+            <div class="source-location">jsdoc/window.js:144</div>
         </header>
         
         
@@ -884,19 +1038,19 @@
                 <div class="eyebrow"><span class="kind kind-typedef">typedef</span></div>
                 <h2><a class="anchor" href="#ScriptInfo">ScriptInfo</a></h2>
             </div>
-            <div class="source-location">jsdoc/window.js:249</div>
+            <div class="source-location">jsdoc/window.js:251</div>
         </header>
         
         
         <div class="description"><p>Return value of <a href="window.html#ScriptInfo">window.ScriptInfo</a>.<br> <a href="globals.html#PackageId">PackageId</a> is only present when the panel script is an SMP package.</p>
-<p><a href="globals.html#Path">Path</a> is always present. It contains the full native filesystem path of the panel's main script: the selected file for a File script, the sample file in the component folder for a Sample script, or the actual entry file for a package (main.js for an SMP package). For a script stored in panel memory, it is an empty string. This is a filesystem path, not a file URL. The value always identifies the main script, including when read from an included file or an imported module. Relative filesystem paths used by supported methods are resolved from the calling file as described in <a href="utils.html#ReadTextFile">utils.ReadTextFile</a>; they do not necessarily use the directory of <a href="globals.html#Path">Path</a>.</p></div>
+<p><a href="globals.html#ScriptInfo.Path">Path</a> is always present. It contains the full native filesystem path of the panel's main script: the selected file for a File script, the sample file in the component folder for a Sample script, or the actual entry file for a package (main.js for an SMP package). For a script stored in panel memory, it is an empty string. This is a filesystem path, not a file URL. The value always identifies the main script, including when read from an included file or an imported module. Relative filesystem paths used by supported methods are resolved from the calling file as described in <a href="utils.html#ReadTextFile">utils.ReadTextFile</a>; they do not necessarily use the directory of <a href="globals.html#ScriptInfo.Path">Path</a>.</p></div>
         
         
         <section class="member-section">
             <h3>Properties</h3>
             <div class="table-wrap"><table class="properties-table">
                 <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
-                <tbody><tr id="ScriptInfo.Name"><td><code>Name</code></td><td><code>string</code></td><td></td></tr><tr id="Path"><td><code>Path</code></td><td><code>string</code></td><td><p>Full native filesystem path of the main script, or an empty string for an in-memory script.</p></td></tr><tr id="Author"><td><code>Author</code><span class="mini-flag">optional</span></td><td><code>string</code></td><td></td></tr><tr id="ScriptInfo.Version"><td><code>Version</code><span class="mini-flag">optional</span></td><td><code>string</code></td><td></td></tr><tr id="PackageId"><td><code>PackageId</code><span class="mini-flag">optional</span></td><td><code>string</code></td><td></td></tr></tbody>
+                <tbody><tr id="ScriptInfo.Name"><td><code>Name</code></td><td><code>string</code></td><td></td></tr><tr id="ScriptInfo.Path"><td><code>Path</code></td><td><code>string</code></td><td><p>Full native filesystem path of the main script, or an empty string for an in-memory script.</p></td></tr><tr id="Author"><td><code>Author</code><span class="mini-flag">optional</span></td><td><code>string</code></td><td></td></tr><tr id="ScriptInfo.Version"><td><code>Version</code><span class="mini-flag">optional</span></td><td><code>string</code></td><td></td></tr><tr id="PackageId"><td><code>PackageId</code><span class="mini-flag">optional</span></td><td><code>string</code></td><td></td></tr></tbody>
             </table></div>
         </section>
         
@@ -1203,7 +1357,7 @@
                 <div class="eyebrow"><span class="kind kind-callback">callback</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
                 <h2><a class="anchor" href="#WorkerErrorCallback">WorkerErrorCallback</a></h2>
             </div>
-            <div class="source-location">jsdoc/worker.js:1124</div>
+            <div class="source-location">jsdoc/worker.js:1125</div>
         </header>
         <pre class="signature"><code>WorkerErrorCallback(event)</code></pre>
         
@@ -1236,7 +1390,7 @@
                 <div class="eyebrow"><span class="kind kind-callback">callback</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
                 <h2><a class="anchor" href="#WorkerMessageCallback">WorkerMessageCallback</a></h2>
             </div>
-            <div class="source-location">jsdoc/worker.js:1115</div>
+            <div class="source-location">jsdoc/worker.js:1116</div>
         </header>
         <pre class="signature"><code>WorkerMessageCallback(event)</code></pre>
         
@@ -1269,7 +1423,7 @@
                 <div class="eyebrow"><span class="kind kind-callback">callback</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
                 <h2><a class="anchor" href="#WorkerPromiseRejectionCallback">WorkerPromiseRejectionCallback</a></h2>
             </div>
-            <div class="source-location">jsdoc/worker.js:1133</div>
+            <div class="source-location">jsdoc/worker.js:1134</div>
         </header>
         <pre class="signature"><code>WorkerPromiseRejectionCallback(event)</code></pre>
         

@@ -3,6 +3,8 @@
  * <div class="doc-note warning"><b>Direct2D 1.1 or later is required.</b><br>
  * Minimum OS requirements: Windows 8+ or Windows 7 Service Pack 1 with the Platform Update for Windows 7 installed.<br></div>
  *
+ * Resource factories such as Font, Brush, StrokeStyle, TextLayout and CreateImage throw on creation failure.
+ * Image, LoadSVG and Effect return null for ordinary load/creation failures (invalid arguments or unavailable resources can still throw).
  * @namespace
  * @worker
  */
@@ -33,7 +35,7 @@ let d2d = {
      * @param {*=} [param4=undefined]
      * @return {D2DBrush} Brush object used in Draw/Fill methods
      * 
-     * @throws {Error} If the Direct2D host is unavailable, Direct2D resources have not been initialized, or the brush parameters are invalid.
+     * @throws {Error} If the Direct2D host is unavailable, resources have not been initialized, brush parameters are invalid, or brush creation fails.
      * @sourceFile ../../component/samples/basic/Brushes.js
      * @worker
      */
@@ -46,7 +48,7 @@ let d2d = {
      *
      * @param {D2DStrokeStyleOptions=} [options={}] Stroke appearance options. Omitted properties use the defaults documented by {@link D2DStrokeStyleOptions D2DStrokeStyleOptions}.
      * @return {D2DStrokeStyle}
-     * @throws {Error} If the Direct2D host is unavailable, Direct2D resources have not been initialized, or the stroke-style options are invalid.
+     * @throws {Error} If the Direct2D host is unavailable, resources have not been initialized, the options are invalid, or Direct2D cannot create the stroke style.
      * @sourceFile ../../component/samples/d2d/StrokeStyle.js
      * @worker
      */
@@ -56,7 +58,7 @@ let d2d = {
      * @param {number} w
      * @param {number} h
      * @return {D2DBitmap}
-     * @throws {Error} If the Direct2D host is unavailable or Direct2D resources have not been initialized.
+     * @throws {Error} If the Direct2D host is unavailable, resources have not been initialized, or bitmap creation fails.
      * @worker
      */
     CreateImage: function (w, h) { }, // (D2DBitmap)
@@ -73,9 +75,9 @@ let d2d = {
      *   "rgba32"  32bpp RGBA<br>
      *   "bgr24"   24bpp BGR<br>
      *   "rgb24"   24bpp RGB<br>
-     * @returns {D2DBitmap} null if was an error (for example pixelData array length is not suitable for the specified parameters)
+     * @returns {D2DBitmap} The created bitmap; never null for a failed creation.
      * 
-     * @throws {Error} If the Direct2D host is unavailable, Direct2D resources have not been initialized, or <b>data</b> is not a non-empty <b>Uint8Array</b>.
+     * @throws {Error} If the Direct2D host is unavailable, resources have not been initialized, pixelData is not a non-empty Uint8Array, the pixel data/format is invalid, or bitmap creation fails.
      * @sourceFile ../../component/samples/basic/CreateImageFromPixelData.js
      * @worker
      */
@@ -90,11 +92,31 @@ let d2d = {
      * @param {string} name
      * @param {number} size_px See {@link module:Helpers.Point2Pixel Point2Pixel} function for conversions
      * @param {number=} [style=0] See {@link module:Flags.FontStyle FontStyle} flags
-     * @return {?D2DFont} null, if font is not present.
-     * @throws {Error} If the Direct2D host is unavailable or Direct2D resources have not been initialized.
+     * @return {D2DFont} The created font; creation failures are exceptions, not null.
+     * @throws {Error} If the Direct2D host is unavailable, resources have not been initialized, or font creation fails.
      * @worker
      */
     Font: function (name, size_px, style) { }, // (D2DFont) [, style]
+
+    /**
+     * Creates a persistent DirectWrite text layout. The layout keeps its own text and formatting;
+     * the source {@link D2DFont} can be released after creation. Create once, then reuse from {@link module:Callbacks.on_paint on_paint}.
+     * Set {@link D2DTextLayout#MaxWidth MaxWidth} when the panel is resized rather than calling {@link d2d.TextLayout TextLayout} repeatedly.
+     * Measurement and hit-test coordinates are local to the layout origin (0, 0).
+     *
+     * Text positions and {@link D2DTextLayout#Length Length} are UTF-16 code-unit offsets, not Unicode code-point indices.
+     * Layouts work in panels and Workers but cannot be cloned or transferred between them.
+     *
+     * @param {string} text Text to lay out, including any newline characters.
+     * @param {D2DFont} font Source font; its original settings are not mutated.
+     * @param {number} width Non-negative layout width.
+     * @param {number} height Non-negative maximum layout height.
+     * @return {D2DTextLayout} Reusable native DirectWrite layout.
+     * @throws {Error} If the Direct2D host is unavailable, Direct2D resources have not been initialized, the font or dimensions are invalid, or DirectWrite cannot create the layout.
+     * @sourceFile ../../component/samples/d2d/TextLayout.js
+     * @worker
+     */
+    TextLayout: function (text, font, width, height) { },
 
     /**
      * Load image from file.<br>
@@ -172,8 +194,8 @@ let d2d = {
     /**
      * Creates Direct2D effect.<br>
      * @param {string} CLSID CLSID of Direct2D effect. See {@link module:Effects Effects} for effects' CLSID.
-     * @return {D2DEffect}
-     * @throws {Error} If the Direct2D host is unavailable or Direct2D resources have not been initialized.
+     * @return {?D2DEffect} The created effect, or null when Direct2D cannot create the requested effect.
+     * @throws {Error} If the Direct2D host is unavailable, resources have not been initialized, or the CLSID argument cannot be parsed.
      * @worker
      */
     Effect: function (CLSID) { },

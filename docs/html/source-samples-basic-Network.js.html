@@ -1,0 +1,424 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Network.js — JSplitter source example</title>
+    <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+    <aside class="sidebar">
+        <a class="brand" href="index.html">JSplitter API</a>
+        <div class="search-box">
+            <input id="doc-search" type="search" placeholder="Search API" autocomplete="off">
+            <div id="search-results" class="search-results" hidden></div>
+        </div>
+        <nav class="nav-groups">
+            <div class="nav-page-tree" data-nav-root="__globals__">
+        <a class="nav-link nav-page-link" href="globals.html">Globals</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div>
+            <div class="nav-group"><div class="nav-title">Namespaces</div><div class="nav-page-tree" data-nav-root="console">
+        <a class="nav-link nav-page-link" href="console.html">console</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="d2d">
+        <a class="nav-link nav-page-link" href="d2d.html">d2d</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="fb">
+        <a class="nav-link nav-page-link" href="fb.html">fb</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="gdi">
+        <a class="nav-link nav-page-link" href="gdi.html">gdi</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="http">
+        <a class="nav-link nav-page-link" href="http.html">http</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="performance">
+        <a class="nav-link nav-page-link" href="performance.html">performance</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="plman">
+        <a class="nav-link nav-page-link" href="plman.html">plman</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="utils">
+        <a class="nav-link nav-page-link" href="utils.html">utils</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="vis">
+        <a class="nav-link nav-page-link" href="vis.html">vis</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="window">
+        <a class="nav-link nav-page-link" href="window.html">window</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div></div><div class="nav-group"><div class="nav-title">Classes</div><div class="nav-page-tree" data-nav-root="ActiveXObject">
+        <a class="nav-link nav-page-link" href="ActiveXObject.html">ActiveXObject</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="BinaryReader">
+        <a class="nav-link nav-page-link" href="BinaryReader.html">BinaryReader</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="BinaryWriter">
+        <a class="nav-link nav-page-link" href="BinaryWriter.html">BinaryWriter</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="BroadcastChannel">
+        <a class="nav-link nav-page-link" href="BroadcastChannel.html">BroadcastChannel</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="ButtonObject">
+        <a class="nav-link nav-page-link" href="ButtonObject.html">ButtonObject</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="ContextMenuManager">
+        <a class="nav-link nav-page-link" href="ContextMenuManager.html">ContextMenuManager</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="D2DBitmap">
+        <a class="nav-link nav-page-link" href="D2DBitmap.html">D2DBitmap</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="D2DBrush">
+        <a class="nav-link nav-page-link" href="D2DBrush.html">D2DBrush</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="D2DCompileInfo">
+        <a class="nav-link nav-page-link" href="D2DCompileInfo.html">D2DCompileInfo</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="D2DEffect">
+        <a class="nav-link nav-page-link" href="D2DEffect.html">D2DEffect</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="D2DFont">
+        <a class="nav-link nav-page-link" href="D2DFont.html">D2DFont</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="D2DGraphics">
+        <a class="nav-link nav-page-link" href="D2DGraphics.html">D2DGraphics</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="D2DStrokeStyle">
+        <a class="nav-link nav-page-link" href="D2DStrokeStyle.html">D2DStrokeStyle</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="D2DTextLayout">
+        <a class="nav-link nav-page-link" href="D2DTextLayout.html">D2DTextLayout</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="DriveInfo">
+        <a class="nav-link nav-page-link" href="DriveInfo.html">DriveInfo</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="DropTargetAction">
+        <a class="nav-link nav-page-link" href="DropTargetAction.html">DropTargetAction</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="Enumerator">
+        <a class="nav-link nav-page-link" href="Enumerator.html">Enumerator</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="ErrorEvent">
+        <a class="nav-link nav-page-link" href="ErrorEvent.html">ErrorEvent</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="Event">
+        <a class="nav-link nav-page-link" href="Event.html">Event</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="EventTarget">
+        <a class="nav-link nav-page-link" href="EventTarget.html">EventTarget</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="FbAudioChunk">
+        <a class="nav-link nav-page-link" href="FbAudioChunk.html">FbAudioChunk</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="FbFileInfo">
+        <a class="nav-link nav-page-link" href="FbFileInfo.html">FbFileInfo</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="FbMetadbHandle">
+        <a class="nav-link nav-page-link" href="FbMetadbHandle.html">FbMetadbHandle</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="FbMetadbHandleList">
+        <a class="nav-link nav-page-link" href="FbMetadbHandleList.html">FbMetadbHandleList</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="FbPlaybackQueueItem">
+        <a class="nav-link nav-page-link" href="FbPlaybackQueueItem.html">FbPlaybackQueueItem</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="FbPlayingItemLocation">
+        <a class="nav-link nav-page-link" href="FbPlayingItemLocation.html">FbPlayingItemLocation</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="FbPlaylistRecycler">
+        <a class="nav-link nav-page-link" href="FbPlaylistRecycler.html">FbPlaylistRecycler</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="FbProfiler">
+        <a class="nav-link nav-page-link" href="FbProfiler.html">FbProfiler</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="FbTitleFormat">
+        <a class="nav-link nav-page-link" href="FbTitleFormat.html">FbTitleFormat</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="FbTooltip">
+        <a class="nav-link nav-page-link" href="FbTooltip.html">FbTooltip</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="FbUiSelectionHolder">
+        <a class="nav-link nav-page-link" href="FbUiSelectionHolder.html">FbUiSelectionHolder</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="FbWindow">
+        <a class="nav-link nav-page-link" href="FbWindow.html">FbWindow</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="GdiBitmap">
+        <a class="nav-link nav-page-link" href="GdiBitmap.html">GdiBitmap</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="GdiBrush">
+        <a class="nav-link nav-page-link" href="GdiBrush.html">GdiBrush</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="GdiFont">
+        <a class="nav-link nav-page-link" href="GdiFont.html">GdiFont</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="GdiGraphics">
+        <a class="nav-link nav-page-link" href="GdiGraphics.html">GdiGraphics</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="GdiRawBitmap">
+        <a class="nav-link nav-page-link" href="GdiRawBitmap.html">GdiRawBitmap</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="HtmlDocument">
+        <a class="nav-link nav-page-link" href="HtmlDocument.html">HtmlDocument</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="HtmlNode">
+        <a class="nav-link nav-page-link" href="HtmlNode.html">HtmlNode</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="HttpTask">
+        <a class="nav-link nav-page-link" href="HttpTask.html">HttpTask</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="MainMenuManager">
+        <a class="nav-link nav-page-link" href="MainMenuManager.html">MainMenuManager</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="MenuObject">
+        <a class="nav-link nav-page-link" href="MenuObject.html">MenuObject</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="MessageEvent">
+        <a class="nav-link nav-page-link" href="MessageEvent.html">MessageEvent</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="PanelObject">
+        <a class="nav-link nav-page-link" href="PanelObject.html">PanelObject</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="PerformanceObserver">
+        <a class="nav-link nav-page-link" href="PerformanceObserver.html">PerformanceObserver</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="PerformanceObserverEntryList">
+        <a class="nav-link nav-page-link" href="PerformanceObserverEntryList.html">PerformanceObserverEntryList</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="PromiseRejectionEvent">
+        <a class="nav-link nav-page-link" href="PromiseRejectionEvent.html">PromiseRejectionEvent</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="RunResult">
+        <a class="nav-link nav-page-link" href="RunResult.html">RunResult</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="ScriptDialog">
+        <a class="nav-link nav-page-link" href="ScriptDialog.html">ScriptDialog</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="SQLiteDatabase">
+        <a class="nav-link nav-page-link" href="SQLiteDatabase.html">SQLiteDatabase</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="SQLiteStatement">
+        <a class="nav-link nav-page-link" href="SQLiteStatement.html">SQLiteStatement</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="TextReader">
+        <a class="nav-link nav-page-link" href="TextReader.html">TextReader</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="TextWriter">
+        <a class="nav-link nav-page-link" href="TextWriter.html">TextWriter</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="ThemeManager">
+        <a class="nav-link nav-page-link" href="ThemeManager.html">ThemeManager</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="Visualization">
+        <a class="nav-link nav-page-link" href="Visualization.html">Visualization</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="Worker">
+        <a class="nav-link nav-page-link" href="Worker.html">Worker</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="WorkerGlobalScope">
+        <a class="nav-link nav-page-link" href="WorkerGlobalScope.html">WorkerGlobalScope</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div></div><div class="nav-group"><div class="nav-title">Modules</div><div class="nav-page-tree" data-nav-root="module:Callbacks">
+        <a class="nav-link nav-page-link" href="module-Callbacks.html">Callbacks</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="module:Codepages">
+        <a class="nav-link nav-page-link" href="module-Codepages.html">Codepages</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="module:Effects">
+        <a class="nav-link nav-page-link" href="module-Effects.html">Effects</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><a class="nav-link" href="module-ESModules.html">ESModules</a><div class="nav-page-tree" data-nav-root="module:Flags">
+        <a class="nav-link nav-page-link" href="module-Flags.html">Flags</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="module:Helpers">
+        <a class="nav-link nav-page-link" href="module-Helpers.html">Helpers</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="module:Matrix">
+        <a class="nav-link nav-page-link" href="module-Matrix.html">Matrix</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><a class="nav-link" href="module-TitleFormatting.html">TitleFormatting</a><a class="nav-link" href="module-Visualizations.html">Visualizations</a><a class="nav-link" href="module-WebAssembly.html">WebAssembly</a></div>
+            <div class="nav-group"><div class="nav-title">Tools</div><a class="nav-link " href="audit.html">Documentation audit</a></div>
+        </nav></aside>
+    <main class="content">
+        <div class="page-top"><a href="index.html">Documentation</a><span>/</span><b>Source example</b></div>
+        <header class="source-header">
+            <div class="eyebrow">Example source</div>
+            <h1>samples/basic/Network.js</h1>
+            <div class="source-references"><b>Referenced by:</b><a href="http.html#RequestAsync">http.RequestAsync</a><a href="http.html#DownloadAsync">http.DownloadAsync</a></div>
+        </header>
+        <pre class="source-code"><code><span class="tok-comment">// JSplitter sample: Network</span>
+<span class="tok-comment">// Inspect HTTP response headers, download a file and cancel an active operation.</span>
+<span class="tok-comment">// No requests are made until a button is clicked. To test cancellation, choose</span>
+<span class="tok-comment">// a URL for a sufficiently large file or a slow server. No local server is needed.</span>
+<span class="tok-string">&quot;use strict&quot;</span>;
+
+window.DefinePanel(<span class="tok-string">&quot;Network&quot;</span>);
+window.DrawMode = <span class="tok-number">0</span>; <span class="tok-comment">// GDI</span>
+
+<span class="tok-keyword">const</span> px = n =&gt; Math.round(n * window.DPI / <span class="tok-number">96</span>);
+<span class="tok-keyword">const</span> font = gdi.Font(<span class="tok-string">&quot;Segoe UI&quot;</span>, px(<span class="tok-number">13</span>), <span class="tok-number">0</span>);
+<span class="tok-keyword">const</span> titleFont = gdi.Font(<span class="tok-string">&quot;Segoe UI&quot;</span>, px(<span class="tok-number">17</span>), <span class="tok-number">1</span>);
+<span class="tok-keyword">const</span> textFlags = <span class="tok-number">0x0004</span> | <span class="tok-number">0x0020</span> | <span class="tok-number">0x8000</span>; <span class="tok-comment">// VCenter | SingleLine | EndEllipsis</span>
+<span class="tok-keyword">const</span> buttonFlags = textFlags | <span class="tok-number">0x0001</span>; <span class="tok-comment">// Center</span>
+
+<span class="tok-keyword">let</span> url = <span class="tok-string">&quot;https://www.rfc-editor.org/rfc/rfc9110.txt&quot;</span>;
+<span class="tok-keyword">let</span> task = <span class="tok-literal">null</span>;
+<span class="tok-keyword">let</span> progress = <span class="tok-literal">null</span>;
+<span class="tok-keyword">let</span> speed = <span class="tok-literal">null</span>;
+<span class="tok-keyword">let</span> status = <span class="tok-string">&quot;Inspect the URL or download a file.&quot;</span>;
+<span class="tok-keyword">let</span> detail = <span class="tok-string">&quot;Choose a larger file to try cancellation.&quot;</span>;
+<span class="tok-keyword">let</span> saved = <span class="tok-literal">false</span>;
+
+<span class="tok-keyword">function</span> formatBytes(bytes) {
+    <span class="tok-keyword">if</span> (bytes &gt;= <span class="tok-number">1024</span> * <span class="tok-number">1024</span>) <span class="tok-keyword">return</span> <span class="tok-string">`${(bytes / (1024 * 1024)).toFixed(2)} MiB`</span>;
+    <span class="tok-keyword">if</span> (bytes &gt;= <span class="tok-number">1024</span>) <span class="tok-keyword">return</span> <span class="tok-string">`${(bytes / 1024).toFixed(1)} KiB`</span>;
+    <span class="tok-keyword">return</span> <span class="tok-string">`${bytes} B`</span>;
+}
+
+<span class="tok-keyword">function</span> editUrl() {
+    <span class="tok-keyword">try</span> {
+        <span class="tok-keyword">const</span> value = utils.InputBox(<span class="tok-number">0</span>, <span class="tok-string">&quot;Enter an HTTP or HTTPS URL:&quot;</span>, <span class="tok-string">&quot;Network&quot;</span>, url, <span class="tok-literal">true</span>).trim();
+        <span class="tok-keyword">if</span> (!value) <span class="tok-keyword">return</span>;
+        url = value;
+        progress = <span class="tok-literal">null</span>;
+        speed = <span class="tok-literal">null</span>;
+        saved = <span class="tok-literal">false</span>;
+        status = <span class="tok-string">&quot;Ready&quot;</span>;
+        detail = <span class="tok-string">&quot;Inspect the URL or download a file.&quot;</span>;
+        window.Repaint();
+    } <span class="tok-keyword">catch</span> (e) {
+        <span class="tok-comment">// The input dialog was cancelled.</span>
+    }
+}
+
+<span class="tok-keyword">async</span> <span class="tok-keyword">function</span> start(download) {
+    <span class="tok-keyword">if</span> (task) <span class="tok-keyword">return</span>;
+
+    <span class="tok-keyword">try</span> {
+        <span class="tok-keyword">const</span> path = download ? utils.FilePicker(<span class="tok-string">&quot;Save download&quot;</span>, fb.ProfilePath + <span class="tok-string">&quot;network-download.bin&quot;</span>,
+            <span class="tok-string">&quot;All files (*.*)|*.*&quot;</span>, <span class="tok-number">1</span>) : <span class="tok-string">&quot;&quot;</span>;
+        <span class="tok-keyword">if</span> (download &amp;&amp; !path) <span class="tok-keyword">return</span>;
+
+        progress = <span class="tok-literal">null</span>;
+        speed = <span class="tok-literal">null</span>;
+        saved = <span class="tok-literal">false</span>;
+        status = download ? <span class="tok-string">&quot;Downloading...&quot;</span> : <span class="tok-string">&quot;Requesting headers...&quot;</span>;
+        detail = <span class="tok-string">&quot;&quot;</span>;
+        <span class="tok-keyword">const</span> started = performance.now();
+        <span class="tok-keyword">let</span> sampledAt = started, sampledBytes = <span class="tok-number">0</span>;
+        <span class="tok-keyword">const</span> options = {
+            OnProgress: p =&gt; {
+                progress = p;
+                <span class="tok-keyword">if</span> (download) {
+                    <span class="tok-keyword">const</span> now = performance.now();
+                    <span class="tok-keyword">const</span> elapsed = now - sampledAt;
+                    <span class="tok-keyword">if</span> (p.Downloaded &lt; sampledBytes) {
+                        <span class="tok-comment">// The transfer counters may reset after a redirect.</span>
+                        sampledAt = now;
+                        sampledBytes = p.Downloaded;
+                        speed = <span class="tok-literal">null</span>;
+                    } <span class="tok-keyword">else</span> <span class="tok-keyword">if</span> (elapsed &gt;= <span class="tok-number">500</span>) {
+                        speed = (p.Downloaded - sampledBytes) * <span class="tok-number">1000</span> / elapsed;
+                        sampledAt = now;
+                        sampledBytes = p.Downloaded;
+                    }
+                }
+                window.Repaint();
+            }
+        };
+        task = download ? http.DownloadAsync(url, path, options)
+                        : http.RequestAsync(url, { ...options, Method: <span class="tok-string">&quot;HEAD&quot;</span> });
+        window.Repaint();
+
+        <span class="tok-comment">// Each operation has its own Promise: no global callback or task ID.</span>
+        <span class="tok-keyword">const</span> response = <span class="tok-keyword">await</span> task.Result;
+        console.log(<span class="tok-string">`[Network] HTTP ${response.Status} ${response.Url}`</span>);
+        <span class="tok-keyword">if</span> (download) {
+            saved = <span class="tok-literal">true</span>;
+            <span class="tok-keyword">const</span> elapsed = performance.now() - started;
+            speed = progress &amp;&amp; elapsed &gt; <span class="tok-number">0</span> ? progress.Downloaded * <span class="tok-number">1000</span> / elapsed : <span class="tok-literal">null</span>;
+            status = <span class="tok-string">`Saved (HTTP ${response.Status})`</span>;
+            detail = response.Path;
+        } <span class="tok-keyword">else</span> {
+            status = <span class="tok-string">`HTTP ${response.Status}`</span>;
+            <span class="tok-keyword">const</span> type = response.Headers[<span class="tok-string">&quot;content-type&quot;</span>]?.join(<span class="tok-string">&quot;, &quot;</span>) || <span class="tok-string">&quot;Unknown type&quot;</span>;
+            <span class="tok-keyword">const</span> length = response.Headers[<span class="tok-string">&quot;content-length&quot;</span>]?.[<span class="tok-number">0</span>];
+            detail = <span class="tok-string">`${type} | ${length === undefined ? &quot;Unknown size&quot; : length + &quot; bytes&quot;}`</span>;
+            console.log(JSON.stringify(response.Headers, <span class="tok-literal">null</span>, <span class="tok-number">2</span>));
+        }
+    } <span class="tok-keyword">catch</span> (e) {
+        speed = <span class="tok-literal">null</span>;
+        status = e.name === <span class="tok-string">&quot;AbortError&quot;</span> ? <span class="tok-string">&quot;Cancelled&quot;</span> : <span class="tok-string">`${e.name}: ${e.message}`</span>;
+        detail = e.name === <span class="tok-string">&quot;AbortError&quot;</span> ? <span class="tok-string">&quot;The previous destination file, if any, is unchanged.&quot;</span> : <span class="tok-string">&quot;&quot;</span>;
+        console.log(<span class="tok-string">`[Network] ${e.name}: ${e.message}`</span>);
+    } <span class="tok-keyword">finally</span> {
+        task = <span class="tok-literal">null</span>;
+        window.Repaint();
+    }
+}
+
+<span class="tok-keyword">function</span> abort() {
+    <span class="tok-comment">// Abort() requests cancellation; Result is still the completion notification.</span>
+    <span class="tok-keyword">if</span> (task.Abort()) status = <span class="tok-string">&quot;Cancelling...&quot;</span>;
+    <span class="tok-keyword">else</span> <span class="tok-keyword">if</span> (task.State !== <span class="tok-string">&quot;aborting&quot;</span>) status = <span class="tok-string">&quot;Finishing...&quot;</span>;
+    window.Repaint();
+}
+
+<span class="tok-keyword">function</span> buttons() {
+    <span class="tok-keyword">const</span> margin = px(<span class="tok-number">12</span>), gap = px(<span class="tok-number">6</span>);
+    <span class="tok-keyword">const</span> width = Math.floor((window.Width - <span class="tok-number">2</span> * margin - <span class="tok-number">2</span> * gap) / <span class="tok-number">3</span>);
+    <span class="tok-keyword">if</span> (width &lt;= <span class="tok-number">0</span>) <span class="tok-keyword">return</span> [];
+    <span class="tok-keyword">return</span> [<span class="tok-string">&quot;URL...&quot;</span>, <span class="tok-string">&quot;Inspect (HEAD)&quot;</span>, task ? <span class="tok-string">&quot;Abort&quot;</span> : <span class="tok-string">&quot;Download...&quot;</span>].map((label, i) =&gt; ({
+        label, x: margin + i * (width + gap), y: px(<span class="tok-number">64</span>), w: width, h: px(<span class="tok-number">30</span>),
+        enabled: !task || i === <span class="tok-number">2</span>
+    }));
+}
+
+<span class="tok-keyword">function</span> on_paint(gr) {
+    <span class="tok-keyword">const</span> w = window.Width, h = window.Height;
+    <span class="tok-keyword">if</span> (w &lt;= <span class="tok-number">0</span> || h &lt;= <span class="tok-number">0</span>) <span class="tok-keyword">return</span>;
+    <span class="tok-keyword">const</span> colors = window.IsDark
+        ? { bg: <span class="tok-number">0xff181b20</span>, surface: <span class="tok-number">0xff303640</span>, text: <span class="tok-number">0xfff1f3f5</span>, muted: <span class="tok-number">0xffa0a8b2</span>, accent: <span class="tok-number">0xff4385cf</span> }
+        : { bg: <span class="tok-number">0xffeff1f4</span>, surface: <span class="tok-number">0xffdce1e7</span>, text: <span class="tok-number">0xff252930</span>, muted: <span class="tok-number">0xff626c78</span>, accent: <span class="tok-number">0xff3276bd</span> };
+    gr.FillSolidRect(<span class="tok-number">0</span>, <span class="tok-number">0</span>, w, h, colors.bg);
+    <span class="tok-keyword">const</span> x = px(<span class="tok-number">12</span>), contentW = w - x * <span class="tok-number">2</span>;
+    <span class="tok-keyword">if</span> (contentW &lt;= <span class="tok-number">0</span>) <span class="tok-keyword">return</span>;
+    gr.GdiDrawText(<span class="tok-string">&quot;Network&quot;</span>, titleFont, colors.text, x, px(<span class="tok-number">8</span>), contentW, px(<span class="tok-number">26</span>), textFlags);
+    gr.GdiDrawText(url, font, colors.muted, x, px(<span class="tok-number">36</span>), contentW, px(<span class="tok-number">22</span>), textFlags);
+
+    <span class="tok-keyword">for</span> (<span class="tok-keyword">const</span> b <span class="tok-keyword">of</span> buttons()) {
+        gr.FillSolidRect(b.x, b.y, b.w, b.h, colors.surface);
+        gr.GdiDrawText(b.label, font, b.enabled ? colors.text : colors.muted,
+            b.x, b.y, b.w, b.h, buttonFlags);
+    }
+
+    <span class="tok-keyword">const</span> known = progress &amp;&amp; progress.DownloadTotal &gt; <span class="tok-number">0</span>;
+    <span class="tok-keyword">const</span> fraction = saved ? <span class="tok-number">1</span> : known ? Math.min(<span class="tok-number">1</span>, progress.Downloaded / progress.DownloadTotal) : <span class="tok-number">0</span>;
+    gr.FillSolidRect(x, px(<span class="tok-number">108</span>), contentW, px(<span class="tok-number">6</span>), colors.surface);
+    <span class="tok-keyword">if</span> (fraction &gt; <span class="tok-number">0</span>) gr.FillSolidRect(x, px(<span class="tok-number">108</span>), Math.round(contentW * fraction), px(<span class="tok-number">6</span>), colors.accent);
+    <span class="tok-keyword">let</span> transfer = progress ? formatBytes(progress.Downloaded) + (known
+        ? <span class="tok-string">` / ${formatBytes(progress.DownloadTotal)} (${Math.floor(fraction * 100)}%)`</span>
+        : <span class="tok-string">&quot; received (total unknown)&quot;</span>) : <span class="tok-string">&quot;&quot;</span>;
+    <span class="tok-keyword">if</span> (speed !== <span class="tok-literal">null</span>) transfer += <span class="tok-string">` | ${formatBytes(Math.round(speed))}/s${saved ? &quot; avg&quot; : &quot;&quot;}`</span>;
+    gr.GdiDrawText(transfer, font, colors.muted, x, px(<span class="tok-number">118</span>), contentW, px(<span class="tok-number">22</span>), textFlags);
+    gr.GdiDrawText(status, font, colors.text, x, px(<span class="tok-number">143</span>), contentW, px(<span class="tok-number">24</span>), textFlags);
+    gr.GdiDrawText(detail, font, colors.muted, x, px(<span class="tok-number">169</span>), contentW, px(<span class="tok-number">22</span>), textFlags);
+}
+
+<span class="tok-keyword">function</span> on_mouse_lbtn_up(x, y) {
+    <span class="tok-keyword">const</span> index = buttons().findIndex(b =&gt; b.enabled &amp;&amp; x &gt;= b.x &amp;&amp; x &lt; b.x + b.w &amp;&amp; y &gt;= b.y &amp;&amp; y &lt; b.y + b.h);
+    <span class="tok-keyword">if</span> (index === <span class="tok-number">0</span>) editUrl();
+    <span class="tok-keyword">else</span> <span class="tok-keyword">if</span> (index === <span class="tok-number">1</span>) start(<span class="tok-literal">false</span>);
+    <span class="tok-keyword">else</span> <span class="tok-keyword">if</span> (index === <span class="tok-number">2</span>) {
+        <span class="tok-keyword">if</span> (task) abort();
+        <span class="tok-keyword">else</span> start(<span class="tok-literal">true</span>);
+    }
+}
+
+<span class="tok-keyword">function</span> on_size() { window.Repaint(); }
+<span class="tok-keyword">function</span> on_colours_changed() { window.Repaint(); }
+</code></pre></main>
+    <script src="assets/search-data.js"></script><script src="assets/app.js"></script>
+</body>
+</html>

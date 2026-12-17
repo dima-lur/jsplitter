@@ -1571,3 +1571,103 @@ const VisRendererType = {
     Shader: 2
 };
 
+
+/**
+ * Paragraph alignment used by {@link D2DTextLayout#TextAlignment D2DTextLayout.TextAlignment}.
+ * @memberof module:Flags
+ * @enum {number}
+ * @property Leading Aligns to the leading edge according to the text reading direction.
+ * @property Trailing Aligns to the trailing edge according to the text reading direction.
+ * @property Center Centers the text.
+ * @property Justified Justifies the text.
+ */
+const D2DTextAlignment = {
+    Leading: 0,
+    Trailing: 1,
+    Center: 2,
+    Justified: 3
+};
+
+/**
+ * Word wrapping mode used by {@link D2DTextLayout#WordWrapping D2DTextLayout.WordWrapping}.
+ * @memberof module:Flags
+ * @enum {number}
+ * @property Wrap Wraps at available word boundaries.
+ * @property NoWrap Does not wrap text.
+ * @property EmergencyBreak Wraps at word boundaries, breaking words when necessary.
+ * @property WholeWord Wraps at word boundaries without breaking words.
+ * @property Character Allows wrapping between characters.
+ */
+const D2DWordWrapping = {
+    Wrap: 0,
+    NoWrap: 1,
+    EmergencyBreak: 2,
+    WholeWord: 3,
+    Character: 4
+};
+
+/**
+ * Line-spacing mode accepted by {@link D2DTextLayout#SetLineSpacing D2DTextLayout.SetLineSpacing} and returned in {@link D2DLineSpacingInfo}.
+ * @memberof module:Flags
+ * @enum {number}
+ * @property Default Uses DirectWrite default line spacing.
+ * @property Uniform Uses the specified uniform spacing and baseline.
+ */
+const D2DLineSpacingMethod = {
+    Default: 0,
+    Uniform: 1
+};
+
+/**
+ * HTTP methods accepted by the <b>Method</b> property of {@link HttpOptions}. Input is case-insensitive; HEAD is supported only by {@link http.RequestAsync http.RequestAsync}.
+ * @memberof module:Flags
+ * @enum {string}
+ * @property Get Retrieves a resource.
+ * @property Head Retrieves headers without a response body.
+ * @property Post Submits request data.
+ * @property Put Replaces a resource.
+ * @property Patch Applies partial updates.
+ * @property Delete Deletes a resource.
+ * @property Options Requests supported communication options.
+ */
+const HttpMethod = {
+    Get: "GET",
+    Head: "HEAD",
+    Post: "POST",
+    Put: "PUT",
+    Patch: "PATCH",
+    Delete: "DELETE",
+    Options: "OPTIONS"
+};
+
+/**
+ * Response body formats accepted by the <b>ResponseType</b> property of {@link HttpOptions} for {@link http.RequestAsync http.RequestAsync}.
+ * @memberof module:Flags
+ * @enum {string}
+ * @property Text Decodes the body as UTF-8 text.
+ * @property Binary Returns the body as a Uint8Array.
+ */
+const HttpResponseType = {
+    Text: "text",
+    Binary: "binary"
+};
+
+/**
+ * Native operation states returned by {@link HttpTask#State HttpTask.State}. The {@link HttpTask#Result HttpTask.Result} Promise determines JavaScript completion.
+ * @memberof module:Flags
+ * @enum {string}
+ * @property Pending Waiting for execution.
+ * @property Running Executing, including the final non-cancellable file commit.
+ * @property Aborting Cancellation requested, not yet finished.
+ * @property Completed Native operation completed successfully.
+ * @property Failed Native operation failed.
+ * @property Aborted Native operation cancelled.
+ */
+const HttpTaskState = {
+    Pending: "pending",
+    Running: "running",
+    Aborting: "aborting",
+    Completed: "completed",
+    Failed: "failed",
+    Aborted: "aborted"
+};

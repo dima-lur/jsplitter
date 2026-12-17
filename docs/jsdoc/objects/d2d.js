@@ -376,6 +376,129 @@ function D2DBitmap(arg) {
 }
 
 /**
+ * Reusable DirectWrite text layout created by {@link d2d.TextLayout d2d.TextLayout}.
+ * Stores the text, its line wrapping and measured geometry natively. Reuse it for painting and
+ * hit testing; do not create a layout inside {@link module:Callbacks.on_paint on_paint}.
+ * Changing {@link D2DTextLayout#MaxWidth MaxWidth}, {@link D2DTextLayout#MaxHeight MaxHeight},
+ * {@link D2DTextLayout#WordWrapping WordWrapping}, {@link D2DTextLayout#TextAlignment TextAlignment} or {@link D2DTextLayout#SetLineSpacing SetLineSpacing} recomputes geometry as needed.
+ * Coordinates from hit testing are relative to the layout origin; {@link D2DGraphics#DrawTextLayout DrawTextLayout} adds its own drawing origin.
+ *
+ * Positions and {@link D2DTextLayout#Length Length} count UTF-16 code units (JavaScript string indices).
+ * This object cannot be constructed with <b>new</b>, and is neither cloneable nor transferable.
+ *
+ * @constructor
+ * @sourceFile ../../component/samples/d2d/TextLayout.js
+ * @worker
+ */
+function D2DTextLayout() {
+    /**
+     * Layout text length in UTF-16 code units (including newline characters).
+     * @type {number}
+     * @readonly
+     * @worker
+     */
+    this.Length = undefined;
+
+    /**
+     * Maximum width. Reassign on resize to reuse the same layout.
+     * @type {number}
+     * @worker
+     */
+    this.MaxWidth = undefined;
+
+    /**
+     * Maximum height. Does not change the source string.
+     * @type {number}
+     * @worker
+     */
+    this.MaxHeight = undefined;
+
+    /**
+     * Paragraph alignment relative to the text reading direction.
+     * @type {D2DTextAlignment}
+     * @worker
+     */
+    this.TextAlignment = undefined;
+
+    /**
+     * Word wrapping mode.
+     * @type {D2DWordWrapping}
+     * @worker
+     */
+    this.WordWrapping = undefined;
+
+    /**
+     * Overall DirectWrite text metrics. Width and Height measure laid-out text;
+     * LayoutWidth and LayoutHeight are the limits of the layout box.
+     * @return {Object} Left, Top, Width, WidthIncludingTrailingWhitespace, Height, LayoutWidth, LayoutHeight, MaxBidiReorderingDepth and LineCount.
+     * @throws {Error} If DirectWrite cannot measure the text.
+     * @worker
+     */
+    this.GetMetrics = function () { };
+
+    /**
+     * Per-line geometry and text ranges. Newline characters are included in Length.
+     * TextPosition is the first UTF-16 code unit of that line.
+     * Avoid calling this on every paint for very long documents.
+     * @return {Array<Object>} Each entry contains TextPosition, Length, TrailingWhitespaceLength, NewlineLength, Height, Baseline and IsTrimmed.
+     * @throws {Error} If DirectWrite cannot retrieve the line metrics.
+     * @worker
+     */
+    this.GetLineMetrics = function () { };
+
+    /**
+     * Returns the current line spacing configuration.
+     * @return {D2DLineSpacingInfo} Current line spacing method, spacing and baseline.
+     * @worker
+     */
+    this.GetLineSpacing = function () { };
+
+    /**
+     * Changes the native line-spacing mode. Uniform mode applies the specified spacing and baseline.
+     * Both numeric arguments must be finite and non-negative. To restore defaults, use (0, 0, 0).
+     * @param {D2DLineSpacingMethod} method Line-spacing mode.
+     * @param {number} spacing Line height for Uniform mode.
+     * @param {number} baseline Baseline offset for Uniform mode.
+     * @throws {Error} If the arguments are invalid or DirectWrite rejects the settings.
+     * @worker
+     */
+    this.SetLineSpacing = function (method, spacing, baseline) { };
+
+    /**
+     * Maps a point in layout-local coordinates to a text cluster. Returns flags indicating whether
+     * the point lies inside the text and whether the trailing edge of the cluster was hit.
+     * @param {number} x X relative to the layout's drawing origin.
+     * @param {number} y Y relative to the layout's drawing origin.
+     * @return {Object} TextPosition, Length, Left, Top, Width, Height, BidiLevel, IsText, IsTrimmed, IsTrailingHit and IsInside.
+     * @throws {Error} If coordinates are invalid or the hit test fails.
+     * @worker
+     */
+    this.HitTestPoint = function (x, y) { };
+
+    /**
+     * Maps a UTF-16 text offset to its caret position in local layout coordinates.
+     * Position may equal {@link D2DTextLayout#Length Length} to address the end of the text.
+     * @param {number} position UTF-16 code-unit offset from 0 through {@link D2DTextLayout#Length Length}.
+     * @param {boolean} trailing True to use the trailing edge of the cluster.
+     * @return {Object} X, Y, TextPosition, Length, Left, Top, Width, Height, BidiLevel, IsText and IsTrimmed.
+     * @throws {Error} If the offset is invalid or DirectWrite rejects the request.
+     * @worker
+     */
+    this.HitTestTextPosition = function (position, trailing) { };
+
+    /**
+     * Returns rectangles for a UTF-16 range in local layout coordinates. A range spanning multiple
+     * wrapped lines can return multiple rectangles. An empty range returns [].
+     * @param {number} position Range start from 0 through {@link D2DTextLayout#Length Length}.
+     * @param {number} length Number of UTF-16 code units; <b>position</b> + <b>length</b> must not exceed {@link D2DTextLayout#Length Length}.
+     * @return {Array<Object>} Each entry has TextPosition, Length, Left, Top, Width, Height, BidiLevel, IsText and IsTrimmed.
+     * @throws {Error} If the range is invalid or DirectWrite cannot calculate its geometry.
+     * @worker
+     */
+    this.HitTestTextRange = function (position, length) { };
+}
+
+/**
  * Constructor may fail if font is not present.<br>
  *
  * Performance note: try caching and reusing {@link D2DFont} objects,
@@ -906,7 +1029,7 @@ function D2DGraphics() {
      *
      * @param {*} colour_or_brush colour ARGB or {@link D2DBrush} object
      * @param {number} line_width
-     * @param {Array<number>} points array of connected points [x1, y1, x2, y2, ...]
+     * @param {Array<number>} points Flat array of numeric coordinate pairs [x1, y1, x2, y2, ...]. The array length must be even; do not pass nested arrays such as [[x1, y1], [x2, y2]].
      * @param {(DashStyle|D2DStrokeStyle)=} [strokeStyle=DashStyle.Solid] {@link module:Flags.DashStyle DashStyle} shorthand or reusable {@link D2DStrokeStyle}
      * @sourceFile ../../component/samples/d2d/StrokeStyle.js
      * @worker
@@ -918,12 +1041,28 @@ function D2DGraphics() {
      * 
      * @param {*} colour_or_brush colour ARGB or {@link D2DBrush} object
      * @param {number} line_width
-     * @param {Array<number>} points array of connected points [x1, y1, x2, y2, ...]
+     * @param {Array<number>} points Flat array of numeric coordinate pairs [x1, y1, x2, y2, ...]. The array length must be even; do not pass nested arrays such as [[x1, y1], [x2, y2]].
      * @param {(DashStyle|D2DStrokeStyle)=} [strokeStyle=DashStyle.Solid] {@link module:Flags.DashStyle DashStyle} shorthand or reusable {@link D2DStrokeStyle}
      * @sourceFile ../../component/samples/d2d/StrokeStyle.js
      * @worker
      */
     this.DrawPolygon = function (colour_or_brush, line_width, points, strokeStyle) { }; // (void)
+
+    /**
+     * Draws a persistent {@link D2DTextLayout} at the specified origin (x, y) using
+     * the supplied ARGB colour or {@link D2DBrush}. The same layout can be drawn many
+     * times or after {@link D2DTextLayout#MaxWidth MaxWidth} changes without rebuilding its source text.
+     * Hit-test coordinates are relative to this drawing origin.
+     *
+     * @param {D2DTextLayout} layout Previously created DirectWrite layout.
+     * @param {number} x
+     * @param {number} y
+     * @param {(number|D2DBrush)} colour_or_brush ARGB colour or Direct2D brush.
+     * @throws {Error} If the layout/brush is invalid or the drawing operation fails.
+     * @sourceFile ../../component/samples/d2d/TextLayout.js
+     * @worker
+     */
+    this.DrawTextLayout = function (layout, x, y, colour_or_brush) { };
 
     /**
      * Should be only used when {@link D2DGraphics#DrawText DrawText} is not applicable.
@@ -972,15 +1111,14 @@ function D2DGraphics() {
      * @param {string} str
      * @param {D2DFont} font
      * @param {number} max_width
-     * @return {Array<Array>}
-     *    index | meaning <br>
-     *    [0] text line 1 <br>
-     *    [1] width of text line 1 (in pixel) <br>
-     *    [2] text line 2 <br>
-     *    [3] width of text line 2 (in pixel) <br>
-     *    ... <br>
-     *    [2n + 2] text line n <br>
-     *    [2n + 3] width of text line n (px)
+     * @return {Array<(string|number)>} A flat array of alternating line text and measured width in pixels: [text1, width1, text2, width2, ...]. For the nth line (1-based), text is at index 2 * (n - 1) and width at index 2 * (n - 1) + 1.
+     * @example
+     * const lines = gr.EstimateLineWrap("Some text to wrap", font, 150);
+     * for (let i = 0; i < lines.length; i += 2) {
+     *     const text = lines[i];
+     *     const width = lines[i + 1];
+     *     console.log(text, width);
+     * }
      * @worker
      */
     this.EstimateLineWrap = function (str, font, max_width) { }; // (Array)
@@ -1026,7 +1164,10 @@ function D2DGraphics() {
     /**
      * @param {*} colour_or_brush colour ARGB or {@link D2DBrush} object
      * @param {number} fillmode 0 alternate, 1 winding.
-     * @param {Array<Array<number>>} points
+     * @param {Array<number>} points Flat array of numeric coordinate pairs [x1, y1, x2, y2, ...]. The array length must be even; do not pass nested arrays such as [[x1, y1], [x2, y2]].
+     * @example
+     * const points = [10, 10, 100, 10, 55, 80];
+     * gr.FillPolygon(0xFF336699, 0, points);
      * @worker
      */
     this.FillPolygon = function (colour_or_brush, fillmode, points) { }; // (void)
@@ -1384,3 +1525,12 @@ function D2DCompileInfo() {
      */
     this.Error = "";
 }
+
+/**
+ * Line-spacing configuration returned by {@link D2DTextLayout#GetLineSpacing D2DTextLayout.GetLineSpacing}.
+ * @typedef {Object} D2DLineSpacingInfo
+ * @property {D2DLineSpacingMethod} Method Line-spacing mode.
+ * @property {number} Spacing Line spacing.
+ * @property {number} Baseline Baseline offset.
+ * @worker
+ */

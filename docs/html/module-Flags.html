@@ -30,6 +30,9 @@
     </div><div class="nav-page-tree" data-nav-root="gdi">
         <a class="nav-link nav-page-link" href="gdi.html">gdi</a>
         <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="http">
+        <a class="nav-link nav-page-link" href="http.html">http</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="performance">
         <a class="nav-link nav-page-link" href="performance.html">performance</a>
         <div class="nav-page-members" data-nav-members hidden></div>
@@ -83,6 +86,9 @@
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="D2DStrokeStyle">
         <a class="nav-link nav-page-link" href="D2DStrokeStyle.html">D2DStrokeStyle</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="D2DTextLayout">
+        <a class="nav-link nav-page-link" href="D2DTextLayout.html">D2DTextLayout</a>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="DriveInfo">
         <a class="nav-link nav-page-link" href="DriveInfo.html">DriveInfo</a>
@@ -158,6 +164,9 @@
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="HtmlNode">
         <a class="nav-link nav-page-link" href="HtmlNode.html">HtmlNode</a>
+        <div class="nav-page-members" data-nav-members hidden></div>
+    </div><div class="nav-page-tree" data-nav-root="HttpTask">
+        <a class="nav-link nav-page-link" href="HttpTask.html">HttpTask</a>
         <div class="nav-page-members" data-nav-members hidden></div>
     </div><div class="nav-page-tree" data-nav-root="MainMenuManager">
         <a class="nav-link nav-page-link" href="MainMenuManager.html">MainMenuManager</a>
@@ -517,6 +526,93 @@
         
     </article>
 
+    <article class="api-item" id="D2DLineSpacingMethod" data-kind="enum" data-name="d2dlinespacingmethod">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-enum">enum</span></div>
+                <h2><a class="anchor" href="#D2DLineSpacingMethod">D2DLineSpacingMethod</a></h2>
+            </div>
+            <div class="source-location">Flags.js:1609</div>
+        </header>
+        
+        
+        <div class="description"><p>Line-spacing mode accepted by <a href="D2DTextLayout.html#SetLineSpacing">D2DTextLayout.SetLineSpacing</a> and returned in <a href="globals.html#D2DLineSpacingInfo">D2DLineSpacingInfo</a>.</p></div>
+        
+        
+        
+        <section class="member-section enum-section">
+            <h3>Values <span class="enum-type">number</span></h3>
+            <div class="table-wrap"><table class="enum-table">
+                <thead><tr><th>Name</th><th>Value</th><th>Description</th></tr></thead>
+                <tbody><tr id="D2DLineSpacingMethod.Default"><td><code>Default</code></td><td><code>0</code></td><td><p>Uses DirectWrite default line spacing.</p></td></tr><tr id="Uniform"><td><code>Uniform</code></td><td><code>1</code></td><td><p>Uses the specified uniform spacing and baseline.</p></td></tr></tbody>
+            </table></div>
+        </section>
+        
+        
+        
+        
+        
+        
+    </article>
+
+    <article class="api-item" id="D2DTextAlignment" data-kind="enum" data-name="d2dtextalignment">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-enum">enum</span></div>
+                <h2><a class="anchor" href="#D2DTextAlignment">D2DTextAlignment</a></h2>
+            </div>
+            <div class="source-location">Flags.js:1575</div>
+        </header>
+        
+        
+        <div class="description"><p>Paragraph alignment used by <a href="D2DTextLayout.html#TextAlignment">D2DTextLayout.TextAlignment</a>.</p></div>
+        
+        
+        
+        <section class="member-section enum-section">
+            <h3>Values <span class="enum-type">number</span></h3>
+            <div class="table-wrap"><table class="enum-table">
+                <thead><tr><th>Name</th><th>Value</th><th>Description</th></tr></thead>
+                <tbody><tr id="Leading"><td><code>Leading</code></td><td><code>0</code></td><td><p>Aligns to the leading edge according to the text reading direction.</p></td></tr><tr id="Trailing"><td><code>Trailing</code></td><td><code>1</code></td><td><p>Aligns to the trailing edge according to the text reading direction.</p></td></tr><tr id="D2DTextAlignment.Center"><td><code>Center</code></td><td><code>2</code></td><td><p>Centers the text.</p></td></tr><tr id="Justified"><td><code>Justified</code></td><td><code>3</code></td><td><p>Justifies the text.</p></td></tr></tbody>
+            </table></div>
+        </section>
+        
+        
+        
+        
+        
+        
+    </article>
+
+    <article class="api-item" id="D2DWordWrapping" data-kind="enum" data-name="d2dwordwrapping">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-enum">enum</span></div>
+                <h2><a class="anchor" href="#D2DWordWrapping">D2DWordWrapping</a></h2>
+            </div>
+            <div class="source-location">Flags.js:1591</div>
+        </header>
+        
+        
+        <div class="description"><p>Word wrapping mode used by <a href="D2DTextLayout.html#WordWrapping">D2DTextLayout.WordWrapping</a>.</p></div>
+        
+        
+        
+        <section class="member-section enum-section">
+            <h3>Values <span class="enum-type">number</span></h3>
+            <div class="table-wrap"><table class="enum-table">
+                <thead><tr><th>Name</th><th>Value</th><th>Description</th></tr></thead>
+                <tbody><tr id="Wrap"><td><code>Wrap</code></td><td><code>0</code></td><td><p>Wraps at available word boundaries.</p></td></tr><tr id="D2DWordWrapping.NoWrap"><td><code>NoWrap</code></td><td><code>1</code></td><td><p>Does not wrap text.</p></td></tr><tr id="EmergencyBreak"><td><code>EmergencyBreak</code></td><td><code>2</code></td><td><p>Wraps at word boundaries, breaking words when necessary.</p></td></tr><tr id="WholeWord"><td><code>WholeWord</code></td><td><code>3</code></td><td><p>Wraps at word boundaries without breaking words.</p></td></tr><tr id="D2DWordWrapping.Character"><td><code>Character</code></td><td><code>4</code></td><td><p>Allows wrapping between characters.</p></td></tr></tbody>
+            </table></div>
+        </section>
+        
+        
+        
+        
+        
+        
+    </article>
+
     <article class="api-item" id="DashStyle" data-kind="enum" data-name="dashstyle">
         <header class="api-item-header">
             <div>
@@ -681,6 +777,93 @@
             <div class="table-wrap"><table class="enum-table">
                 <thead><tr><th>Name</th><th>Value</th><th>Description</th></tr></thead>
                 <tbody><tr id="FrameStyle.Default"><td><code>Default</code></td><td><code>0</code></td><td></td></tr><tr id="NoCaption"><td><code>NoCaption</code></td><td><code>1</code></td><td></td></tr><tr id="NoBorder"><td><code>NoBorder</code></td><td><code>2</code></td><td></td></tr></tbody>
+            </table></div>
+        </section>
+        
+        
+        
+        
+        
+        
+    </article>
+
+    <article class="api-item" id="HttpMethod" data-kind="enum" data-name="httpmethod">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-enum">enum</span></div>
+                <h2><a class="anchor" href="#HttpMethod">HttpMethod</a></h2>
+            </div>
+            <div class="source-location">Flags.js:1621</div>
+        </header>
+        
+        
+        <div class="description"><p>HTTP methods accepted by the <b>Method</b> property of <a href="globals.html#HttpOptions">HttpOptions</a>. Input is case-insensitive; HEAD is supported only by <a href="http.html#RequestAsync">http.RequestAsync</a>.</p></div>
+        
+        
+        
+        <section class="member-section enum-section">
+            <h3>Values <span class="enum-type">string</span></h3>
+            <div class="table-wrap"><table class="enum-table">
+                <thead><tr><th>Name</th><th>Value</th><th>Description</th></tr></thead>
+                <tbody><tr id="Get"><td><code>Get</code></td><td><code>&quot;GET&quot;</code></td><td><p>Retrieves a resource.</p></td></tr><tr id="Head"><td><code>Head</code></td><td><code>&quot;HEAD&quot;</code></td><td><p>Retrieves headers without a response body.</p></td></tr><tr id="Post"><td><code>Post</code></td><td><code>&quot;POST&quot;</code></td><td><p>Submits request data.</p></td></tr><tr id="Put"><td><code>Put</code></td><td><code>&quot;PUT&quot;</code></td><td><p>Replaces a resource.</p></td></tr><tr id="Patch"><td><code>Patch</code></td><td><code>&quot;PATCH&quot;</code></td><td><p>Applies partial updates.</p></td></tr><tr id="Delete"><td><code>Delete</code></td><td><code>&quot;DELETE&quot;</code></td><td><p>Deletes a resource.</p></td></tr><tr id="Options"><td><code>Options</code></td><td><code>&quot;OPTIONS&quot;</code></td><td><p>Requests supported communication options.</p></td></tr></tbody>
+            </table></div>
+        </section>
+        
+        
+        
+        
+        
+        
+    </article>
+
+    <article class="api-item" id="HttpResponseType" data-kind="enum" data-name="httpresponsetype">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-enum">enum</span></div>
+                <h2><a class="anchor" href="#HttpResponseType">HttpResponseType</a></h2>
+            </div>
+            <div class="source-location">Flags.js:1643</div>
+        </header>
+        
+        
+        <div class="description"><p>Response body formats accepted by the <b>ResponseType</b> property of <a href="globals.html#HttpOptions">HttpOptions</a> for <a href="http.html#RequestAsync">http.RequestAsync</a>.</p></div>
+        
+        
+        
+        <section class="member-section enum-section">
+            <h3>Values <span class="enum-type">string</span></h3>
+            <div class="table-wrap"><table class="enum-table">
+                <thead><tr><th>Name</th><th>Value</th><th>Description</th></tr></thead>
+                <tbody><tr id="Text"><td><code>Text</code></td><td><code>&quot;text&quot;</code></td><td><p>Decodes the body as UTF-8 text.</p></td></tr><tr id="Binary"><td><code>Binary</code></td><td><code>&quot;binary&quot;</code></td><td><p>Returns the body as a Uint8Array.</p></td></tr></tbody>
+            </table></div>
+        </section>
+        
+        
+        
+        
+        
+        
+    </article>
+
+    <article class="api-item" id="HttpTaskState" data-kind="enum" data-name="httptaskstate">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-enum">enum</span></div>
+                <h2><a class="anchor" href="#HttpTaskState">HttpTaskState</a></h2>
+            </div>
+            <div class="source-location">Flags.js:1655</div>
+        </header>
+        
+        
+        <div class="description"><p>Native operation states returned by <a href="HttpTask.html#State">HttpTask.State</a>. The <a href="HttpTask.html#Result">HttpTask.Result</a> Promise determines JavaScript completion.</p></div>
+        
+        
+        
+        <section class="member-section enum-section">
+            <h3>Values <span class="enum-type">string</span></h3>
+            <div class="table-wrap"><table class="enum-table">
+                <thead><tr><th>Name</th><th>Value</th><th>Description</th></tr></thead>
+                <tbody><tr id="Pending"><td><code>Pending</code></td><td><code>&quot;pending&quot;</code></td><td><p>Waiting for execution.</p></td></tr><tr id="Running"><td><code>Running</code></td><td><code>&quot;running&quot;</code></td><td><p>Executing, including the final non-cancellable file commit.</p></td></tr><tr id="Aborting"><td><code>Aborting</code></td><td><code>&quot;aborting&quot;</code></td><td><p>Cancellation requested, not yet finished.</p></td></tr><tr id="Completed"><td><code>Completed</code></td><td><code>&quot;completed&quot;</code></td><td><p>Native operation completed successfully.</p></td></tr><tr id="Failed"><td><code>Failed</code></td><td><code>&quot;failed&quot;</code></td><td><p>Native operation failed.</p></td></tr><tr id="Aborted"><td><code>Aborted</code></td><td><code>&quot;aborted&quot;</code></td><td><p>Native operation cancelled.</p></td></tr></tbody>
             </table></div>
         </section>
         
