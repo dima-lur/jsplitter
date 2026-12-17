@@ -255,7 +255,7 @@
                 <div class="eyebrow"><span class="kind kind-typedef">typedef</span></div>
                 <h2><a class="anchor" href="#ArtPromiseResult">ArtPromiseResult</a></h2>
             </div>
-            <div class="source-location">jsdoc/utils.js:449</div>
+            <div class="source-location">jsdoc/utils.js:452</div>
         </header>
         
         
@@ -479,13 +479,42 @@
         
     </article>
 
+    <article class="api-item" id="D2DLineSpacingInfo" data-kind="typedef" data-name="d2dlinespacinginfo">
+        <header class="api-item-header">
+            <div>
+                <div class="eyebrow"><span class="kind kind-typedef">typedef</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
+                <h2><a class="anchor" href="#D2DLineSpacingInfo">D2DLineSpacingInfo</a></h2>
+            </div>
+            <div class="source-location">jsdoc/objects/d2d.js:1529</div>
+        </header>
+        
+        
+        <div class="description"><p>Line-spacing configuration returned by <a href="D2DTextLayout.html#GetLineSpacing">D2DTextLayout.GetLineSpacing</a>.</p></div>
+        
+        
+        <section class="member-section">
+            <h3>Properties</h3>
+            <div class="table-wrap"><table class="properties-table">
+                <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+                <tbody><tr id="D2DLineSpacingInfo.Method"><td><code>Method</code></td><td><code><a class="type-link" href="module-Flags.html#D2DLineSpacingMethod">D2DLineSpacingMethod</a></code></td><td><p>Line-spacing mode.</p></td></tr><tr id="Spacing"><td><code>Spacing</code></td><td><code>number</code></td><td><p>Line spacing.</p></td></tr><tr id="Baseline"><td><code>Baseline</code></td><td><code>number</code></td><td><p>Baseline offset.</p></td></tr></tbody>
+            </table></div>
+        </section>
+        
+        
+        
+        
+        
+        
+        
+    </article>
+
     <article class="api-item" id="D2DStrokeStyleOptions" data-kind="typedef" data-name="d2dstrokestyleoptions">
         <header class="api-item-header">
             <div>
                 <div class="eyebrow"><span class="kind kind-typedef">typedef</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
                 <h2><a class="anchor" href="#D2DStrokeStyleOptions">D2DStrokeStyleOptions</a></h2>
             </div>
-            <div class="source-location">jsdoc/objects/d2d.js:834</div>
+            <div class="source-location">jsdoc/objects/d2d.js:832</div>
         </header>
         
         
@@ -605,7 +634,7 @@
             <h3>Properties</h3>
             <div class="table-wrap"><table class="properties-table">
                 <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
-                <tbody><tr id="Method"><td><code>Method = &quot;GET&quot;</code><span class="mini-flag">optional</span></td><td><code>string</code></td><td><p>HTTP method: GET, HEAD, POST, PUT, PATCH, DELETE or OPTIONS (case-insensitive). HEAD is supported only by RequestAsync.</p></td></tr><tr id="Headers"><td><code>Headers</code><span class="mini-flag">optional</span></td><td><code>Object.&lt;string, string&gt;</code></td><td><p>HTTP header names and string values. The default User-Agent is JSplitter/&lt;version&gt;. Header names and values must be valid HTTP headers.</p></td></tr><tr id="Body"><td><code>Body</code><span class="mini-flag">optional</span></td><td><code>string|Uint8Array</code></td><td><p>Request body. Strings are encoded as UTF-8; a non-shared Uint8Array supplies raw bytes. Not accepted for GET or HEAD. Set Content-Type in Headers as appropriate.</p></td></tr><tr id="Timeout"><td><code>Timeout = 60000</code><span class="mini-flag">optional</span></td><td><code>number</code></td><td><p>Overall transfer timeout in milliseconds, excluding time spent waiting in the background task queue. 0 disables this timeout.</p></td></tr><tr id="ConnectTimeout"><td><code>ConnectTimeout = 15000</code><span class="mini-flag">optional</span></td><td><code>number</code></td><td><p>Connection timeout in milliseconds. 0 uses the transport's default. Both timeout values must be non-negative integers no greater than 2,147,483,647.</p></td></tr><tr id="FollowRedirects"><td><code>FollowRedirects = true</code><span class="mini-flag">optional</span></td><td><code>boolean</code></td><td><p>Follow up to 10 HTTP(S) redirects. Redirect handling follows the underlying HTTP client's semantics, including for custom methods.</p></td></tr><tr id="ResponseType"><td><code>ResponseType = &quot;text&quot;</code><span class="mini-flag">optional</span></td><td><code>string</code></td><td><p>RequestAsync only. Use <b>text</b> for a UTF-8 string (invalid sequences are replaced) or <b>binary</b> for a Uint8Array. This option must be omitted for DownloadAsync.</p></td></tr><tr id="OnProgress"><td><code>OnProgress</code><span class="mini-flag">optional</span></td><td><code>function(<a class="type-link" href="globals.html#HttpProgress">HttpProgress</a>):void</code></td><td><p>Optional callback invoked in the JS context that started the operation. Notifications are throttled to approximately 100 ms and coalesced if that context is busy.<br> On successful completion the last actual progress sample, if available, is delivered before the <a href="HttpTask.html#Result">Result</a> Promise resolves; it may repeat the preceding sample. No synthetic 100% notification is generated. Pending progress is discarded on failure or cancellation; no progress is delivered after settlement.<br> Returning false does not cancel the operation. Call <a href="HttpTask.html#Abort">Abort</a> explicitly. If the callback throws, Result rejects with that exception and cancellation is attempted; the native operation may already have completed.</p></td></tr></tbody>
+                <tbody><tr id="Method"><td><code>Method = &quot;GET&quot;</code><span class="mini-flag">optional</span></td><td><code><a class="type-link" href="module-Flags.html#HttpMethod">HttpMethod</a></code></td><td><p>HTTP method (case-insensitive). HEAD is supported only by <a href="http.html#RequestAsync">RequestAsync</a>.</p></td></tr><tr id="Headers"><td><code>Headers</code><span class="mini-flag">optional</span></td><td><code>Object.&lt;string, string&gt;</code></td><td><p>HTTP header names and string values. The default User-Agent is JSplitter/&lt;version&gt;. Header names and values must be valid HTTP headers.</p></td></tr><tr id="Body"><td><code>Body</code><span class="mini-flag">optional</span></td><td><code>string|Uint8Array</code></td><td><p>Request body. Strings are encoded as UTF-8; a non-shared Uint8Array supplies raw bytes. Not accepted for GET or HEAD. Set <b>Content-Type</b> in <a href="globals.html#Headers">Headers</a> as appropriate.</p></td></tr><tr id="Timeout"><td><code>Timeout = 60000</code><span class="mini-flag">optional</span></td><td><code>number</code></td><td><p>Overall transfer timeout in milliseconds, excluding time spent waiting in the background task queue. 0 disables this timeout.</p></td></tr><tr id="ConnectTimeout"><td><code>ConnectTimeout = 15000</code><span class="mini-flag">optional</span></td><td><code>number</code></td><td><p>Connection timeout in milliseconds. 0 uses the transport's default. Both timeout values must be non-negative integers no greater than 2,147,483,647.</p></td></tr><tr id="FollowRedirects"><td><code>FollowRedirects = true</code><span class="mini-flag">optional</span></td><td><code>boolean</code></td><td><p>Follow up to 10 HTTP(S) redirects. Redirect handling follows the underlying HTTP client's semantics, including for custom methods.</p></td></tr><tr id="ResponseType"><td><code>ResponseType = &quot;text&quot;</code><span class="mini-flag">optional</span></td><td><code><a class="type-link" href="module-Flags.html#HttpResponseType">HttpResponseType</a></code></td><td><p>Response body format for <a href="http.html#RequestAsync">RequestAsync</a>. This option must be omitted for <a href="http.html#DownloadAsync">DownloadAsync</a>.</p></td></tr><tr id="OnProgress"><td><code>OnProgress</code><span class="mini-flag">optional</span></td><td><code>function(<a class="type-link" href="globals.html#HttpProgress">HttpProgress</a>):void</code></td><td><p>Optional callback invoked in the JS context that started the operation. Notifications are throttled to approximately 100 ms and coalesced if that context is busy.<br> On successful completion the last actual progress sample, if available, is delivered before the <a href="HttpTask.html#Result">Result</a> Promise resolves; it may repeat the preceding sample. No synthetic 100% notification is generated. Pending progress is discarded on failure or cancellation; no progress is delivered after settlement.<br> Returning false does not cancel the operation. Call <a href="HttpTask.html#Abort">Abort</a> explicitly. If the callback throws, <a href="HttpTask.html#Result">Result</a> rejects with that exception and cancellation is attempted; the native operation may already have completed.</p></td></tr></tbody>
             </table></div>
         </section>
         
@@ -743,7 +772,7 @@
                 <div class="eyebrow"><span class="kind kind-typedef">typedef</span></div>
                 <h2><a class="anchor" href="#JsPackageDirs">JsPackageDirs</a></h2>
             </div>
-            <div class="source-location">jsdoc/utils.js:618</div>
+            <div class="source-location">jsdoc/utils.js:621</div>
         </header>
         
         
@@ -772,7 +801,7 @@
                 <div class="eyebrow"><span class="kind kind-typedef">typedef</span></div>
                 <h2><a class="anchor" href="#JsPackageInfo">JsPackageInfo</a></h2>
             </div>
-            <div class="source-location">jsdoc/utils.js:628</div>
+            <div class="source-location">jsdoc/utils.js:631</div>
         </header>
         
         

@@ -9,9 +9,9 @@
  */
 function HttpTask() {
     /**
-     * Promise for the operation's result. Resolves to a {@link HttpResponse} for RequestAsync or a {@link HttpDownloadResponse} for DownloadAsync.<br>
-     * Cancellation rejects with an Error whose <b>name</b> is <b>AbortError</b>. Other native operation failures reject with <b>NetworkError</b>. Both include a numeric <b>Status</b> property (0 when no HTTP status is available). If OnProgress throws, the Promise rejects with the thrown value instead.<br>
-     * A final native State can be visible before this Promise settles. Use Result as the authoritative completion notification in JavaScript; State describes the native operation, not the success of JavaScript progress handling.
+     * Promise for the operation's result. Resolves to a {@link HttpResponse} for {@link http.RequestAsync RequestAsync} or a {@link HttpDownloadResponse} for {@link http.DownloadAsync DownloadAsync}.<br>
+     * Cancellation rejects with an Error whose <b>name</b> is <b>AbortError</b>. Other native operation failures reject with <b>NetworkError</b>. Both include a numeric <b>Status</b> property (0 when no HTTP status is available). If {@link HttpOptions.OnProgress OnProgress} throws, the Promise rejects with the thrown value instead.<br>
+     * A final native {@link HttpTask#State State} can be visible before this Promise settles. Use {@link HttpTask#Result Result} as the authoritative completion notification in JavaScript; {@link HttpTask#State State} describes the native operation, not the success of JavaScript progress handling.
      *
      * @type {Promise.<(HttpResponse|HttpDownloadResponse)>}
      * @readonly
@@ -21,23 +21,11 @@ function HttpTask() {
 
     /**
      * Current native operation state.
-     * <table>
-     * <thead><tr><th>Value</th><th>Description</th></tr></thead>
-     * <tbody>
-     * <tr><td><b>pending</b></td><td>Waiting for execution.</td></tr>
-     * <tr><td><b>running</b></td><td>Executing, including the final non-cancellable file commit.</td></tr>
-     * <tr><td><b>aborting</b></td><td>Cancellation requested, not yet finished.</td></tr>
-     * <tr><td><b>completed</b></td><td>Native operation completed successfully.</td></tr>
-     * <tr><td><b>failed</b></td><td>Native operation failed.</td></tr>
-     * <tr><td><b>aborted</b></td><td>Native operation cancelled.</td></tr>
-     * </tbody>
-     * </table>
-     *
-     * @type {string}
+     * @type {HttpTaskState}
      * @readonly
      * @worker
      */
-    this.State = '';
+    this.State = undefined;
 
     /**
      * Requests cancellation of this operation without blocking the caller. A cancelled queued task does not open a connection; an active transfer is cancelled cooperatively by the native HTTP client. DNS resolution, connection setup or a stalled transfer can delay cancellation.<br>

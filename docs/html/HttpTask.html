@@ -275,7 +275,7 @@
         </header>
         <pre class="signature"><code>Result: Promise.&lt;(<a class="type-link" href="globals.html#HttpResponse">HttpResponse</a>|<a class="type-link" href="globals.html#HttpDownloadResponse">HttpDownloadResponse</a>)&gt;</code></pre>
         
-        <div class="description"><p>Promise for the operation's result. Resolves to a <a href="globals.html#HttpResponse">HttpResponse</a> for RequestAsync or a <a href="globals.html#HttpDownloadResponse">HttpDownloadResponse</a> for DownloadAsync.<br> Cancellation rejects with an Error whose <b>name</b> is <b>AbortError</b>. Other native operation failures reject with <b>NetworkError</b>. Both include a numeric <b>Status</b> property (0 when no HTTP status is available). If OnProgress throws, the Promise rejects with the thrown value instead.<br> A final native State can be visible before this Promise settles. Use Result as the authoritative completion notification in JavaScript; State describes the native operation, not the success of JavaScript progress handling.</p></div>
+        <div class="description"><p>Promise for the operation's result. Resolves to a <a href="globals.html#HttpResponse">HttpResponse</a> for <a href="http.html#RequestAsync">RequestAsync</a> or a <a href="globals.html#HttpDownloadResponse">HttpDownloadResponse</a> for <a href="http.html#DownloadAsync">DownloadAsync</a>.<br> Cancellation rejects with an Error whose <b>name</b> is <b>AbortError</b>. Other native operation failures reject with <b>NetworkError</b>. Both include a numeric <b>Status</b> property (0 when no HTTP status is available). If <a href="globals.html#OnProgress">OnProgress</a> throws, the Promise rejects with the thrown value instead.<br> A final native <a href="HttpTask.html#State">State</a> can be visible before this Promise settles. Use <a href="HttpTask.html#Result">Result</a> as the authoritative completion notification in JavaScript; <a href="HttpTask.html#State">State</a> describes the native operation, not the success of JavaScript progress handling.</p></div>
         
         
         
@@ -295,20 +295,9 @@
             </div>
             <div class="source-location">jsdoc/objects/network.js:22</div>
         </header>
-        <pre class="signature"><code>State: string = &#39;&#39;</code></pre>
+        <pre class="signature"><code>State: <a class="type-link" href="module-Flags.html#HttpTaskState">HttpTaskState</a></code></pre>
         
-        <div class="description"><p>Current native operation state.</p>
-<table>
-<thead><tr><th>Value</th><th>Description</th></tr></thead>
-<tbody>
-<tr><td><b>pending</b></td><td>Waiting for execution.</td></tr>
-<tr><td><b>running</b></td><td>Executing, including the final non-cancellable file commit.</td></tr>
-<tr><td><b>aborting</b></td><td>Cancellation requested, not yet finished.</td></tr>
-<tr><td><b>completed</b></td><td>Native operation completed successfully.</td></tr>
-<tr><td><b>failed</b></td><td>Native operation failed.</td></tr>
-<tr><td><b>aborted</b></td><td>Native operation cancelled.</td></tr>
-</tbody>
-</table></div>
+        <div class="description"><p>Current native operation state.</p></div>
         
         
         
@@ -326,7 +315,7 @@
                 <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
                 <h2><a class="anchor" href="#Abort">Abort</a></h2>
             </div>
-            <div class="source-location">jsdoc/objects/network.js:42</div>
+            <div class="source-location">jsdoc/objects/network.js:30</div>
         </header>
         <pre class="signature"><code>Abort()</code></pre>
         

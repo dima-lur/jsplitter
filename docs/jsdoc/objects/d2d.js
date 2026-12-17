@@ -379,12 +379,12 @@ function D2DBitmap(arg) {
  * Reusable DirectWrite text layout created by {@link d2d.TextLayout d2d.TextLayout}.
  * Stores the text, its line wrapping and measured geometry natively. Reuse it for painting and
  * hit testing; do not create a layout inside {@link module:Callbacks.on_paint on_paint}.
- * Changing MaxWidth, MaxHeight, WordWrapping, TextAlignment or line spacing recomputes geometry
- * as needed. Coordinates from hit testing are relative to the layout origin; DrawTextLayout
- * adds its own drawing origin.
+ * Changing {@link D2DTextLayout#MaxWidth MaxWidth}, {@link D2DTextLayout#MaxHeight MaxHeight},
+ * {@link D2DTextLayout#WordWrapping WordWrapping}, {@link D2DTextLayout#TextAlignment TextAlignment} or {@link D2DTextLayout#SetLineSpacing SetLineSpacing} recomputes geometry as needed.
+ * Coordinates from hit testing are relative to the layout origin; {@link D2DGraphics#DrawTextLayout DrawTextLayout} adds its own drawing origin.
  *
- * Positions and Length count UTF-16 code units (JavaScript string indices).
- * This object cannot be constructed with `new`, and is neither cloneable nor transferable.
+ * Positions and {@link D2DTextLayout#Length Length} count UTF-16 code units (JavaScript string indices).
+ * This object cannot be constructed with <b>new</b>, and is neither cloneable nor transferable.
  *
  * @constructor
  * @sourceFile ../../component/samples/d2d/TextLayout.js
@@ -400,30 +400,29 @@ function D2DTextLayout() {
     this.Length = undefined;
 
     /**
-     * Maximum width in DIPs. Reassign on resize to reuse the same layout.
+     * Maximum width. Reassign on resize to reuse the same layout.
      * @type {number}
      * @worker
      */
     this.MaxWidth = undefined;
 
     /**
-     * Maximum height in DIPs. Does not change the source string.
+     * Maximum height. Does not change the source string.
      * @type {number}
      * @worker
      */
     this.MaxHeight = undefined;
 
     /**
-     * Paragraph text alignment: 0 Leading, 1 Trailing, 2 Center, 3 Justified.
-     * Leading and Trailing respect the text reading direction.
-     * @type {number}
+     * Paragraph alignment relative to the text reading direction.
+     * @type {D2DTextAlignment}
      * @worker
      */
     this.TextAlignment = undefined;
 
     /**
-     * Wrapping mode: 0 Wrap, 1 NoWrap, 2 EmergencyBreak, 3 WholeWord, 4 Character.
-     * @type {number}
+     * Word wrapping mode.
+     * @type {D2DWordWrapping}
      * @worker
      */
     this.WordWrapping = undefined;
@@ -449,25 +448,24 @@ function D2DTextLayout() {
 
     /**
      * Returns the current line spacing configuration.
-     * @return {Object} Method (0 Default or 1 Uniform), Spacing and Baseline.
+     * @return {D2DLineSpacingInfo} Current line spacing method, spacing and baseline.
      * @worker
      */
     this.GetLineSpacing = function () { };
 
     /**
-     * Changes the native line-spacing mode. Method 0 uses DirectWrite's default line spacing;
-     * method 1 applies the specified uniform spacing and baseline (both in DIPs).
+     * Changes the native line-spacing mode. Uniform mode applies the specified spacing and baseline.
      * Both numeric arguments must be finite and non-negative. To restore defaults, use (0, 0, 0).
-     * @param {number} method 0 Default or 1 Uniform.
-     * @param {number} spacing Line height in DIPs for Uniform mode.
-     * @param {number} baseline Baseline offset in DIPs for Uniform mode.
+     * @param {D2DLineSpacingMethod} method Line-spacing mode.
+     * @param {number} spacing Line height for Uniform mode.
+     * @param {number} baseline Baseline offset for Uniform mode.
      * @throws {Error} If the arguments are invalid or DirectWrite rejects the settings.
      * @worker
      */
     this.SetLineSpacing = function (method, spacing, baseline) { };
 
     /**
-     * Maps a point in layout-local DIPs to a text cluster. Returns flags indicating whether
+     * Maps a point in layout-local coordinates to a text cluster. Returns flags indicating whether
      * the point lies inside the text and whether the trailing edge of the cluster was hit.
      * @param {number} x X relative to the layout's drawing origin.
      * @param {number} y Y relative to the layout's drawing origin.
@@ -478,9 +476,9 @@ function D2DTextLayout() {
     this.HitTestPoint = function (x, y) { };
 
     /**
-     * Maps a UTF-16 text offset to its caret position in local layout DIPs.
-     * Position may equal Length to address the end of the text.
-     * @param {number} position UTF-16 code-unit offset from 0 through Length.
+     * Maps a UTF-16 text offset to its caret position in local layout coordinates.
+     * Position may equal {@link D2DTextLayout#Length Length} to address the end of the text.
+     * @param {number} position UTF-16 code-unit offset from 0 through {@link D2DTextLayout#Length Length}.
      * @param {boolean} trailing True to use the trailing edge of the cluster.
      * @return {Object} X, Y, TextPosition, Length, Left, Top, Width, Height, BidiLevel, IsText and IsTrimmed.
      * @throws {Error} If the offset is invalid or DirectWrite rejects the request.
@@ -489,10 +487,10 @@ function D2DTextLayout() {
     this.HitTestTextPosition = function (position, trailing) { };
 
     /**
-     * Returns rectangles for a UTF-16 range in local layout DIPs. A range spanning multiple
+     * Returns rectangles for a UTF-16 range in local layout coordinates. A range spanning multiple
      * wrapped lines can return multiple rectangles. An empty range returns [].
-     * @param {number} position Range start from 0 through Length.
-     * @param {number} length Number of UTF-16 code units; position + length must not exceed Length.
+     * @param {number} position Range start from 0 through {@link D2DTextLayout#Length Length}.
+     * @param {number} length Number of UTF-16 code units; <b>position</b> + <b>length</b> must not exceed {@link D2DTextLayout#Length Length}.
      * @return {Array<Object>} Each entry has TextPosition, Length, Left, Top, Width, Height, BidiLevel, IsText and IsTrimmed.
      * @throws {Error} If the range is invalid or DirectWrite cannot calculate its geometry.
      * @worker
@@ -1051,15 +1049,14 @@ function D2DGraphics() {
     this.DrawPolygon = function (colour_or_brush, line_width, points, strokeStyle) { }; // (void)
 
     /**
-     * Draws a persistent {@link D2DTextLayout} at the specified origin (DIPs) using
+     * Draws a persistent {@link D2DTextLayout} at the specified origin (x, y) using
      * the supplied ARGB colour or {@link D2DBrush}. The same layout can be drawn many
-     * times or after MaxWidth changes without rebuilding its source text.
-     * Use {@link D2DGraphics#PushClip PushClip} / PopClip to clip scrolling text.
+     * times or after {@link D2DTextLayout#MaxWidth MaxWidth} changes without rebuilding its source text.
      * Hit-test coordinates are relative to this drawing origin.
      *
      * @param {D2DTextLayout} layout Previously created DirectWrite layout.
-     * @param {number} x Drawing origin X in DIPs.
-     * @param {number} y Drawing origin Y in DIPs.
+     * @param {number} x
+     * @param {number} y
      * @param {(number|D2DBrush)} colour_or_brush ARGB colour or Direct2D brush.
      * @throws {Error} If the layout/brush is invalid or the drawing operation fails.
      * @sourceFile ../../component/samples/d2d/TextLayout.js
@@ -1528,3 +1525,12 @@ function D2DCompileInfo() {
      */
     this.Error = "";
 }
+
+/**
+ * Line-spacing configuration returned by {@link D2DTextLayout#GetLineSpacing D2DTextLayout.GetLineSpacing}.
+ * @typedef {Object} D2DLineSpacingInfo
+ * @property {D2DLineSpacingMethod} Method Line-spacing mode.
+ * @property {number} Spacing Line spacing.
+ * @property {number} Baseline Baseline offset.
+ * @worker
+ */

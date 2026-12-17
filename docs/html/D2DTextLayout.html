@@ -253,8 +253,8 @@
         </header>
         <pre class="signature"><code>D2DTextLayout()</code></pre>
         
-        <div class="description"><p>Reusable DirectWrite text layout created by <a href="d2d.html#TextLayout">d2d.TextLayout</a>. Stores the text, its line wrapping and measured geometry natively. Reuse it for painting and hit testing; do not create a layout inside <a href="module-Callbacks.html#on_paint">on_paint</a>. Changing MaxWidth, MaxHeight, WordWrapping, TextAlignment or line spacing recomputes geometry as needed. Coordinates from hit testing are relative to the layout origin; DrawTextLayout adds its own drawing origin.</p>
-<p>Positions and Length count UTF-16 code units (JavaScript string indices). This object cannot be constructed with <code>new</code>, and is neither cloneable nor transferable.</p></div>
+        <div class="description"><p>Reusable DirectWrite text layout created by <a href="d2d.html#TextLayout">d2d.TextLayout</a>. Stores the text, its line wrapping and measured geometry natively. Reuse it for painting and hit testing; do not create a layout inside <a href="module-Callbacks.html#on_paint">on_paint</a>. Changing <a href="D2DTextLayout.html#MaxWidth">MaxWidth</a>, <a href="D2DTextLayout.html#MaxHeight">MaxHeight</a>, <a href="D2DTextLayout.html#WordWrapping">WordWrapping</a>, <a href="D2DTextLayout.html#TextAlignment">TextAlignment</a> or <a href="D2DTextLayout.html#SetLineSpacing">SetLineSpacing</a> recomputes geometry as needed. Coordinates from hit testing are relative to the layout origin; <a href="D2DGraphics.html#DrawTextLayout">DrawTextLayout</a> adds its own drawing origin.</p>
+<p>Positions and <a href="D2DTextLayout.html#Length">Length</a> count UTF-16 code units (JavaScript string indices). This object cannot be constructed with <b>new</b>, and is neither cloneable nor transferable.</p></div>
         
         
         
@@ -302,7 +302,7 @@
         </header>
         <pre class="signature"><code>MaxHeight: number</code></pre>
         
-        <div class="description"><p>Maximum height in DIPs. Does not change the source string.</p></div>
+        <div class="description"><p>Maximum height. Does not change the source string.</p></div>
         
         
         
@@ -324,7 +324,7 @@
         </header>
         <pre class="signature"><code>MaxWidth: number</code></pre>
         
-        <div class="description"><p>Maximum width in DIPs. Reassign on resize to reuse the same layout.</p></div>
+        <div class="description"><p>Maximum width. Reassign on resize to reuse the same layout.</p></div>
         
         
         
@@ -344,9 +344,9 @@
             </div>
             <div class="source-location">jsdoc/objects/d2d.js:416</div>
         </header>
-        <pre class="signature"><code>TextAlignment: number</code></pre>
+        <pre class="signature"><code>TextAlignment: <a class="type-link" href="module-Flags.html#D2DTextAlignment">D2DTextAlignment</a></code></pre>
         
-        <div class="description"><p>Paragraph text alignment: 0 Leading, 1 Trailing, 2 Center, 3 Justified. Leading and Trailing respect the text reading direction.</p></div>
+        <div class="description"><p>Paragraph alignment relative to the text reading direction.</p></div>
         
         
         
@@ -364,11 +364,11 @@
                 <div class="eyebrow"><span class="kind kind-property">property</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
                 <h2><a class="anchor" href="#WordWrapping">WordWrapping</a></h2>
             </div>
-            <div class="source-location">jsdoc/objects/d2d.js:424</div>
+            <div class="source-location">jsdoc/objects/d2d.js:423</div>
         </header>
-        <pre class="signature"><code>WordWrapping: number</code></pre>
+        <pre class="signature"><code>WordWrapping: <a class="type-link" href="module-Flags.html#D2DWordWrapping">D2DWordWrapping</a></code></pre>
         
-        <div class="description"><p>Wrapping mode: 0 Wrap, 1 NoWrap, 2 EmergencyBreak, 3 WholeWord, 4 Character.</p></div>
+        <div class="description"><p>Word wrapping mode.</p></div>
         
         
         
@@ -386,7 +386,7 @@
                 <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
                 <h2><a class="anchor" href="#GetLineMetrics">GetLineMetrics</a></h2>
             </div>
-            <div class="source-location">jsdoc/objects/d2d.js:440</div>
+            <div class="source-location">jsdoc/objects/d2d.js:439</div>
         </header>
         <pre class="signature"><code>GetLineMetrics()</code></pre>
         
@@ -416,7 +416,7 @@
                 <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
                 <h2><a class="anchor" href="#GetLineSpacing">GetLineSpacing</a></h2>
             </div>
-            <div class="source-location">jsdoc/objects/d2d.js:450</div>
+            <div class="source-location">jsdoc/objects/d2d.js:449</div>
         </header>
         <pre class="signature"><code>GetLineSpacing()</code></pre>
         
@@ -427,7 +427,7 @@
         
         <section class="member-section compact-section">
             <h3>Returns</h3>
-            <div><code>Object</code> — <p>Method (0 Default or 1 Uniform), Spacing and Baseline.</p></div>
+            <div><code><a class="type-link" href="globals.html#D2DLineSpacingInfo">D2DLineSpacingInfo</a></code> — <p>Current line spacing method, spacing and baseline.</p></div>
         </section>
         
         
@@ -442,7 +442,7 @@
                 <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
                 <h2><a class="anchor" href="#GetMetrics">GetMetrics</a></h2>
             </div>
-            <div class="source-location">jsdoc/objects/d2d.js:431</div>
+            <div class="source-location">jsdoc/objects/d2d.js:430</div>
         </header>
         <pre class="signature"><code>GetMetrics()</code></pre>
         
@@ -472,11 +472,11 @@
                 <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
                 <h2><a class="anchor" href="#HitTestPoint">HitTestPoint</a></h2>
             </div>
-            <div class="source-location">jsdoc/objects/d2d.js:469</div>
+            <div class="source-location">jsdoc/objects/d2d.js:467</div>
         </header>
         <pre class="signature"><code>HitTestPoint(x, y)</code></pre>
         
-        <div class="description"><p>Maps a point in layout-local DIPs to a text cluster. Returns flags indicating whether the point lies inside the text and whether the trailing edge of the cluster was hit.</p></div>
+        <div class="description"><p>Maps a point in layout-local coordinates to a text cluster. Returns flags indicating whether the point lies inside the text and whether the trailing edge of the cluster was hit.</p></div>
         
         <section class="member-section">
             <h3>Parameters</h3>
@@ -509,17 +509,17 @@
                 <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
                 <h2><a class="anchor" href="#HitTestTextPosition">HitTestTextPosition</a></h2>
             </div>
-            <div class="source-location">jsdoc/objects/d2d.js:480</div>
+            <div class="source-location">jsdoc/objects/d2d.js:478</div>
         </header>
         <pre class="signature"><code>HitTestTextPosition(position, trailing)</code></pre>
         
-        <div class="description"><p>Maps a UTF-16 text offset to its caret position in local layout DIPs. Position may equal Length to address the end of the text.</p></div>
+        <div class="description"><p>Maps a UTF-16 text offset to its caret position in local layout coordinates. Position may equal <a href="D2DTextLayout.html#Length">Length</a> to address the end of the text.</p></div>
         
         <section class="member-section">
             <h3>Parameters</h3>
             <div class="table-wrap"><table class="params-table">
                 <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
-                <tbody><tr><td><code>position</code></td><td><code>number</code></td><td><p>UTF-16 code-unit offset from 0 through Length.</p></td></tr><tr><td><code>trailing</code></td><td><code>boolean</code></td><td><p>True to use the trailing edge of the cluster.</p></td></tr></tbody>
+                <tbody><tr><td><code>position</code></td><td><code>number</code></td><td><p>UTF-16 code-unit offset from 0 through <a href="D2DTextLayout.html#Length">Length</a>.</p></td></tr><tr><td><code>trailing</code></td><td><code>boolean</code></td><td><p>True to use the trailing edge of the cluster.</p></td></tr></tbody>
             </table></div>
         </section>
         
@@ -546,17 +546,17 @@
                 <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
                 <h2><a class="anchor" href="#HitTestTextRange">HitTestTextRange</a></h2>
             </div>
-            <div class="source-location">jsdoc/objects/d2d.js:491</div>
+            <div class="source-location">jsdoc/objects/d2d.js:489</div>
         </header>
         <pre class="signature"><code>HitTestTextRange(position, length)</code></pre>
         
-        <div class="description"><p>Returns rectangles for a UTF-16 range in local layout DIPs. A range spanning multiple wrapped lines can return multiple rectangles. An empty range returns [].</p></div>
+        <div class="description"><p>Returns rectangles for a UTF-16 range in local layout coordinates. A range spanning multiple wrapped lines can return multiple rectangles. An empty range returns [].</p></div>
         
         <section class="member-section">
             <h3>Parameters</h3>
             <div class="table-wrap"><table class="params-table">
                 <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
-                <tbody><tr><td><code>position</code></td><td><code>number</code></td><td><p>Range start from 0 through Length.</p></td></tr><tr><td><code>length</code></td><td><code>number</code></td><td><p>Number of UTF-16 code units; position + length must not exceed Length.</p></td></tr></tbody>
+                <tbody><tr><td><code>position</code></td><td><code>number</code></td><td><p>Range start from 0 through <a href="D2DTextLayout.html#Length">Length</a>.</p></td></tr><tr><td><code>length</code></td><td><code>number</code></td><td><p>Number of UTF-16 code units; <b>position</b> + <b>length</b> must not exceed <a href="D2DTextLayout.html#Length">Length</a>.</p></td></tr></tbody>
             </table></div>
         </section>
         
@@ -583,17 +583,17 @@
                 <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
                 <h2><a class="anchor" href="#SetLineSpacing">SetLineSpacing</a></h2>
             </div>
-            <div class="source-location">jsdoc/objects/d2d.js:457</div>
+            <div class="source-location">jsdoc/objects/d2d.js:456</div>
         </header>
         <pre class="signature"><code>SetLineSpacing(method, spacing, baseline)</code></pre>
         
-        <div class="description"><p>Changes the native line-spacing mode. Method 0 uses DirectWrite's default line spacing; method 1 applies the specified uniform spacing and baseline (both in DIPs). Both numeric arguments must be finite and non-negative. To restore defaults, use (0, 0, 0).</p></div>
+        <div class="description"><p>Changes the native line-spacing mode. Uniform mode applies the specified spacing and baseline. Both numeric arguments must be finite and non-negative. To restore defaults, use (0, 0, 0).</p></div>
         
         <section class="member-section">
             <h3>Parameters</h3>
             <div class="table-wrap"><table class="params-table">
                 <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
-                <tbody><tr><td><code>method</code></td><td><code>number</code></td><td><p>0 Default or 1 Uniform.</p></td></tr><tr><td><code>spacing</code></td><td><code>number</code></td><td><p>Line height in DIPs for Uniform mode.</p></td></tr><tr><td><code>baseline</code></td><td><code>number</code></td><td><p>Baseline offset in DIPs for Uniform mode.</p></td></tr></tbody>
+                <tbody><tr><td><code>method</code></td><td><code><a class="type-link" href="module-Flags.html#D2DLineSpacingMethod">D2DLineSpacingMethod</a></code></td><td><p>Line-spacing mode.</p></td></tr><tr><td><code>spacing</code></td><td><code>number</code></td><td><p>Line height for Uniform mode.</p></td></tr><tr><td><code>baseline</code></td><td><code>number</code></td><td><p>Baseline offset for Uniform mode.</p></td></tr></tbody>
             </table></div>
         </section>
         

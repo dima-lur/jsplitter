@@ -275,7 +275,7 @@
         </header>
         <pre class="signature"><code>DownloadAsync(url, path, options)</code></pre>
         
-        <div class="description"><p>Downloads an HTTP response directly to a file without retaining the entire response body in memory.<br> The parent directory must already exist. Data is written to a unique temporary file in the destination directory, and the destination is replaced only after a successful 2xx response and entry into the non-cancellable commit phase. On transfer failure or cancellation the temporary file is removed and an existing destination is left unchanged.<br> Concurrent downloads to the same path are independent operations: the last successful commit wins. Use distinct paths when downloading unrelated files.<br> Unlike <a href="http.html#RequestAsync">http.RequestAsync</a>, a non-2xx HTTP status rejects the Result Promise. HEAD and ResponseType are not supported by this method.</p></div>
+        <div class="description"><p>Downloads an HTTP response directly to a file without retaining the entire response body in memory.<br> The parent directory must already exist. Data is written to a unique temporary file in the destination directory, and the destination is replaced only after a successful 2xx response and entry into the non-cancellable commit phase. On transfer failure or cancellation the temporary file is removed and an existing destination is left unchanged.<br> Concurrent downloads to the same path are independent operations: the last successful commit wins. Use distinct paths when downloading unrelated files.<br> Unlike <a href="http.html#RequestAsync">http.RequestAsync</a>, a non-2xx HTTP status rejects the <a href="HttpTask.html#Result">Result</a> Promise. HEAD and <a href="globals.html#ResponseType">ResponseType</a> are not supported by this method.</p></div>
         
         <section class="member-section">
             <h3>Parameters</h3>
@@ -289,7 +289,7 @@
         
         <section class="member-section compact-section">
             <h3>Returns</h3>
-            <div><code><a class="type-link" href="HttpTask.html#HttpTask">HttpTask</a></code> — <p>The running or queued operation. Its Result Promise resolves to a HttpDownloadResponse, or rejects on cancellation or failure (see <a href="HttpTask.html#HttpTask">HttpTask</a>).</p></div>
+            <div><code><a class="type-link" href="HttpTask.html#HttpTask">HttpTask</a></code> — <p>The running or queued operation. Its <a href="HttpTask.html#Result">Result</a> Promise resolves to a <a href="globals.html#HttpDownloadResponse">HttpDownloadResponse</a>, or rejects on cancellation or failure (see <a href="HttpTask.html#HttpTask">HttpTask</a>).</p></div>
         </section>
         
         <section class="member-section compact-section">
@@ -349,7 +349,7 @@
         </header>
         <pre class="signature"><code>RequestAsync(url, options)</code></pre>
         
-        <div class="description"><p>Starts an HTTP request and receives the response body in memory.<br> <a href="HttpTask.html#Result">Result</a> resolves to a <a href="globals.html#HttpResponse">HttpResponse</a> for any successfully transferred HTTP response, including 4xx and 5xx. Check <b>Status</b> before processing the body.<br> Text responses are decoded as UTF-8 regardless of Content-Type. For other encodings or binary data, use <b>ResponseType: "binary"</b> and process the returned bytes as needed. For large files, use <a href="http.html#DownloadAsync">http.DownloadAsync</a> instead of storing the whole response in memory.</p></div>
+        <div class="description"><p>Starts an HTTP request and receives the response body in memory.<br> <a href="HttpTask.html#Result">Result</a> resolves to a <a href="globals.html#HttpResponse">HttpResponse</a> for any successfully transferred HTTP response, including 4xx and 5xx. Check <a href="globals.html#Status">Status</a> before processing the body.<br> Text responses are decoded as UTF-8 regardless of Content-Type. For other encodings or binary data, set <a href="globals.html#ResponseType">ResponseType</a> to <b>binary</b> and process the returned bytes as needed. For large files, use <a href="http.html#DownloadAsync">http.DownloadAsync</a> instead of storing the whole response in memory.</p></div>
         
         <section class="member-section">
             <h3>Parameters</h3>
@@ -363,7 +363,7 @@
         
         <section class="member-section compact-section">
             <h3>Returns</h3>
-            <div><code><a class="type-link" href="HttpTask.html#HttpTask">HttpTask</a></code> — <p>The running or queued operation. Its Result Promise resolves to a HttpResponse, or rejects on cancellation or failure (see <a href="HttpTask.html#HttpTask">HttpTask</a>).</p></div>
+            <div><code><a class="type-link" href="HttpTask.html#HttpTask">HttpTask</a></code> — <p>The running or queued operation. Its <a href="HttpTask.html#Result">Result</a> Promise resolves to a <a href="globals.html#HttpResponse">HttpResponse</a>, or rejects on cancellation or failure (see <a href="HttpTask.html#HttpTask">HttpTask</a>).</p></div>
         </section>
         
         <section class="member-section compact-section">

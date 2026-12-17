@@ -13694,6 +13694,536 @@
     }
   },
   {
+    "canonical": "module:Flags.D2DTextAlignment",
+    "name": "D2DTextAlignment",
+    "kind": "enum",
+    "parent": "module:Flags",
+    "signature": null,
+    "type": null,
+    "value": null,
+    "description": "Paragraph alignment used by {@link D2DTextLayout#TextAlignment D2DTextLayout.TextAlignment}.",
+    "params": [],
+    "properties": [
+      {
+        "type": "",
+        "name": "Leading",
+        "rawName": "Leading",
+        "optional": false,
+        "variadic": false,
+        "description": "Aligns to the leading edge according to the text reading direction."
+      },
+      {
+        "type": "",
+        "name": "Trailing",
+        "rawName": "Trailing",
+        "optional": false,
+        "variadic": false,
+        "description": "Aligns to the trailing edge according to the text reading direction."
+      },
+      {
+        "type": "",
+        "name": "Center",
+        "rawName": "Center",
+        "optional": false,
+        "variadic": false,
+        "description": "Centers the text."
+      },
+      {
+        "type": "",
+        "name": "Justified",
+        "rawName": "Justified",
+        "optional": false,
+        "variadic": false,
+        "description": "Justifies the text."
+      }
+    ],
+    "returns": null,
+    "throws": [],
+    "examples": [],
+    "sourceFiles": [],
+    "readonly": false,
+    "static": false,
+    "deprecated": false,
+    "worker": false,
+    "mainThread": false,
+    "cloneable": false,
+    "transferable": false,
+    "enumType": "number",
+    "enumMembers": [
+      {
+        "name": "Leading",
+        "value": "0",
+        "description": "Aligns to the leading edge according to the text reading direction."
+      },
+      {
+        "name": "Trailing",
+        "value": "1",
+        "description": "Aligns to the trailing edge according to the text reading direction."
+      },
+      {
+        "name": "Center",
+        "value": "2",
+        "description": "Centers the text."
+      },
+      {
+        "name": "Justified",
+        "value": "3",
+        "description": "Justifies the text."
+      }
+    ],
+    "legacyEnumMarkup": false,
+    "source": {
+      "file": "Flags.js",
+      "line": 1575
+    }
+  },
+  {
+    "canonical": "module:Flags.D2DWordWrapping",
+    "name": "D2DWordWrapping",
+    "kind": "enum",
+    "parent": "module:Flags",
+    "signature": null,
+    "type": null,
+    "value": null,
+    "description": "Word wrapping mode used by {@link D2DTextLayout#WordWrapping D2DTextLayout.WordWrapping}.",
+    "params": [],
+    "properties": [
+      {
+        "type": "",
+        "name": "Wrap",
+        "rawName": "Wrap",
+        "optional": false,
+        "variadic": false,
+        "description": "Wraps at available word boundaries."
+      },
+      {
+        "type": "",
+        "name": "NoWrap",
+        "rawName": "NoWrap",
+        "optional": false,
+        "variadic": false,
+        "description": "Does not wrap text."
+      },
+      {
+        "type": "",
+        "name": "EmergencyBreak",
+        "rawName": "EmergencyBreak",
+        "optional": false,
+        "variadic": false,
+        "description": "Wraps at word boundaries, breaking words when necessary."
+      },
+      {
+        "type": "",
+        "name": "WholeWord",
+        "rawName": "WholeWord",
+        "optional": false,
+        "variadic": false,
+        "description": "Wraps at word boundaries without breaking words."
+      },
+      {
+        "type": "",
+        "name": "Character",
+        "rawName": "Character",
+        "optional": false,
+        "variadic": false,
+        "description": "Allows wrapping between characters."
+      }
+    ],
+    "returns": null,
+    "throws": [],
+    "examples": [],
+    "sourceFiles": [],
+    "readonly": false,
+    "static": false,
+    "deprecated": false,
+    "worker": false,
+    "mainThread": false,
+    "cloneable": false,
+    "transferable": false,
+    "enumType": "number",
+    "enumMembers": [
+      {
+        "name": "Wrap",
+        "value": "0",
+        "description": "Wraps at available word boundaries."
+      },
+      {
+        "name": "NoWrap",
+        "value": "1",
+        "description": "Does not wrap text."
+      },
+      {
+        "name": "EmergencyBreak",
+        "value": "2",
+        "description": "Wraps at word boundaries, breaking words when necessary."
+      },
+      {
+        "name": "WholeWord",
+        "value": "3",
+        "description": "Wraps at word boundaries without breaking words."
+      },
+      {
+        "name": "Character",
+        "value": "4",
+        "description": "Allows wrapping between characters."
+      }
+    ],
+    "legacyEnumMarkup": false,
+    "source": {
+      "file": "Flags.js",
+      "line": 1591
+    }
+  },
+  {
+    "canonical": "module:Flags.D2DLineSpacingMethod",
+    "name": "D2DLineSpacingMethod",
+    "kind": "enum",
+    "parent": "module:Flags",
+    "signature": null,
+    "type": null,
+    "value": null,
+    "description": "Line-spacing mode accepted by {@link D2DTextLayout#SetLineSpacing D2DTextLayout.SetLineSpacing} and returned in {@link D2DLineSpacingInfo}.",
+    "params": [],
+    "properties": [
+      {
+        "type": "",
+        "name": "Default",
+        "rawName": "Default",
+        "optional": false,
+        "variadic": false,
+        "description": "Uses DirectWrite default line spacing."
+      },
+      {
+        "type": "",
+        "name": "Uniform",
+        "rawName": "Uniform",
+        "optional": false,
+        "variadic": false,
+        "description": "Uses the specified uniform spacing and baseline."
+      }
+    ],
+    "returns": null,
+    "throws": [],
+    "examples": [],
+    "sourceFiles": [],
+    "readonly": false,
+    "static": false,
+    "deprecated": false,
+    "worker": false,
+    "mainThread": false,
+    "cloneable": false,
+    "transferable": false,
+    "enumType": "number",
+    "enumMembers": [
+      {
+        "name": "Default",
+        "value": "0",
+        "description": "Uses DirectWrite default line spacing."
+      },
+      {
+        "name": "Uniform",
+        "value": "1",
+        "description": "Uses the specified uniform spacing and baseline."
+      }
+    ],
+    "legacyEnumMarkup": false,
+    "source": {
+      "file": "Flags.js",
+      "line": 1609
+    }
+  },
+  {
+    "canonical": "module:Flags.HttpMethod",
+    "name": "HttpMethod",
+    "kind": "enum",
+    "parent": "module:Flags",
+    "signature": null,
+    "type": null,
+    "value": null,
+    "description": "HTTP methods accepted by the <b>Method</b> property of {@link HttpOptions}. Input is case-insensitive; HEAD is supported only by {@link http.RequestAsync http.RequestAsync}.",
+    "params": [],
+    "properties": [
+      {
+        "type": "",
+        "name": "Get",
+        "rawName": "Get",
+        "optional": false,
+        "variadic": false,
+        "description": "Retrieves a resource."
+      },
+      {
+        "type": "",
+        "name": "Head",
+        "rawName": "Head",
+        "optional": false,
+        "variadic": false,
+        "description": "Retrieves headers without a response body."
+      },
+      {
+        "type": "",
+        "name": "Post",
+        "rawName": "Post",
+        "optional": false,
+        "variadic": false,
+        "description": "Submits request data."
+      },
+      {
+        "type": "",
+        "name": "Put",
+        "rawName": "Put",
+        "optional": false,
+        "variadic": false,
+        "description": "Replaces a resource."
+      },
+      {
+        "type": "",
+        "name": "Patch",
+        "rawName": "Patch",
+        "optional": false,
+        "variadic": false,
+        "description": "Applies partial updates."
+      },
+      {
+        "type": "",
+        "name": "Delete",
+        "rawName": "Delete",
+        "optional": false,
+        "variadic": false,
+        "description": "Deletes a resource."
+      },
+      {
+        "type": "",
+        "name": "Options",
+        "rawName": "Options",
+        "optional": false,
+        "variadic": false,
+        "description": "Requests supported communication options."
+      }
+    ],
+    "returns": null,
+    "throws": [],
+    "examples": [],
+    "sourceFiles": [],
+    "readonly": false,
+    "static": false,
+    "deprecated": false,
+    "worker": false,
+    "mainThread": false,
+    "cloneable": false,
+    "transferable": false,
+    "enumType": "string",
+    "enumMembers": [
+      {
+        "name": "Get",
+        "value": "\"GET\"",
+        "description": "Retrieves a resource."
+      },
+      {
+        "name": "Head",
+        "value": "\"HEAD\"",
+        "description": "Retrieves headers without a response body."
+      },
+      {
+        "name": "Post",
+        "value": "\"POST\"",
+        "description": "Submits request data."
+      },
+      {
+        "name": "Put",
+        "value": "\"PUT\"",
+        "description": "Replaces a resource."
+      },
+      {
+        "name": "Patch",
+        "value": "\"PATCH\"",
+        "description": "Applies partial updates."
+      },
+      {
+        "name": "Delete",
+        "value": "\"DELETE\"",
+        "description": "Deletes a resource."
+      },
+      {
+        "name": "Options",
+        "value": "\"OPTIONS\"",
+        "description": "Requests supported communication options."
+      }
+    ],
+    "legacyEnumMarkup": false,
+    "source": {
+      "file": "Flags.js",
+      "line": 1621
+    }
+  },
+  {
+    "canonical": "module:Flags.HttpResponseType",
+    "name": "HttpResponseType",
+    "kind": "enum",
+    "parent": "module:Flags",
+    "signature": null,
+    "type": null,
+    "value": null,
+    "description": "Response body formats accepted by the <b>ResponseType</b> property of {@link HttpOptions} for {@link http.RequestAsync http.RequestAsync}.",
+    "params": [],
+    "properties": [
+      {
+        "type": "",
+        "name": "Text",
+        "rawName": "Text",
+        "optional": false,
+        "variadic": false,
+        "description": "Decodes the body as UTF-8 text."
+      },
+      {
+        "type": "",
+        "name": "Binary",
+        "rawName": "Binary",
+        "optional": false,
+        "variadic": false,
+        "description": "Returns the body as a Uint8Array."
+      }
+    ],
+    "returns": null,
+    "throws": [],
+    "examples": [],
+    "sourceFiles": [],
+    "readonly": false,
+    "static": false,
+    "deprecated": false,
+    "worker": false,
+    "mainThread": false,
+    "cloneable": false,
+    "transferable": false,
+    "enumType": "string",
+    "enumMembers": [
+      {
+        "name": "Text",
+        "value": "\"text\"",
+        "description": "Decodes the body as UTF-8 text."
+      },
+      {
+        "name": "Binary",
+        "value": "\"binary\"",
+        "description": "Returns the body as a Uint8Array."
+      }
+    ],
+    "legacyEnumMarkup": false,
+    "source": {
+      "file": "Flags.js",
+      "line": 1643
+    }
+  },
+  {
+    "canonical": "module:Flags.HttpTaskState",
+    "name": "HttpTaskState",
+    "kind": "enum",
+    "parent": "module:Flags",
+    "signature": null,
+    "type": null,
+    "value": null,
+    "description": "Native operation states returned by {@link HttpTask#State HttpTask.State}. The {@link HttpTask#Result HttpTask.Result} Promise determines JavaScript completion.",
+    "params": [],
+    "properties": [
+      {
+        "type": "",
+        "name": "Pending",
+        "rawName": "Pending",
+        "optional": false,
+        "variadic": false,
+        "description": "Waiting for execution."
+      },
+      {
+        "type": "",
+        "name": "Running",
+        "rawName": "Running",
+        "optional": false,
+        "variadic": false,
+        "description": "Executing, including the final non-cancellable file commit."
+      },
+      {
+        "type": "",
+        "name": "Aborting",
+        "rawName": "Aborting",
+        "optional": false,
+        "variadic": false,
+        "description": "Cancellation requested, not yet finished."
+      },
+      {
+        "type": "",
+        "name": "Completed",
+        "rawName": "Completed",
+        "optional": false,
+        "variadic": false,
+        "description": "Native operation completed successfully."
+      },
+      {
+        "type": "",
+        "name": "Failed",
+        "rawName": "Failed",
+        "optional": false,
+        "variadic": false,
+        "description": "Native operation failed."
+      },
+      {
+        "type": "",
+        "name": "Aborted",
+        "rawName": "Aborted",
+        "optional": false,
+        "variadic": false,
+        "description": "Native operation cancelled."
+      }
+    ],
+    "returns": null,
+    "throws": [],
+    "examples": [],
+    "sourceFiles": [],
+    "readonly": false,
+    "static": false,
+    "deprecated": false,
+    "worker": false,
+    "mainThread": false,
+    "cloneable": false,
+    "transferable": false,
+    "enumType": "string",
+    "enumMembers": [
+      {
+        "name": "Pending",
+        "value": "\"pending\"",
+        "description": "Waiting for execution."
+      },
+      {
+        "name": "Running",
+        "value": "\"running\"",
+        "description": "Executing, including the final non-cancellable file commit."
+      },
+      {
+        "name": "Aborting",
+        "value": "\"aborting\"",
+        "description": "Cancellation requested, not yet finished."
+      },
+      {
+        "name": "Completed",
+        "value": "\"completed\"",
+        "description": "Native operation completed successfully."
+      },
+      {
+        "name": "Failed",
+        "value": "\"failed\"",
+        "description": "Native operation failed."
+      },
+      {
+        "name": "Aborted",
+        "value": "\"aborted\"",
+        "description": "Native operation cancelled."
+      }
+    ],
+    "legacyEnumMarkup": false,
+    "source": {
+      "file": "Flags.js",
+      "line": 1655
+    }
+  },
+  {
     "canonical": "module:Helpers",
     "name": "Helpers",
     "kind": "module",
@@ -15214,7 +15744,7 @@
     "signature": "TextLayout(text, font, width, height)",
     "type": null,
     "value": null,
-    "description": "Creates a persistent DirectWrite text layout. The layout keeps its own text and formatting;\nthe source D2DFont can be released after creation. Create once, then reuse from on_paint.\nSet MaxWidth when the panel is resized rather than calling TextLayout repeatedly.\nMeasurement and hit-test coordinates are local to the layout origin (0, 0).\n\nText positions and Length are UTF-16 code-unit offsets, not Unicode code-point indices.\nLayouts work in panels and Workers but cannot be cloned or transferred between them.",
+    "description": "Creates a persistent DirectWrite text layout. The layout keeps its own text and formatting;\nthe source {@link D2DFont} can be released after creation. Create once, then reuse from {@link module:Callbacks.on_paint on_paint}.\nSet {@link D2DTextLayout#MaxWidth MaxWidth} when the panel is resized rather than calling {@link d2d.TextLayout TextLayout} repeatedly.\nMeasurement and hit-test coordinates are local to the layout origin (0, 0).\n\nText positions and {@link D2DTextLayout#Length Length} are UTF-16 code-unit offsets, not Unicode code-point indices.\nLayouts work in panels and Workers but cannot be cloned or transferred between them.",
     "params": [
       {
         "type": "string",
@@ -15238,7 +15768,7 @@
         "rawName": "width",
         "optional": false,
         "variadic": false,
-        "description": "Non-negative layout width in DIPs."
+        "description": "Non-negative layout width."
       },
       {
         "type": "number",
@@ -15246,7 +15776,7 @@
         "rawName": "height",
         "optional": false,
         "variadic": false,
-        "description": "Non-negative maximum layout height in DIPs."
+        "description": "Non-negative maximum layout height."
       }
     ],
     "properties": [],
@@ -20799,13 +21329,13 @@
     "params": [],
     "properties": [
       {
-        "type": "string",
+        "type": "HttpMethod",
         "name": "Method",
         "rawName": "[Method=\"GET\"]",
         "optional": true,
         "variadic": false,
         "default": "\"GET\"",
-        "description": "HTTP method: GET, HEAD, POST, PUT, PATCH, DELETE or OPTIONS (case-insensitive). HEAD is supported only by RequestAsync."
+        "description": "HTTP method (case-insensitive). HEAD is supported only by {@link http.RequestAsync RequestAsync}."
       },
       {
         "type": "Object.<string, string>",
@@ -20821,7 +21351,7 @@
         "rawName": "[Body]",
         "optional": true,
         "variadic": false,
-        "description": "Request body. Strings are encoded as UTF-8; a non-shared Uint8Array supplies raw bytes. Not accepted for GET or HEAD. Set Content-Type in Headers as appropriate."
+        "description": "Request body. Strings are encoded as UTF-8; a non-shared Uint8Array supplies raw bytes. Not accepted for GET or HEAD. Set <b>Content-Type</b> in {@link HttpOptions.Headers Headers} as appropriate."
       },
       {
         "type": "number",
@@ -20851,13 +21381,13 @@
         "description": "Follow up to 10 HTTP(S) redirects. Redirect handling follows the underlying HTTP client's semantics, including for custom methods."
       },
       {
-        "type": "string",
+        "type": "HttpResponseType",
         "name": "ResponseType",
         "rawName": "[ResponseType=\"text\"]",
         "optional": true,
         "variadic": false,
         "default": "\"text\"",
-        "description": "RequestAsync only. Use <b>text</b> for a UTF-8 string (invalid sequences are replaced) or <b>binary</b> for a Uint8Array. This option must be omitted for DownloadAsync."
+        "description": "Response body format for {@link http.RequestAsync RequestAsync}. This option must be omitted for {@link http.DownloadAsync DownloadAsync}."
       },
       {
         "type": "function(HttpProgress):void",
@@ -20865,7 +21395,7 @@
         "rawName": "[OnProgress]",
         "optional": true,
         "variadic": false,
-        "description": "Optional callback invoked in the JS context that started the operation. Notifications are throttled to approximately 100 ms and coalesced if that context is busy.<br>\n   On successful completion the last actual progress sample, if available, is delivered before the {@link HttpTask#Result Result} Promise resolves; it may repeat the preceding sample. No synthetic 100% notification is generated. Pending progress is discarded on failure or cancellation; no progress is delivered after settlement.<br>\n   Returning false does not cancel the operation. Call {@link HttpTask#Abort Abort} explicitly. If the callback throws, Result rejects with that exception and cancellation is attempted; the native operation may already have completed."
+        "description": "Optional callback invoked in the JS context that started the operation. Notifications are throttled to approximately 100 ms and coalesced if that context is busy.<br>\n   On successful completion the last actual progress sample, if available, is delivered before the {@link HttpTask#Result Result} Promise resolves; it may repeat the preceding sample. No synthetic 100% notification is generated. Pending progress is discarded on failure or cancellation; no progress is delivered after settlement.<br>\n   Returning false does not cancel the operation. Call {@link HttpTask#Abort Abort} explicitly. If the callback throws, {@link HttpTask#Result Result} rejects with that exception and cancellation is attempted; the native operation may already have completed."
       }
     ],
     "returns": null,
@@ -21051,7 +21581,7 @@
     "signature": "RequestAsync(url, options)",
     "type": null,
     "value": null,
-    "description": "Starts an HTTP request and receives the response body in memory.<br>\n{@link HttpTask#Result Result} resolves to a {@link HttpResponse} for any successfully transferred HTTP response, including 4xx and 5xx. Check <b>Status</b> before processing the body.<br>\nText responses are decoded as UTF-8 regardless of Content-Type. For other encodings or binary data, use <b>ResponseType: \"binary\"</b> and process the returned bytes as needed. For large files, use {@link http.DownloadAsync} instead of storing the whole response in memory.",
+    "description": "Starts an HTTP request and receives the response body in memory.<br>\n{@link HttpTask#Result Result} resolves to a {@link HttpResponse} for any successfully transferred HTTP response, including 4xx and 5xx. Check {@link HttpResponse.Status Status} before processing the body.<br>\nText responses are decoded as UTF-8 regardless of Content-Type. For other encodings or binary data, set {@link HttpOptions.ResponseType ResponseType} to <b>binary</b> and process the returned bytes as needed. For large files, use {@link http.DownloadAsync} instead of storing the whole response in memory.",
     "params": [
       {
         "type": "string",
@@ -21073,7 +21603,7 @@
     "properties": [],
     "returns": {
       "type": "HttpTask",
-      "description": "The running or queued operation. Its Result Promise resolves to a HttpResponse, or rejects on cancellation or failure (see {@link HttpTask})."
+      "description": "The running or queued operation. Its {@link HttpTask#Result Result} Promise resolves to a {@link HttpResponse}, or rejects on cancellation or failure (see {@link HttpTask})."
     },
     "throws": [
       {
@@ -21111,7 +21641,7 @@
     "signature": "DownloadAsync(url, path, options)",
     "type": null,
     "value": null,
-    "description": "Downloads an HTTP response directly to a file without retaining the entire response body in memory.<br>\nThe parent directory must already exist. Data is written to a unique temporary file in the destination directory, and the destination is replaced only after a successful 2xx response and entry into the non-cancellable commit phase. On transfer failure or cancellation the temporary file is removed and an existing destination is left unchanged.<br>\nConcurrent downloads to the same path are independent operations: the last successful commit wins. Use distinct paths when downloading unrelated files.<br>\nUnlike {@link http.RequestAsync}, a non-2xx HTTP status rejects the Result Promise. HEAD and ResponseType are not supported by this method.",
+    "description": "Downloads an HTTP response directly to a file without retaining the entire response body in memory.<br>\nThe parent directory must already exist. Data is written to a unique temporary file in the destination directory, and the destination is replaced only after a successful 2xx response and entry into the non-cancellable commit phase. On transfer failure or cancellation the temporary file is removed and an existing destination is left unchanged.<br>\nConcurrent downloads to the same path are independent operations: the last successful commit wins. Use distinct paths when downloading unrelated files.<br>\nUnlike {@link http.RequestAsync}, a non-2xx HTTP status rejects the {@link HttpTask#Result Result} Promise. HEAD and {@link HttpOptions.ResponseType ResponseType} are not supported by this method.",
     "params": [
       {
         "type": "string",
@@ -21141,7 +21671,7 @@
     "properties": [],
     "returns": {
       "type": "HttpTask",
-      "description": "The running or queued operation. Its Result Promise resolves to a HttpDownloadResponse, or rejects on cancellation or failure (see {@link HttpTask})."
+      "description": "The running or queued operation. Its {@link HttpTask#Result Result} Promise resolves to a {@link HttpDownloadResponse}, or rejects on cancellation or failure (see {@link HttpTask})."
     },
     "throws": [
       {
@@ -22551,7 +23081,62 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 834
+      "line": 832
+    }
+  },
+  {
+    "canonical": "D2DLineSpacingInfo",
+    "name": "D2DLineSpacingInfo",
+    "kind": "typedef",
+    "parent": "",
+    "signature": null,
+    "type": "Object",
+    "value": null,
+    "description": "Line-spacing configuration returned by {@link D2DTextLayout#GetLineSpacing D2DTextLayout.GetLineSpacing}.",
+    "params": [],
+    "properties": [
+      {
+        "type": "D2DLineSpacingMethod",
+        "name": "Method",
+        "rawName": "Method",
+        "optional": false,
+        "variadic": false,
+        "description": "Line-spacing mode."
+      },
+      {
+        "type": "number",
+        "name": "Spacing",
+        "rawName": "Spacing",
+        "optional": false,
+        "variadic": false,
+        "description": "Line spacing."
+      },
+      {
+        "type": "number",
+        "name": "Baseline",
+        "rawName": "Baseline",
+        "optional": false,
+        "variadic": false,
+        "description": "Baseline offset."
+      }
+    ],
+    "returns": null,
+    "throws": [],
+    "examples": [],
+    "sourceFiles": [],
+    "readonly": false,
+    "static": false,
+    "deprecated": false,
+    "worker": true,
+    "mainThread": false,
+    "cloneable": false,
+    "transferable": false,
+    "enumType": null,
+    "enumMembers": null,
+    "legacyEnumMarkup": false,
+    "source": {
+      "file": "jsdoc/objects/d2d.js",
+      "line": 1529
     }
   },
   {
@@ -23787,7 +24372,7 @@
     "signature": "D2DTextLayout()",
     "type": null,
     "value": null,
-    "description": "Reusable DirectWrite text layout created by {@link d2d.TextLayout d2d.TextLayout}.\nStores the text, its line wrapping and measured geometry natively. Reuse it for painting and\nhit testing; do not create a layout inside {@link module:Callbacks.on_paint on_paint}.\nChanging MaxWidth, MaxHeight, WordWrapping, TextAlignment or line spacing recomputes geometry\nas needed. Coordinates from hit testing are relative to the layout origin; DrawTextLayout\nadds its own drawing origin.\n\nPositions and Length count UTF-16 code units (JavaScript string indices).\nThis object cannot be constructed with `new`, and is neither cloneable nor transferable.",
+    "description": "Reusable DirectWrite text layout created by {@link d2d.TextLayout d2d.TextLayout}.\nStores the text, its line wrapping and measured geometry natively. Reuse it for painting and\nhit testing; do not create a layout inside {@link module:Callbacks.on_paint on_paint}.\nChanging {@link D2DTextLayout#MaxWidth MaxWidth}, {@link D2DTextLayout#MaxHeight MaxHeight},\n{@link D2DTextLayout#WordWrapping WordWrapping}, {@link D2DTextLayout#TextAlignment TextAlignment} or {@link D2DTextLayout#SetLineSpacing SetLineSpacing} recomputes geometry as needed.\nCoordinates from hit testing are relative to the layout origin; {@link D2DGraphics#DrawTextLayout DrawTextLayout} adds its own drawing origin.\n\nPositions and {@link D2DTextLayout#Length Length} count UTF-16 code units (JavaScript string indices).\nThis object cannot be constructed with <b>new</b>, and is neither cloneable nor transferable.",
     "params": [],
     "properties": [],
     "returns": null,
@@ -23849,7 +24434,7 @@
     "signature": null,
     "type": "number",
     "value": "undefined",
-    "description": "Maximum width in DIPs. Reassign on resize to reuse the same layout.",
+    "description": "Maximum width. Reassign on resize to reuse the same layout.",
     "params": [],
     "properties": [],
     "returns": null,
@@ -23879,7 +24464,7 @@
     "signature": null,
     "type": "number",
     "value": "undefined",
-    "description": "Maximum height in DIPs. Does not change the source string.",
+    "description": "Maximum height. Does not change the source string.",
     "params": [],
     "properties": [],
     "returns": null,
@@ -23907,9 +24492,9 @@
     "kind": "property",
     "parent": "D2DTextLayout",
     "signature": null,
-    "type": "number",
+    "type": "D2DTextAlignment",
     "value": "undefined",
-    "description": "Paragraph text alignment: 0 Leading, 1 Trailing, 2 Center, 3 Justified.\nLeading and Trailing respect the text reading direction.",
+    "description": "Paragraph alignment relative to the text reading direction.",
     "params": [],
     "properties": [],
     "returns": null,
@@ -23937,9 +24522,9 @@
     "kind": "property",
     "parent": "D2DTextLayout",
     "signature": null,
-    "type": "number",
+    "type": "D2DWordWrapping",
     "value": "undefined",
-    "description": "Wrapping mode: 0 Wrap, 1 NoWrap, 2 EmergencyBreak, 3 WholeWord, 4 Character.",
+    "description": "Word wrapping mode.",
     "params": [],
     "properties": [],
     "returns": null,
@@ -23958,7 +24543,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 424
+      "line": 423
     }
   },
   {
@@ -23996,7 +24581,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 431
+      "line": 430
     }
   },
   {
@@ -24034,7 +24619,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 440
+      "line": 439
     }
   },
   {
@@ -24049,8 +24634,8 @@
     "params": [],
     "properties": [],
     "returns": {
-      "type": "Object",
-      "description": "Method (0 Default or 1 Uniform), Spacing and Baseline."
+      "type": "D2DLineSpacingInfo",
+      "description": "Current line spacing method, spacing and baseline."
     },
     "throws": [],
     "examples": [],
@@ -24067,7 +24652,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 450
+      "line": 449
     }
   },
   {
@@ -24078,15 +24663,15 @@
     "signature": "SetLineSpacing(method, spacing, baseline)",
     "type": null,
     "value": null,
-    "description": "Changes the native line-spacing mode. Method 0 uses DirectWrite's default line spacing;\nmethod 1 applies the specified uniform spacing and baseline (both in DIPs).\nBoth numeric arguments must be finite and non-negative. To restore defaults, use (0, 0, 0).",
+    "description": "Changes the native line-spacing mode. Uniform mode applies the specified spacing and baseline.\nBoth numeric arguments must be finite and non-negative. To restore defaults, use (0, 0, 0).",
     "params": [
       {
-        "type": "number",
+        "type": "D2DLineSpacingMethod",
         "name": "method",
         "rawName": "method",
         "optional": false,
         "variadic": false,
-        "description": "0 Default or 1 Uniform."
+        "description": "Line-spacing mode."
       },
       {
         "type": "number",
@@ -24094,7 +24679,7 @@
         "rawName": "spacing",
         "optional": false,
         "variadic": false,
-        "description": "Line height in DIPs for Uniform mode."
+        "description": "Line height for Uniform mode."
       },
       {
         "type": "number",
@@ -24102,7 +24687,7 @@
         "rawName": "baseline",
         "optional": false,
         "variadic": false,
-        "description": "Baseline offset in DIPs for Uniform mode."
+        "description": "Baseline offset for Uniform mode."
       }
     ],
     "properties": [],
@@ -24127,7 +24712,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 457
+      "line": 456
     }
   },
   {
@@ -24138,7 +24723,7 @@
     "signature": "HitTestPoint(x, y)",
     "type": null,
     "value": null,
-    "description": "Maps a point in layout-local DIPs to a text cluster. Returns flags indicating whether\nthe point lies inside the text and whether the trailing edge of the cluster was hit.",
+    "description": "Maps a point in layout-local coordinates to a text cluster. Returns flags indicating whether\nthe point lies inside the text and whether the trailing edge of the cluster was hit.",
     "params": [
       {
         "type": "number",
@@ -24182,7 +24767,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 469
+      "line": 467
     }
   },
   {
@@ -24193,7 +24778,7 @@
     "signature": "HitTestTextPosition(position, trailing)",
     "type": null,
     "value": null,
-    "description": "Maps a UTF-16 text offset to its caret position in local layout DIPs.\nPosition may equal Length to address the end of the text.",
+    "description": "Maps a UTF-16 text offset to its caret position in local layout coordinates.\nPosition may equal {@link D2DTextLayout#Length Length} to address the end of the text.",
     "params": [
       {
         "type": "number",
@@ -24201,7 +24786,7 @@
         "rawName": "position",
         "optional": false,
         "variadic": false,
-        "description": "UTF-16 code-unit offset from 0 through Length."
+        "description": "UTF-16 code-unit offset from 0 through {@link D2DTextLayout#Length Length}."
       },
       {
         "type": "boolean",
@@ -24237,7 +24822,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 480
+      "line": 478
     }
   },
   {
@@ -24248,7 +24833,7 @@
     "signature": "HitTestTextRange(position, length)",
     "type": null,
     "value": null,
-    "description": "Returns rectangles for a UTF-16 range in local layout DIPs. A range spanning multiple\nwrapped lines can return multiple rectangles. An empty range returns [].",
+    "description": "Returns rectangles for a UTF-16 range in local layout coordinates. A range spanning multiple\nwrapped lines can return multiple rectangles. An empty range returns [].",
     "params": [
       {
         "type": "number",
@@ -24256,7 +24841,7 @@
         "rawName": "position",
         "optional": false,
         "variadic": false,
-        "description": "Range start from 0 through Length."
+        "description": "Range start from 0 through {@link D2DTextLayout#Length Length}."
       },
       {
         "type": "number",
@@ -24264,7 +24849,7 @@
         "rawName": "length",
         "optional": false,
         "variadic": false,
-        "description": "Number of UTF-16 code units; position + length must not exceed Length."
+        "description": "Number of UTF-16 code units; <b>position</b> + <b>length</b> must not exceed {@link D2DTextLayout#Length Length}."
       }
     ],
     "properties": [],
@@ -24292,7 +24877,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 491
+      "line": 489
     }
   },
   {
@@ -24348,7 +24933,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 503
+      "line": 501
     }
   },
   {
@@ -24380,7 +24965,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 517
+      "line": 515
     }
   },
   {
@@ -24412,7 +24997,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 527
+      "line": 525
     }
   },
   {
@@ -24444,7 +25029,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 537
+      "line": 535
     }
   },
   {
@@ -24476,7 +25061,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 547
+      "line": 545
     }
   },
   {
@@ -24506,7 +25091,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 559
+      "line": 557
     }
   },
   {
@@ -24545,7 +25130,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 569
+      "line": 567
     }
   },
   {
@@ -24575,7 +25160,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 577
+      "line": 575
     }
   },
   {
@@ -24605,7 +25190,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 585
+      "line": 583
     }
   },
   {
@@ -24635,7 +25220,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 593
+      "line": 591
     }
   },
   {
@@ -24665,7 +25250,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 601
+      "line": 599
     }
   },
   {
@@ -24723,7 +25308,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 609
+      "line": 607
     }
   },
   {
@@ -24765,7 +25350,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 631
+      "line": 629
     }
   },
   {
@@ -24823,7 +25408,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 640
+      "line": 638
     }
   },
   {
@@ -24865,7 +25450,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 670
+      "line": 668
     }
   },
   {
@@ -24912,7 +25497,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 677
+      "line": 675
     }
   },
   {
@@ -24959,7 +25544,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 685
+      "line": 683
     }
   },
   {
@@ -25001,7 +25586,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 693
+      "line": 691
     }
   },
   {
@@ -25043,7 +25628,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 701
+      "line": 699
     }
   },
   {
@@ -25084,7 +25669,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 710
+      "line": 708
     }
   },
   {
@@ -25114,7 +25699,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 722
+      "line": 720
     }
   },
   {
@@ -25144,7 +25729,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 731
+      "line": 729
     }
   },
   {
@@ -25191,7 +25776,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 740
+      "line": 738
     }
   },
   {
@@ -25248,7 +25833,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 750
+      "line": 748
     }
   },
   {
@@ -25314,7 +25899,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 761
+      "line": 759
     }
   },
   {
@@ -25379,7 +25964,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 773
+      "line": 771
     }
   },
   {
@@ -25409,7 +25994,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 785
+      "line": 783
     }
   },
   {
@@ -25439,7 +26024,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 791
+      "line": 789
     }
   },
   {
@@ -25474,7 +26059,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 797
+      "line": 795
     }
   },
   {
@@ -25515,7 +26100,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 807
+      "line": 805
     }
   },
   {
@@ -25545,7 +26130,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 817
+      "line": 815
     }
   },
   {
@@ -25586,7 +26171,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 823
+      "line": 821
     }
   },
   {
@@ -25618,7 +26203,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 848
+      "line": 846
     }
   },
   {
@@ -25648,7 +26233,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 858
+      "line": 856
     }
   },
   {
@@ -25678,7 +26263,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 865
+      "line": 863
     }
   },
   {
@@ -25708,7 +26293,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 872
+      "line": 870
     }
   },
   {
@@ -25738,7 +26323,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 879
+      "line": 877
     }
   },
   {
@@ -25768,7 +26353,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 886
+      "line": 884
     }
   },
   {
@@ -25798,7 +26383,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 893
+      "line": 891
     }
   },
   {
@@ -25828,7 +26413,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 900
+      "line": 898
     }
   },
   {
@@ -25858,7 +26443,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 907
+      "line": 905
     }
   },
   {
@@ -25888,7 +26473,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 915
+      "line": 913
     }
   },
   {
@@ -25938,7 +26523,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 930
+      "line": 928
     }
   },
   {
@@ -25997,7 +26582,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 941
+      "line": 939
     }
   },
   {
@@ -26093,7 +26678,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 956
+      "line": 954
     }
   },
   {
@@ -26183,7 +26768,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 969
+      "line": 967
     }
   },
   {
@@ -26304,7 +26889,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 982
+      "line": 980
     }
   },
   {
@@ -26407,7 +26992,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 998
+      "line": 996
     }
   },
   {
@@ -26515,7 +27100,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 1014
+      "line": 1012
     }
   },
   {
@@ -26581,7 +27166,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 1029
+      "line": 1027
     }
   },
   {
@@ -26647,7 +27232,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 1041
+      "line": 1039
     }
   },
   {
@@ -26658,7 +27243,7 @@
     "signature": "DrawTextLayout(layout, x, y, colour_or_brush)",
     "type": null,
     "value": null,
-    "description": "Draws a persistent {@link D2DTextLayout} at the specified origin (DIPs) using\nthe supplied ARGB colour or {@link D2DBrush}. The same layout can be drawn many\ntimes or after MaxWidth changes without rebuilding its source text.\nUse {@link D2DGraphics#PushClip PushClip} / PopClip to clip scrolling text.\nHit-test coordinates are relative to this drawing origin.",
+    "description": "Draws a persistent {@link D2DTextLayout} at the specified origin (x, y) using\nthe supplied ARGB colour or {@link D2DBrush}. The same layout can be drawn many\ntimes or after {@link D2DTextLayout#MaxWidth MaxWidth} changes without rebuilding its source text.\nHit-test coordinates are relative to this drawing origin.",
     "params": [
       {
         "type": "D2DTextLayout",
@@ -26674,7 +27259,7 @@
         "rawName": "x",
         "optional": false,
         "variadic": false,
-        "description": "Drawing origin X in DIPs."
+        "description": ""
       },
       {
         "type": "number",
@@ -26682,7 +27267,7 @@
         "rawName": "y",
         "optional": false,
         "variadic": false,
-        "description": "Drawing origin Y in DIPs."
+        "description": ""
       },
       {
         "type": "(number|D2DBrush)",
@@ -26717,7 +27302,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 1053
+      "line": 1051
     }
   },
   {
@@ -26813,7 +27398,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 1070
+      "line": 1067
     }
   },
   {
@@ -26903,7 +27488,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 1085
+      "line": 1082
     }
   },
   {
@@ -27009,7 +27594,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 1098
+      "line": 1095
     }
   },
   {
@@ -27069,7 +27654,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 1113
+      "line": 1110
     }
   },
   {
@@ -27140,7 +27725,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 1129
+      "line": 1126
     }
   },
   {
@@ -27236,7 +27821,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 1139
+      "line": 1136
     }
   },
   {
@@ -27317,7 +27902,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 1152
+      "line": 1149
     }
   },
   {
@@ -27374,7 +27959,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 1167
+      "line": 1164
     }
   },
   {
@@ -27461,7 +28046,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 1178
+      "line": 1175
     }
   },
   {
@@ -27532,7 +28117,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 1190
+      "line": 1187
     }
   },
   {
@@ -27644,7 +28229,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 1200
+      "line": 1197
     }
   },
   {
@@ -27756,7 +28341,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 1215
+      "line": 1212
     }
   },
   {
@@ -27852,7 +28437,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 1232
+      "line": 1229
     }
   },
   {
@@ -27947,7 +28532,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 1257
+      "line": 1254
     }
   },
   {
@@ -28038,7 +28623,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 1271
+      "line": 1268
     }
   },
   {
@@ -28101,7 +28686,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 1286
+      "line": 1283
     }
   },
   {
@@ -28131,7 +28716,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 1300
+      "line": 1297
     }
   },
   {
@@ -28178,7 +28763,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 1308
+      "line": 1305
     }
   },
   {
@@ -28235,7 +28820,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 1318
+      "line": 1315
     }
   },
   {
@@ -28301,7 +28886,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 1329
+      "line": 1326
     }
   },
   {
@@ -28366,7 +28951,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 1341
+      "line": 1338
     }
   },
   {
@@ -28396,7 +28981,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 1353
+      "line": 1350
     }
   },
   {
@@ -28426,7 +29011,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 1359
+      "line": 1356
     }
   },
   {
@@ -28461,7 +29046,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 1365
+      "line": 1362
     }
   },
   {
@@ -28502,7 +29087,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 1375
+      "line": 1372
     }
   },
   {
@@ -28532,7 +29117,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 1385
+      "line": 1382
     }
   },
   {
@@ -28573,7 +29158,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 1391
+      "line": 1388
     }
   },
   {
@@ -28605,7 +29190,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 1401
+      "line": 1398
     }
   },
   {
@@ -28635,7 +29220,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 1427
+      "line": 1424
     }
   },
   {
@@ -28665,7 +29250,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 1434
+      "line": 1431
     }
   },
   {
@@ -28695,7 +29280,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 1441
+      "line": 1438
     }
   },
   {
@@ -28725,7 +29310,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 1448
+      "line": 1445
     }
   },
   {
@@ -28755,7 +29340,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 1455
+      "line": 1452
     }
   },
   {
@@ -28785,7 +29370,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 1462
+      "line": 1459
     }
   },
   {
@@ -28825,7 +29410,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 1470
+      "line": 1467
     }
   },
   {
@@ -28865,7 +29450,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 1476
+      "line": 1473
     }
   },
   {
@@ -28905,7 +29490,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 1482
+      "line": 1479
     }
   },
   {
@@ -28935,7 +29520,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 1488
+      "line": 1485
     }
   },
   {
@@ -28965,7 +29550,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 1495
+      "line": 1492
     }
   },
   {
@@ -28995,7 +29580,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 1504
+      "line": 1501
     }
   },
   {
@@ -29025,7 +29610,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 1513
+      "line": 1510
     }
   },
   {
@@ -29055,7 +29640,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 1521
+      "line": 1518
     }
   },
   {
@@ -39673,7 +40258,7 @@
     "signature": null,
     "type": "Promise.<(HttpResponse|HttpDownloadResponse)>",
     "value": "undefined",
-    "description": "Promise for the operation's result. Resolves to a {@link HttpResponse} for RequestAsync or a {@link HttpDownloadResponse} for DownloadAsync.<br>\nCancellation rejects with an Error whose <b>name</b> is <b>AbortError</b>. Other native operation failures reject with <b>NetworkError</b>. Both include a numeric <b>Status</b> property (0 when no HTTP status is available). If OnProgress throws, the Promise rejects with the thrown value instead.<br>\nA final native State can be visible before this Promise settles. Use Result as the authoritative completion notification in JavaScript; State describes the native operation, not the success of JavaScript progress handling.",
+    "description": "Promise for the operation's result. Resolves to a {@link HttpResponse} for {@link http.RequestAsync RequestAsync} or a {@link HttpDownloadResponse} for {@link http.DownloadAsync DownloadAsync}.<br>\nCancellation rejects with an Error whose <b>name</b> is <b>AbortError</b>. Other native operation failures reject with <b>NetworkError</b>. Both include a numeric <b>Status</b> property (0 when no HTTP status is available). If {@link HttpOptions.OnProgress OnProgress} throws, the Promise rejects with the thrown value instead.<br>\nA final native {@link HttpTask#State State} can be visible before this Promise settles. Use {@link HttpTask#Result Result} as the authoritative completion notification in JavaScript; {@link HttpTask#State State} describes the native operation, not the success of JavaScript progress handling.",
     "params": [],
     "properties": [],
     "returns": null,
@@ -39701,9 +40286,9 @@
     "kind": "property",
     "parent": "HttpTask",
     "signature": null,
-    "type": "string",
-    "value": "''",
-    "description": "Current native operation state.\n<table>\n<thead><tr><th>Value</th><th>Description</th></tr></thead>\n<tbody>\n<tr><td><b>pending</b></td><td>Waiting for execution.</td></tr>\n<tr><td><b>running</b></td><td>Executing, including the final non-cancellable file commit.</td></tr>\n<tr><td><b>aborting</b></td><td>Cancellation requested, not yet finished.</td></tr>\n<tr><td><b>completed</b></td><td>Native operation completed successfully.</td></tr>\n<tr><td><b>failed</b></td><td>Native operation failed.</td></tr>\n<tr><td><b>aborted</b></td><td>Native operation cancelled.</td></tr>\n</tbody>\n</table>",
+    "type": "HttpTaskState",
+    "value": "undefined",
+    "description": "Current native operation state.",
     "params": [],
     "properties": [],
     "returns": null,
@@ -39757,7 +40342,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/network.js",
-      "line": 42
+      "line": 30
     }
   },
   {
@@ -47168,7 +47753,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/utils.js",
-      "line": 449
+      "line": 452
     }
   },
   {
@@ -47231,7 +47816,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/utils.js",
-      "line": 618
+      "line": 621
     }
   },
   {
@@ -47278,7 +47863,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/utils.js",
-      "line": 628
+      "line": 631
     }
   },
   {
@@ -47976,7 +48561,7 @@
     "signature": "DownloadFileAsync(url, path, user_agent_or_headers)",
     "type": null,
     "value": null,
-    "description": "Downloads file from specified URL to save file path.<br>\nFor new scripts, see {@link http.DownloadAsync} for Promise results, progress and cancellation.\nResult of asynchronous operation can be found in callback {@link module:Callbacks.on_download_file_done on_download_file_done}\n\nRelative filesystem paths are resolved as described in {@link utils.ReadTextFile ReadTextFile}.",
+    "description": "Downloads file from specified URL to save file path.<br>\nResult of asynchronous operation can be found in callback {@link module:Callbacks.on_download_file_done on_download_file_done}\nRelative filesystem paths are resolved as described in {@link utils.ReadTextFile ReadTextFile}.\n<div class=\"doc-note\">\nFor new scripts, see {@link http.DownloadAsync} for Promise results, progress and cancellation.\n</div>",
     "params": [
       {
         "type": "string",
@@ -48039,7 +48624,7 @@
     "signature": "HTTPRequestAsync(type, url, user_agent_or_headers, post_data)",
     "type": null,
     "value": null,
-    "description": "Does HTTP request of specified type to URL\nwith optional user headers and post data.<br>\nFor new scripts, see {@link http.RequestAsync} for Promise results, progress, cancellation and binary responses.",
+    "description": "Does HTTP request of specified type to URL\nwith optional user headers and post data.<br>\n<div class=\"doc-note\">\nFor new scripts, see {@link http.RequestAsync} for Promise results, progress, cancellation and binary responses.\n</div>",
     "params": [
       {
         "type": "number",
@@ -48106,7 +48691,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/utils.js",
-      "line": 290
+      "line": 291
     }
   },
   {
@@ -48150,7 +48735,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/utils.js",
-      "line": 323
+      "line": 326
     }
   },
   {
@@ -48192,7 +48777,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/utils.js",
-      "line": 334
+      "line": 337
     }
   },
   {
@@ -48276,7 +48861,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/utils.js",
-      "line": 343
+      "line": 346
     }
   },
   {
@@ -48333,7 +48918,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/utils.js",
-      "line": 358
+      "line": 361
     }
   },
   {
@@ -48399,7 +48984,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/utils.js",
-      "line": 388
+      "line": 391
     }
   },
   {
@@ -48458,7 +49043,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/utils.js",
-      "line": 401
+      "line": 404
     }
   },
   {
@@ -48502,7 +49087,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/utils.js",
-      "line": 413
+      "line": 416
     }
   },
   {
@@ -48546,7 +49131,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/utils.js",
-      "line": 423
+      "line": 426
     }
   },
   {
@@ -48636,7 +49221,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/utils.js",
-      "line": 433
+      "line": 436
     }
   },
   {
@@ -48729,7 +49314,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/utils.js",
-      "line": 455
+      "line": 458
     }
   },
   {
@@ -48782,7 +49367,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/utils.js",
-      "line": 473
+      "line": 476
     }
   },
   {
@@ -48849,7 +49434,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/utils.js",
-      "line": 490
+      "line": 493
     }
   },
   {
@@ -48882,7 +49467,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/utils.js",
-      "line": 506
+      "line": 509
     }
   },
   {
@@ -48926,7 +49511,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/utils.js",
-      "line": 513
+      "line": 516
     }
   },
   {
@@ -48970,7 +49555,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/utils.js",
-      "line": 526
+      "line": 529
     }
   },
   {
@@ -49005,7 +49590,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/utils.js",
-      "line": 541
+      "line": 544
     }
   },
   {
@@ -49047,7 +49632,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/utils.js",
-      "line": 552
+      "line": 555
     }
   },
   {
@@ -49091,7 +49676,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/utils.js",
-      "line": 561
+      "line": 564
     }
   },
   {
@@ -49140,7 +49725,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/utils.js",
-      "line": 576
+      "line": 579
     }
   },
   {
@@ -49182,7 +49767,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/utils.js",
-      "line": 594
+      "line": 597
     }
   },
   {
@@ -49226,7 +49811,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/utils.js",
-      "line": 604
+      "line": 607
     }
   },
   {
@@ -49268,7 +49853,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/utils.js",
-      "line": 636
+      "line": 639
     }
   },
   {
@@ -49315,7 +49900,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/utils.js",
-      "line": 646
+      "line": 649
     }
   },
   {
@@ -49364,7 +49949,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/utils.js",
-      "line": 662
+      "line": 665
     }
   },
   {
@@ -49406,7 +49991,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/utils.js",
-      "line": 673
+      "line": 676
     }
   },
   {
@@ -49493,7 +50078,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/utils.js",
-      "line": 680
+      "line": 683
     }
   },
   {
@@ -49555,7 +50140,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/utils.js",
-      "line": 775
+      "line": 778
     }
   },
   {
@@ -49648,7 +50233,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/utils.js",
-      "line": 792
+      "line": 795
     }
   },
   {
@@ -49740,7 +50325,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/utils.js",
-      "line": 820
+      "line": 823
     }
   },
   {
@@ -49782,7 +50367,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/utils.js",
-      "line": 837
+      "line": 840
     }
   },
   {
@@ -49824,7 +50409,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/utils.js",
-      "line": 846
+      "line": 849
     }
   },
   {
@@ -49866,7 +50451,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/utils.js",
-      "line": 855
+      "line": 858
     }
   },
   {
@@ -49910,7 +50495,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/utils.js",
-      "line": 863
+      "line": 866
     }
   },
   {
@@ -49958,7 +50543,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/utils.js",
-      "line": 905
+      "line": 908
     }
   },
   {
@@ -50016,7 +50601,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/utils.js",
-      "line": 918
+      "line": 921
     }
   },
   {
@@ -50058,7 +50643,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/utils.js",
-      "line": 928
+      "line": 931
     }
   },
   {
@@ -50100,7 +50685,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/utils.js",
-      "line": 937
+      "line": 940
     }
   },
   {
@@ -50196,7 +50781,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/utils.js",
-      "line": 948
+      "line": 951
     }
   },
   {
@@ -50242,7 +50827,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/utils.js",
-      "line": 962
+      "line": 965
     }
   },
   {
@@ -50292,7 +50877,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/utils.js",
-      "line": 986
+      "line": 989
     }
   },
   {
@@ -50338,7 +50923,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/utils.js",
-      "line": 997
+      "line": 1000
     }
   },
   {
@@ -50384,7 +50969,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/utils.js",
-      "line": 1030
+      "line": 1033
     }
   },
   {
@@ -50430,7 +51015,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/utils.js",
-      "line": 1057
+      "line": 1060
     }
   },
   {
@@ -50485,7 +51070,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/utils.js",
-      "line": 1090
+      "line": 1093
     }
   },
   {
@@ -50538,7 +51123,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/utils.js",
-      "line": 1128
+      "line": 1131
     }
   },
   {
@@ -50580,7 +51165,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/utils.js",
-      "line": 1147
+      "line": 1150
     }
   },
   {
@@ -50622,7 +51207,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/utils.js",
-      "line": 1160
+      "line": 1163
     }
   },
   {
@@ -50664,7 +51249,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/utils.js",
-      "line": 1172
+      "line": 1175
     }
   },
   {
@@ -50714,7 +51299,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/utils.js",
-      "line": 1183
+      "line": 1186
     }
   },
   {
@@ -50765,7 +51350,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/utils.js",
-      "line": 1195
+      "line": 1198
     }
   },
   {
@@ -50809,7 +51394,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/utils.js",
-      "line": 1205
+      "line": 1208
     }
   },
   {
@@ -50877,7 +51462,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/utils.js",
-      "line": 1218
+      "line": 1221
     }
   },
   {
@@ -50967,7 +51552,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/utils.js",
-      "line": 1235
+      "line": 1238
     }
   },
   {
@@ -51049,7 +51634,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/utils.js",
-      "line": 1319
+      "line": 1322
     }
   },
   {
@@ -51088,7 +51673,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/utils.js",
-      "line": 1357
+      "line": 1360
     }
   },
   {
@@ -51130,7 +51715,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/utils.js",
-      "line": 1364
+      "line": 1367
     }
   },
   {
@@ -51172,7 +51757,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/utils.js",
-      "line": 1373
+      "line": 1376
     }
   },
   {
@@ -51327,7 +51912,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/utils.js",
-      "line": 1384
+      "line": 1387
     }
   },
   {
@@ -51371,7 +51956,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/utils.js",
-      "line": 1453
+      "line": 1456
     }
   },
   {
@@ -51428,7 +52013,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/utils.js",
-      "line": 1466
+      "line": 1469
     }
   },
   {
@@ -51496,7 +52081,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/utils.js",
-      "line": 1493
+      "line": 1496
     }
   },
   {
@@ -51560,7 +52145,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/utils.js",
-      "line": 1508
+      "line": 1511
     }
   },
   {
@@ -51632,7 +52217,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/utils.js",
-      "line": 1544
+      "line": 1547
     }
   },
   {

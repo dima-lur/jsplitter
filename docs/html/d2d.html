@@ -820,14 +820,14 @@ effect.SetInput(<span class="tok-number">0</span>, img);
         </header>
         <pre class="signature"><code>TextLayout(text, font, width, height)</code></pre>
         
-        <div class="description"><p>Creates a persistent DirectWrite text layout. The layout keeps its own text and formatting; the source D2DFont can be released after creation. Create once, then reuse from on_paint. Set MaxWidth when the panel is resized rather than calling TextLayout repeatedly. Measurement and hit-test coordinates are local to the layout origin (0, 0).</p>
-<p>Text positions and Length are UTF-16 code-unit offsets, not Unicode code-point indices. Layouts work in panels and Workers but cannot be cloned or transferred between them.</p></div>
+        <div class="description"><p>Creates a persistent DirectWrite text layout. The layout keeps its own text and formatting; the source <a href="D2DFont.html#D2DFont">D2DFont</a> can be released after creation. Create once, then reuse from <a href="module-Callbacks.html#on_paint">on_paint</a>. Set <a href="D2DTextLayout.html#MaxWidth">MaxWidth</a> when the panel is resized rather than calling <a href="d2d.html#TextLayout">TextLayout</a> repeatedly. Measurement and hit-test coordinates are local to the layout origin (0, 0).</p>
+<p>Text positions and <a href="D2DTextLayout.html#Length">Length</a> are UTF-16 code-unit offsets, not Unicode code-point indices. Layouts work in panels and Workers but cannot be cloned or transferred between them.</p></div>
         
         <section class="member-section">
             <h3>Parameters</h3>
             <div class="table-wrap"><table class="params-table">
                 <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
-                <tbody><tr><td><code>text</code></td><td><code>string</code></td><td><p>Text to lay out, including any newline characters.</p></td></tr><tr><td><code>font</code></td><td><code><a class="type-link" href="D2DFont.html#D2DFont">D2DFont</a></code></td><td><p>Source font; its original settings are not mutated.</p></td></tr><tr><td><code>width</code></td><td><code>number</code></td><td><p>Non-negative layout width in DIPs.</p></td></tr><tr><td><code>height</code></td><td><code>number</code></td><td><p>Non-negative maximum layout height in DIPs.</p></td></tr></tbody>
+                <tbody><tr><td><code>text</code></td><td><code>string</code></td><td><p>Text to lay out, including any newline characters.</p></td></tr><tr><td><code>font</code></td><td><code><a class="type-link" href="D2DFont.html#D2DFont">D2DFont</a></code></td><td><p>Source font; its original settings are not mutated.</p></td></tr><tr><td><code>width</code></td><td><code>number</code></td><td><p>Non-negative layout width.</p></td></tr><tr><td><code>height</code></td><td><code>number</code></td><td><p>Non-negative maximum layout height.</p></td></tr></tbody>
             </table></div>
         </section>
         
