@@ -1460,7 +1460,7 @@ const BorderEdgeMode = {
 
 /**
  * Used in {@link module:Effects.Effects Effects.Blend}<br>
- * For blend modes description see: {@link https://learn.microsoft.com/en-us/windows/win32/direct2d/blend#blend-modes}
+ * See {@link https://learn.microsoft.com/en-us/windows/win32/direct2d/blend#blend-modes Direct2D blend modes}.
  * @memberof module:Effects
  * @enum {number}
  */

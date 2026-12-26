@@ -5,7 +5,7 @@
 function FbTooltip() {
     /**
      * Note: this also updates text on the active tooltip
-     * i.e. there is no need to manually cycle Deactivate()/Activate()
+     * i.e. there is no need to call {@link FbTooltip#Deactivate Deactivate} and {@link FbTooltip#Activate Activate}
      * to update text.
      * 
      * @type {string}
@@ -274,6 +274,11 @@ function MainMenuManager() {
 /**
  * @constructor
  * @hideconstructor
+ * @example
+ * const menu = window.CreatePopupMenu()
+ *     .AppendMenuItem(0, 1, 'Play')
+ *     .AppendMenuItem(0, 2, 'Pause')
+ *     .SetDefault(1);
  */
 function MenuObject() {
 
@@ -281,11 +286,16 @@ function MenuObject() {
      * @param {number} flags See flags like {@link module:Flags.MF_SEPARATOR MF_SEPARATOR}
      * @param {number} item_id Integer greater than 0. Each menu item needs a unique id.
      * @param {string} text
+     * @return {MenuObject} The same instance for method chaining.
+     * @chainable
      */
-    this.AppendMenuItem = function (flags, item_id, text) { }; // (void)
+    this.AppendMenuItem = function (flags, item_id, text) { }; // (MenuObject)
 
-    /** @method */
-    this.AppendMenuSeparator = function () { }; // (void)
+    /**
+     * @return {MenuObject} The same instance for method chaining.
+     * @chainable
+     */
+    this.AppendMenuSeparator = function () { }; // (MenuObject)
 
     /**
      * @param {MenuObject} parent_menu
@@ -297,15 +307,19 @@ function MenuObject() {
     /**
      * @param {number} item_id
      * @param {boolean} check
+     * @return {MenuObject} The same instance for method chaining.
+     * @chainable
      */
-    this.CheckMenuItem = function (item_id, check) { }; // (void)
+    this.CheckMenuItem = function (item_id, check) { }; // (MenuObject)
 
     /**
      * @param {number} first_item_id
      * @param {number} last_item_id
      * @param {number} selected_item_id
+     * @return {MenuObject} The same instance for method chaining.
+     * @chainable
      */
-    this.CheckMenuRadioItem = function (first_item_id, last_item_id, selected_item_id) { }; // (void)
+    this.CheckMenuRadioItem = function (first_item_id, last_item_id, selected_item_id) { }; // (MenuObject)
 
     /**
      * Sets a menu item or submenu as the default item. The default item is displayed in bold.<br>
@@ -313,9 +327,11 @@ function MenuObject() {
      * Only one item can be set as the default for each menu object.
      *
      * @param {number|MenuObject} item Menu item id or a submenu appended directly to this menu.
+     * @return {MenuObject} The same instance for method chaining.
      * @throws {Error} If the specified menu item does not exist or the submenu does not belong directly to this menu.
+     * @chainable
      */
-    this.SetDefault = function (item) { }; // (void)
+    this.SetDefault = function (item) { }; // (MenuObject)
 
     /**
      * @param {number} x

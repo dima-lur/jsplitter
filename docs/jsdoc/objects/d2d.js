@@ -1,8 +1,18 @@
 ﻿/**
- * Represents a bitmap image. Native errors reported by bitmap operations are exposed as JavaScript Error exceptions.
- * Accessing a bitmap after its ownership has been transferred to a Worker also throws Error.
- * Some methods retain explicit failure return values (for example, null from GetPixelData or false from SaveAs); see their individual contracts.
+ * Represents a bitmap image. Bitmap operations report native failures as JavaScript {@link Error} exceptions.
+ * Accessing a bitmap after its ownership has been transferred to a {@link Worker} also throws {@link Error}.
+ * Some methods report failure through their return values. For example, {@link D2DBitmap#GetPixelData GetPixelData} can return <b>null</b> and {@link D2DBitmap#SaveAs SaveAs} can return <b>false</b>.
  *
+ * Chainable methods modify the current bitmap and return the same object.
+ * Start with a copy-producing method to keep the original image intact.
+ * Finish drawing with {@link D2DBitmap#ReleaseGraphics ReleaseGraphics} before processing the bitmap.
+ * @example
+ * const cover = d2d.Image('D:\\Images\\cover.png');
+ * if (cover) {
+ *     const preview = cover.Resize(320, 320).StackBlur(6).ApplyAlphaIndirect(180);
+ *     console.log(preview === cover); // false
+ *     console.log(preview.InvertColoursIndirect() === preview); // true
+ * }
  * @constructor
  * @param {D2DBitmap} arg
  * @throws {Error} If the source bitmap is invalid or detached, or the copy cannot be created.
@@ -32,7 +42,7 @@ function D2DBitmap(arg) {
      * Original encoded image format, as an uppercase string (e.g. "JPEG", "PNG", "WEBP" or "SVG").
      * The format is determined by the decoder, not by the file extension. This also applies to embedded album artwork.
      * Returns null for bitmaps created from scratch or raw pixel data, or when the original format is unknown.
-     * The original format is preserved by operations such as Clone, Resize and ApplyAlpha, as well as Worker cloning and transfer.
+     * The original format is preserved by operations such as {@link D2DBitmap#Clone Clone}, {@link D2DBitmap#Resize Resize} and {@link D2DBitmap#ApplyAlpha ApplyAlpha}, as well as {@link Worker} cloning and transfer.
      * Saving the bitmap does not change this property.
      *
      * Recognized formats: BMP, JPEG, PNG, GIF, TIFF, ICO, WEBP, SVG, WMF, EMF, WMP, DDS, HEIF, DNG, RAW and JXL.
@@ -50,42 +60,59 @@ function D2DBitmap(arg) {
     this.SourceFormat = undefined;
 
     /**
-     * @param {number} alpha Valid values 0-255.
-     * @return {D2DBitmap}
-     * @throws {Error} If the resulting bitmap cannot be created or the alpha operation fails.
+     * Scales the opacity of a copy.
+     * @see {@link D2DBitmap#ApplyAlphaIndirect ApplyAlphaIndirect}
+     * @param {number} alpha Opacity multiplier from 0 (transparent) to 255 (unchanged).
+     * @return {D2DBitmap} A new bitmap. The original stays unchanged.
+     * @throws {Error} If the bitmap cannot be created or the alpha operation fails.
      * @worker
      */
     this.ApplyAlpha = function (alpha) { }; // (D2DBitmap)
 
     /**
-     * Applies alpha to the entire image. Unlike {@link D2DBitmap#ApplyAlpha ApplyAlpha}, it modifies the current object.
-     * @param {number} alpha Valid values 0-255.
-     * @throws {Error} If the alpha operation fails.
+     * Scales the opacity of this bitmap.
+     *
+     * If you used {@link D2DBitmap#GetGraphics GetGraphics}, call {@link D2DBitmap#ReleaseGraphics ReleaseGraphics} before changing the opacity.
+     *
+     * This method replaces the underlying Direct2D bitmap. Existing effect inputs still use the previous bitmap.
+     * Call {@link D2DEffect#SetInput D2DEffect.SetInput} again after the last change to update each affected input.
+     * @see {@link D2DBitmap#ApplyAlpha ApplyAlpha}
+     * @param {number} alpha Opacity multiplier from 0 (transparent) to 255 (unchanged).
+     * @return {D2DBitmap} The same instance for method chaining.
+     * @chainable
+     * @throws {Error} If the bitmap is detached or the alpha operation fails.
      * @worker
      */
-    this.ApplyAlphaIndirect = function (alpha) { }; // (void)
+    this.ApplyAlphaIndirect = function (alpha) { }; // (D2DBitmap)
 
     /**
-     * Changes will be saved in the current bitmap.
+     * Applies a mask to this bitmap.
      *
-     * @param {D2DBitmap} img
+     * Call {@link D2DBitmap#ReleaseGraphics ReleaseGraphics} on each bitmap you drew on, including the mask, before applying it.
      *
-     * @throws {Error} If the mask is null, its dimensions or pixel format do not match, or the mask operation fails.
+     * This method replaces the underlying Direct2D bitmap. Existing effect inputs still use the previous bitmap.
+     * Call {@link D2DEffect#SetInput D2DEffect.SetInput} again after the last change to update each affected input.
+     * @see {@link D2DBitmap#ApplyMaskNew ApplyMaskNew}
+     * @param {D2DBitmap} mask A mask with matching dimensions and pixel format.
+     * @return {D2DBitmap} The same instance for method chaining.
+     * @chainable
+     * @throws {Error} If either bitmap is detached, the mask is invalid or the operation fails.
      * @sourceFile ../../component/samples/basic/ApplyMask.js
      * @worker
      */
-    this.ApplyMask = function (img) { }; // (void)
+    this.ApplyMask = function (mask) { }; // (D2DBitmap)
 
     /**
-     * Applies a mask and returns a new bitmap, leaving the current bitmap unchanged.
-     * The mask must have the same dimensions and pixel format as the current bitmap.
-     *
-     * @param {D2DBitmap} mask
-     * @return {D2DBitmap}
-     * @throws {Error} If the mask is null or its dimensions or pixel format do not match.
+     * Applies a mask to a copy.
+     * @see {@link D2DBitmap#ApplyMask ApplyMask}
+     * @param {D2DBitmap} mask A mask with matching dimensions and pixel format.
+     * @return {D2DBitmap} A new bitmap. The original stays unchanged.
+     * @throws {Error} If either bitmap is detached, the mask is invalid or the operation fails.
+     * @example
+     * const masked = cover.ApplyMaskNew(mask).StackBlur(4);
      * @worker
      */
-    this.ApplyMaskNew = function (mask) { };
+    this.ApplyMaskNew = function (mask) { }; // (D2DBitmap)
 
     /**
      * Create partial copy of image represented by {@link D2DBitmap D2DBitmap} object
@@ -129,7 +156,7 @@ function D2DBitmap(arg) {
      * const shadow = img.CreateShapeMask(0x80000000);
      * shadow.StackBlur(10);
      * @sourceFile ../../component/samples/basic/CreateShapeMask.js
-     * @see D2DBitmap#ApplyMask
+     * @see {@link D2DBitmap#ApplyMask ApplyMask}
      * @worker
      */
     this.CreateShapeMask = function (colour) { }; // (D2DBitmap) [, colour]
@@ -149,11 +176,11 @@ function D2DBitmap(arg) {
 
     /**
      * Extracts representative colours from the image using K-means clustering in the RGB colour space.<br>
-     * Returns a JSON array in string form so you need to use JSON.parse() on the result.<br>
-     * Each entry contains a colour and its relative frequency in the clustered image.<br>
-     * Uses a different method for calculating colours than {@link D2DBitmap#GetColourScheme GetColourScheme}.<br>
-     * Image is automatically resized during processing for performance reasons so there's no
-     * need to resize before calling the method.
+     * Returns a JSON string. Use <b>JSON.parse</b> to obtain the array.<br>
+     * Each entry's <b>freq</b> is the fraction of sampled pixels assigned to that colour cluster.<br>
+     * Large images are sampled at regular intervals. If only the most frequent clusters are
+     * returned, their frequencies may add up to less than 1.<br>
+     * Uses a different method for calculating colours than {@link D2DBitmap#GetColourScheme GetColourScheme}.
      *
      * @param {number} max_count maximum number of colours to return
      * @return {string} JSON array string. May be "[]" if no colours can be extracted.
@@ -172,7 +199,7 @@ function D2DBitmap(arg) {
 
     /**
      * Extracts representative colours from the image using K-means++ clustering in the Oklab colour space.<br>
-     * Returns a JSON array in string form so you need to use JSON.parse() on the result.<br>
+     * Returns a JSON string. Use <b>JSON.parse</b> to obtain the array.<br>
      * Each entry contains a colour and its relative frequency in the clustered image.<br>
      * K-means++ initialization improves the distribution of the initial cluster centres, while Oklab
      * provides a perceptually more uniform distance metric than RGB.<br>
@@ -237,11 +264,24 @@ function D2DBitmap(arg) {
     this.GetThemeColourSchemeJSON = function (paletteSize) { }; // (string)
 
     /**
-     * <b>IMPORTANT</b>: You MUST call {@link D2DBitmap#ReleaseGraphics ReleaseGraphics} after work on {@link D2DGraphics D2DGraphics} is done!<br>
-     * It is illegal to call any methods of {@link D2DBitmap D2DBitmap} object while working with the obtained {@link D2DGraphics D2DGraphics} object until {@link D2DBitmap#ReleaseGraphics ReleaseGraphics} is called.
+     * Starts a drawing session on this bitmap. Call {@link D2DBitmap#ReleaseGraphics ReleaseGraphics} in a <b>finally</b> block to end it.
+     * Wait until the session ends before calling other methods on this bitmap. Direct2D finishes drawing when you release the graphics object.
+     *
+     * If the bitmap was created without render target support, this method replaces it with a drawable copy.
+     * Existing effect inputs still refer to the original. To show your changes, call {@link D2DEffect#SetInput D2DEffect.SetInput}
+     * again after {@link D2DBitmap#ReleaseGraphics ReleaseGraphics}.
      *
      * @return {D2DGraphics}
      * @throws {Error} If a graphics object cannot be created.
+     * @example
+     * const img = d2d.CreateImage(100, 100);
+     * const gr = img.GetGraphics();
+     * try {
+     *     gr.FillSolidRect(10, 10, 80, 80, 0xffff0000);
+     * } finally {
+     *     img.ReleaseGraphics(gr);
+     * }
+     * img.ResizeIndirect(50, 50).StackBlur(5);
      * @worker
      */
     this.GetGraphics = function () { };
@@ -285,16 +325,33 @@ function D2DBitmap(arg) {
     this.HasTransparency = function () { }; // (boolean)
 
     /**
-     * Inverts the colours in a bitmap, to create a negative image.
-     * i.e. White becomes black, black becomes white, etc.
-     * @return {D2DBitmap}
-     * @throws {Error} If the inverted bitmap cannot be created.
+     * Inverts the colours of a copy.
+     * @see {@link D2DBitmap#InvertColoursIndirect InvertColoursIndirect}
+     * @return {D2DBitmap} A new bitmap. The original stays unchanged.
+     * @throws {Error} If the bitmap is detached or the inversion fails.
      * @worker
      */
     this.InvertColours = function () { }; // (D2DBitmap)
 
     /**
-     * @param {D2DGraphics} gr
+     * Inverts the colours of this bitmap.
+     *
+     * If you used {@link D2DBitmap#GetGraphics GetGraphics}, call {@link D2DBitmap#ReleaseGraphics ReleaseGraphics} before inverting the colours.
+     *
+     * This method replaces the underlying Direct2D bitmap. Existing effect inputs still use the previous bitmap.
+     * Call {@link D2DEffect#SetInput D2DEffect.SetInput} again after the last change to update each affected input.
+     * @see {@link D2DBitmap#InvertColours InvertColours}
+     * @return {D2DBitmap} The same instance for method chaining.
+     * @chainable
+     * @throws {Error} If the bitmap is detached or the inversion fails.
+     * @worker
+     */
+    this.InvertColoursIndirect = function () { }; // (D2DBitmap)
+
+    /**
+     * Ends the drawing session by calling <b>EndDraw</b>. To draw again, request a new graphics object with {@link D2DBitmap#GetGraphics GetGraphics}.
+     *
+     * @param {D2DGraphics} gr The graphics object returned by {@link D2DBitmap#GetGraphics GetGraphics} on this bitmap.
      * @return {number} HRESULT. S_OK (0) on success; E_POINTER or E_INVALIDARG for invalid graphics objects.
      * @throws {Error} If finalizing the Direct2D drawing operation fails, or another exception is raised.
      * @worker
@@ -302,37 +359,64 @@ function D2DBitmap(arg) {
     this.ReleaseGraphics = function (gr) { }; // (HRESULT)
 
     /**
-     * @param {number} w
-     * @param {number} h
+     * Creates a resized copy.
+     * @see {@link D2DBitmap#ResizeIndirect ResizeIndirect}
+     * @param {number} w Width in pixels.
+     * @param {number} h Height in pixels.
      * @param {number=} [mode=0] See {@link module:Flags.InterpolationMode InterpolationMode}
-     * @return {D2DBitmap}
-     * @throws {Error} If the resized bitmap cannot be created.
+     * @return {D2DBitmap} A new bitmap. The original stays unchanged.
+     * @throws {Error} If the bitmap is detached or resizing fails.
      * @worker
      */
     this.Resize = function (w, h, mode) { }; // (D2DBitmap)
 
     /**
-     * Resizes image. Unlike {@link D2DBitmap#Resize Resize} changes the current object
-     * @param {number} w
-     * @param {number} h
+     * Resizes this bitmap. Uses the Direct2D Scale effect.
+     *
+     * If you used {@link D2DBitmap#GetGraphics GetGraphics}, call {@link D2DBitmap#ReleaseGraphics ReleaseGraphics} before resizing the bitmap.
+     *
+     * This method replaces the underlying Direct2D bitmap. Existing effect inputs still use the previous bitmap.
+     * Call {@link D2DEffect#SetInput D2DEffect.SetInput} again after the last change to update each affected input.
+     * @see {@link D2DBitmap#Resize Resize}
+     * @param {number} w Width in pixels.
+     * @param {number} h Height in pixels.
      * @param {number=} [mode=0] See {@link module:Flags.InterpolationMode InterpolationMode}
      * @param {number=} [sharpness=0.0]
-     * @param {number=} [border_hard=false]
+     * @param {boolean=} [border_hard=false]
      * @param {number=} [cx=0] Scale center point x
      * @param {number=} [cy=0] Scale center point y
-     * @throws {Error} If resizing fails.
+     * @return {D2DBitmap} The same instance for method chaining.
+     * @chainable
+     * @throws {Error} If the bitmap is detached or resizing fails.
      * @worker
      */
-    this.ResizeIndirect = function (w, h, mode) { }; // (void)
+    this.ResizeIndirect = function (w, h, mode, sharpness, border_hard, cx, cy) { }; // (D2DBitmap)
 
     /**
-     * Changes will be saved in the current bitmap.
+     * Rotates or flips this bitmap.
      *
+     * If you used {@link D2DBitmap#GetGraphics GetGraphics}, call {@link D2DBitmap#ReleaseGraphics ReleaseGraphics} before rotating or flipping the bitmap.
+     *
+     * This method replaces the underlying Direct2D bitmap. Existing effect inputs still use the previous bitmap.
+     * Call {@link D2DEffect#SetInput D2DEffect.SetInput} again after the last change to update each affected input.
+     * @see {@link D2DBitmap#RotateFlipNew RotateFlipNew}
      * @param {number} mode See {@link module:Flags.RotateFlipType RotateFlipType}
-     * @throws {Error} If the rotation or flip operation fails.
+     * @return {D2DBitmap} The same instance for method chaining.
+     * @chainable
+     * @throws {Error} If the bitmap is detached or the rotation or flip fails.
      * @worker
      */
-    this.RotateFlip = function (mode) { }; // (void)
+    this.RotateFlip = function (mode) { }; // (D2DBitmap)
+
+    /**
+     * Rotates or flips a copy.
+     * @see {@link D2DBitmap#RotateFlip RotateFlip}
+     * @param {number} mode See {@link module:Flags.RotateFlipType RotateFlipType}
+     * @return {D2DBitmap} A new bitmap. The original stays unchanged.
+     * @throws {Error} If the bitmap is detached or the rotation or flip fails.
+     * @worker
+     */
+    this.RotateFlipNew = function (mode) { }; // (D2DBitmap)
 
     /**
      * Saves the bitmap to an image file.
@@ -359,20 +443,33 @@ function D2DBitmap(arg) {
     this.SaveAs = function (path, format) { }; // (boolean) [, format]
 
     /**
-     * Changes will be saved in the current bitmap.
-     * A native blur failure may leave the bitmap unchanged without throwing.
+     * Blurs this bitmap.
      *
+     * If you used {@link D2DBitmap#GetGraphics GetGraphics}, call {@link D2DBitmap#ReleaseGraphics ReleaseGraphics} before blurring the bitmap.
+     *
+     * This method replaces the underlying Direct2D bitmap. Existing effect inputs still use the previous bitmap.
+     * Call {@link D2DEffect#SetInput D2DEffect.SetInput} again after the last change to update each affected input.
+     * @see {@link D2DBitmap#StackBlurNew StackBlurNew}
      * @param {number} radius Valid values 2-254.
-     *
-     * @throws {Error} If the bitmap is detached or another exception is raised. Not every native blur failure is reported as an exception.
-     * @example <caption>Blur image</caption>
-     * // `samples/basic/StackBlur (image).js`
-     *
+     * @return {D2DBitmap} The same instance for method chaining.
+     * @chainable
+     * @throws {Error} If the bitmap is detached or the blur operation fails.
      * @example <caption>Blur text</caption>
      * // `samples/basic/StackBlur (text).js`
      * @worker
      */
-    this.StackBlur = function (radius) { }; // (void)
+    this.StackBlur = function (radius) { }; // (D2DBitmap)
+
+    /**
+     * Blurs a copy.
+     * @see {@link D2DBitmap#StackBlur StackBlur}
+     * @param {number} radius Valid values 2-254.
+     * @return {D2DBitmap} A new bitmap. The original stays unchanged.
+     * @throws {Error} If the bitmap is detached or the blur operation fails.
+     * @sourceFile ../../component/samples/basic/StackBlur (image).js
+     * @worker
+     */
+    this.StackBlurNew = function (radius) { }; // (D2DBitmap)
 }
 
 /**
@@ -605,26 +702,37 @@ function D2DEffect(CLSID) {
     this.InputCount = // (number) (read, write)
 
     /**
+     * Connects the current Direct2D bitmap to this effect input.
+     * If a method replaces the underlying bitmap, the effect keeps using the previous one even though the JavaScript object is the same.
+     *
+     * Call {@link D2DEffect#SetInput SetInput} again with the same <b>index</b> and <b>bitmap</b> after the last change.
+     * This applies to {@link D2DBitmap#ResizeIndirect D2DBitmap.ResizeIndirect}, {@link D2DBitmap#ApplyAlphaIndirect D2DBitmap.ApplyAlphaIndirect},
+     * {@link D2DBitmap#InvertColoursIndirect D2DBitmap.InvertColoursIndirect}, {@link D2DBitmap#ApplyMask D2DBitmap.ApplyMask},
+     * {@link D2DBitmap#RotateFlip D2DBitmap.RotateFlip} and {@link D2DBitmap#StackBlur D2DBitmap.StackBlur}.
+     * {@link D2DBitmap#GetGraphics D2DBitmap.GetGraphics} can also replace the bitmap. In that case, reconnect it after {@link D2DBitmap#ReleaseGraphics D2DBitmap.ReleaseGraphics}.
+     *
      * @param {number} index Index of effect input
      * @param {D2DBitmap} bitmap Input image
      * @param {boolean} [invalidate=true] Whether to invalidate the graph at the location of the effect input
-    * @example
-    * window.DrawMode = 1;
-    * 
-    * include(`${fb.ComponentPath}\\docs\\Effects.js`);
-    * 
-    * const img = d2d.Image(`${fb.ComponentPath}\\samples\\d2d\\images\\Flowers.jpg`);
-    * 
-    * const effect = d2d.Effect(Effects.Sepia.ID);
-    * effect.SetInput(0, img);
-    * effect.SetValue(Effects.Sepia.Intensity, 0.5);
-    * 
-    * function on_paint(dgr) {	
-    *     dgr.DrawEffect(effect, 10, 10, 0, 0, img.Width, img.Height);
-    * }
+     * @return {D2DEffect} The same instance for method chaining.
+     * @example
+     * window.DrawMode = 1;
+     *
+     * include(`${fb.ComponentPath}\\docs\\Effects.js`);
+     *
+     * const img = d2d.Image(`${fb.ComponentPath}\\samples\\d2d\\images\\Flowers.jpg`);
+     *
+     * const effect = d2d.Effect(Effects.Sepia.ID)
+     *     .SetInput(0, img)
+     *     .SetValue(Effects.Sepia.Intensity, 0.5);
+     *
+     * function on_paint(dgr) {
+     *     dgr.DrawEffect(effect, 10, 10, 0, 0, img.Width, img.Height);
+     * }
      * @worker
-    */
-    this.SetInput = function (index, bitmap, invalidate) { }; // (void)
+     * @chainable
+     */
+    this.SetInput = function (index, bitmap, invalidate) { }; // (D2DEffect)
 
     /**
      * Returns the bitmap currently connected to the specified input, or null when the input does not contain a bitmap.
@@ -639,31 +747,55 @@ function D2DEffect(CLSID) {
      * @param {number} index Index of effect input
      * @param {D2DEffect} effect Input effect
      * @param {boolean} [invalidate=true] Whether to invalidate the graph at the location of the effect input
+     * @return {D2DEffect} The same instance for method chaining.
      * @example
      * window.DrawMode = 1;
-     * 
+     *
      * include(`${fb.ComponentPath}\\docs\\Effects.js`);
-     * 
+     *
      * const img = d2d.Image(`${fb.ComponentPath}\\samples\\d2d\\images\\Flowers.jpg`);
-     * 
-     * const sepia = d2d.Effect(Effects.Sepia.ID);
-     * sepia.SetInput(0, img);
-     * sepia.SetValue(Effects.Sepia.Intensity, 0.5);
      *
-     * const contrast = d2d.Effect(Effects.Contrast.ID);
-     * contrast.SetInputEffect(0, sepia);
-     * contrast.SetValue(Effects.Contrast.Contrast, 1.0);
+     * const sepia = d2d.Effect(Effects.Sepia.ID)
+     *     .SetInput(0, img)
+     *     .SetValue(Effects.Sepia.Intensity, 0.5);
      *
-     * const scale = d2d.Effect(Effects.Scale.ID);
-     * scale.SetInputEffect(0, contrast);
-     * scale.SetValue(Effects.Scale.Scale, [0.7, 0.7]);
-     * 
-     * function on_paint(dgr) {	
+     * const contrast = d2d.Effect(Effects.Contrast.ID)
+     *     .SetInputEffect(0, sepia)
+     *     .SetValue(Effects.Contrast.Contrast, 1.0);
+     *
+     * const scale = d2d.Effect(Effects.Scale.ID)
+     *     .SetInputEffect(0, contrast)
+     *     .SetValue(Effects.Scale.Scale, new Float32Array([0.7, 0.7]));
+     *
+     * function on_paint(dgr) {
      *     dgr.DrawEffect(scale, 10, 10, 0, 0, img.Width, img.Height);
      * }
      * @worker
+     * @chainable
      */
-    this.SetInputEffect = function (index, effect, invalidate) { }; // (void)
+    this.SetInputEffect = function (index, effect, invalidate) { }; // (D2DEffect)
+
+    /**
+     * Renders the current effect graph into a new bitmap without changing any input connections.
+     * The bitmap starts at (0, 0) in effect coordinates. The output is clipped to the bitmap
+     * without scaling, and uncovered pixels remain transparent.
+     * Use {@link D2DGraphics#DrawEffect DrawEffect} to draw directly onto an existing surface.
+     * @param {number} w Output width in pixels.
+     * @param {number} h Output height in pixels.
+     * @return {D2DBitmap} An independent snapshot of the rendered graph.
+     * @throws {Error} If Direct2D cannot create the bitmap or render the effect.
+     * @example
+     * window.DrawMode = 1;
+     * include(`${fb.ComponentPath}\\docs\\Effects.js`);
+     *
+     * const img = d2d.Image(`${fb.ComponentPath}\\samples\\d2d\\images\\Flowers.jpg`);
+     * const blur = d2d.Effect(Effects.GaussianBlur.ID)
+     *     .SetInput(0, img)
+     *     .SetValue(Effects.GaussianBlur.StandardDeviation, 3);
+     * const result = blur.Render(img.Width, img.Height);
+     * @worker
+     */
+    this.Render = function (w, h) { }; // (D2DBitmap)
 
     /**
      * @param {number} index Index of effect property. See {@link module:Effects Effects}
@@ -676,17 +808,21 @@ function D2DEffect(CLSID) {
      * Sets the corresponding property by index.
      * @param {number} index Index of input property. See {@link module:Effects Effects}
      * @param {Object} value Property value of corresponding type. See {@link module:Effects.D2DEffectPropertyType D2DEffectPropertyType}
+     * @return {D2DEffect} The same instance for method chaining.
      * @worker
+     * @chainable
      */
-    this.SetValue = function (index, value) { };
+    this.SetValue = function (index, value) { }; // (D2DEffect)
 
     /**
      * Sets the corresponding property by name.
-     * @param {string} name Index of input property. See {@link module:Effects Effects}
+     * @param {string} name Name of the effect property. See {@link module:Effects Effects}
      * @param {Object} value Property value of corresponding type. See {@link module:Effects.D2DEffectPropertyType D2DEffectPropertyType}
+     * @return {D2DEffect} The same instance for method chaining.
      * @worker
+     * @chainable
      */
-    this.SetValueByName = function (name, value) { };
+    this.SetValueByName = function (name, value) { }; // (D2DEffect)
 
     /**
      * Gets effect property value by index.
@@ -741,9 +877,11 @@ function D2DBrush(arg) {
      *
      * @param {number} dx
      * @param {number} dy
+     * @return {D2DBrush} The same instance for method chaining.
      * @worker
+     * @chainable
      */
-    this.Translate = function(dx, dy) {}
+    this.Translate = function (dx, dy) { }; // (D2DBrush)
 
     /**
      * Applies rotation matrix to the current {@link D2DBrush D2DBrush} matrix.<br>
@@ -752,9 +890,11 @@ function D2DBrush(arg) {
      * @param {float} angle Angle of rotation in degrees
      * @param {number=} [cx=0] Rotation center point x coord
      * @param {number=} [cy=0] Rotation center point y coord
+     * @return {D2DBrush} The same instance for method chaining.
      * @worker
+     * @chainable
      */
-    this.Rotate = function(angle, cx, cy) {}
+    this.Rotate = function (angle, cx, cy) { }; // (D2DBrush)
 
     /**
      * Applies scale matrix to the current {@link D2DBrush D2DBrush} matrix.<br>
@@ -764,9 +904,11 @@ function D2DBrush(arg) {
      * @param {float=} [sy=0] The y-axis scale factor. If zero sx will be used as sy
      * @param {number=} [cx=0] Scale center point x coord
      * @param {number=} [cy=0] Scale center point y coord
+     * @return {D2DBrush} The same instance for method chaining.
      * @worker
+     * @chainable
      */
-    this.Scale = function(sz, sy, cx, cy) {}
+    this.Scale = function (sx, sy, cx, cy) { }; // (D2DBrush)
     
     /**
      * Applies skew matrix to the current {@link D2DBrush D2DBrush} matrix.<br>
@@ -776,21 +918,28 @@ function D2DBrush(arg) {
      * @param {float} angleY The y-axis skew angle, which is measured in degrees clockwise from the x-axis.
      * @param {number=} [cx=0] Skew center point x coord
      * @param {number=} [cy=0] Skew center point y coord
+     * @return {D2DBrush} The same instance for method chaining.
      * @worker
+     * @chainable
      */
-    this.Skew = function(angleX, angleY, cx, cy) {}
+    this.Skew = function (angleX, angleY, cx, cy) { }; // (D2DBrush)
 
     /**
      * Saves current {@link D2DBrush D2DBrush} matrix in internal stack. To restore the matrix use {@link D2DBrush#PopTransform PopTransform}.
+     * @return {D2DBrush} The same instance for method chaining.
      * @worker
+     * @chainable
      */
-    this.PushTransform = function() {}
+    this.PushTransform = function () { }; // (D2DBrush)
 
     /**
      * Restores {@link D2DBrush D2DBrush} matrix from internal stack pushed previously by {@link D2DBrush#PushTransform PushTransform}.
+     * If the stack is empty, the current transform stays unchanged.
+     * @return {D2DBrush} The same instance for method chaining.
      * @worker
+     * @chainable
      */
-    this.PopTransform = function() {}
+    this.PopTransform = function () { }; // (D2DBrush)
 
     /**
      * Gets {@link D2DBrush D2DBrush} current transformation matrix of 3x2 size (Float32Array(6))<br>
@@ -806,27 +955,31 @@ function D2DBrush(arg) {
      * Replaces the current {@link D2DBrush D2DBrush} matrix with specified transformation matrix of 3x2 size.<br>
      * Matrix3x2 helper class from the component/docs/Matrix.js will be useful
      * @param {Float32Array} matrix Array that presents 3x2 matrix for transformation (length = 6)
-     * 
+     * @return {D2DBrush} The same instance for method chaining.
      * @sourceFile ../../component/docs/Matrix.js
      * @worker
+     * @chainable
      */
-    this.SetTransform = function(matrix) {}
+    this.SetTransform = function (matrix) { }; // (D2DBrush)
 
     /**
      * Resets current {@link D2DBrush D2DBrush} matrix to original identity matrix.
+     * @return {D2DBrush} The same instance for method chaining.
      * @worker
+     * @chainable
      */
-    this.ResetTransform = function () {}
+    this.ResetTransform = function () { }; // (D2DBrush)
 
     /**
      * Applies specified transformation matrix of 3x2 size to the current {@link D2DBrush D2DBrush} matrix.<br>
      * Matrix3x2 helper class from the component/docs/Matrix.js will be useful
      * @param {Float32Array} matrix Array that presents 3x2 matrix for transformation (length = 6)
-     * 
+     * @return {D2DBrush} The same instance for method chaining.
      * @sourceFile ../../component/docs/Matrix.js
      * @worker
+     * @chainable
      */
-    this.ApplyTransform = function(matrix) {}    
+    this.ApplyTransform = function (matrix) { }; // (D2DBrush)
 }
 
 /**

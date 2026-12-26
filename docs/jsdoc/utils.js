@@ -57,7 +57,7 @@ let utils = {
      * Component uses semantic versioning (see {@link https://semver.org}).
      *
      * @type {string}
-     *
+     * @readonly
      * @example
      * function is_compatible(requiredVersionStr) {
      *     let requiredVersion = requiredVersionStr.split('.');
@@ -86,9 +86,9 @@ let utils = {
     /**
      * Allowing scripts to detect whether the high-resolution timer backend is actually active and adapt scheduling/yield strategies accordingly.
      * 
-     * The value is derived from the <b>Advanced Preferences в†’ Performance в†’ Use high-resolution timers</b> setting, but reports the effective runtime state, not merely the checkbox: it returns true only when the option is enabled and the current Windows version actually supports high-resolution waitable timers; otherwise it returns false.
-     *
+     * The value is derived from the <b>Advanced Preferences → Performance → Use high-resolution timers</b> setting, but reports the effective runtime state, not merely the checkbox: it returns true only when the option is enabled and the current Windows version actually supports high-resolution waitable timers; otherwise it returns false.
      * @type {boolean}
+     * @readonly
      * @worker
      */
     HighResolutionTimersEnabled: undefined, // (bool) (read)
@@ -303,7 +303,6 @@ let utils = {
      * When making a POST request, you should set a Content-Type header. Valid values could be application/json or application/x-www-form-urlencoded.
      * 
      * @throws {Error} If called from a panel before foobar2000 is fully initialized.
-     * @sourceFile ../../component/samples/complete/js/thumbs.js
      * @sourceFile ../../component/samples/complete/js/list.js
      * 
      * @example
@@ -674,7 +673,7 @@ let utils = {
     GetSysColour: function (index) { }, // (uint)
 
     /**
-     * @param {number} index {@link https://docs.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-getsyscolor}
+     * @param {number} index {@link https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-getsystemmetrics}
      * @return {number} 0 if failed
      * @worker
      */
@@ -1196,12 +1195,16 @@ let utils = {
     RenamePath: function(from, to) { },
 
     /**
-     * Uses the same modern unicode replacements as the foobar2000 converter/file operations.
-     * 
-     * @param {string} str
-     * @param {boolean} [strip_trailing_periods=false] Set to true if str is a folder name.
-     * @return {boolean}
+     * Replaces illegal characters in a single file or folder name using the same Unicode substitutions as the foobar2000 Converter and File Operations.<br>
+     * The method replaces path separators like any other illegal character. It does not resolve <b>.</b> or <b>..</b> as path components.
+     *
+     * @param {string} str The entire input is treated as one name.
+     * @param {boolean} [strip_trailing_periods=false] If true, removes all consecutive periods from the end of the result after character replacement.
+     * @return {string} The resulting name, which may be empty.
      * @worker
+     * @example
+     * console.log(utils.ReplaceIllegalChars('folder...', true)); // folder
+     * console.log(utils.ReplaceIllegalChars('folder.\\', true)); // folder.⧵
      */
     ReplaceIllegalChars(str, strip_trailing_periods) { },
     

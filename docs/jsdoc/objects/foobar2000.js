@@ -262,10 +262,16 @@ class FbFileInfo {
 }
 
 /**
- * Handle list elements can be accessed with array accessor, e.g. handle_list[i]
+ * Access tracks by index, starting at zero. Methods that add, remove or reorder tracks
+ * and the three set operations return the same list for method chaining.
+ * Use {@link FbMetadbHandleList#Clone Clone} first to keep the original list unchanged.
  *
  * @constructor
  * @param {FbMetadbHandleList | FbMetadbHandle | Array<FbMetadbHandle> | null | undefined} [arg]
+ * @example
+ * const tracks = fb.GetLibraryItems();
+ * const byPath = tracks.Clone().OrderByPath().Reverse();
+ * // byPath is the reordered copy. tracks retains its original order.
  * @worker
  * @cloneable
  */
@@ -283,24 +289,27 @@ function FbMetadbHandleList(arg) {
 
     /**
      * @param {FbMetadbHandle} handle
-     * @return {number}
+     * @return {FbMetadbHandleList} The same instance for method chaining.
      *
      * @example
      * handle_list.Add(fb.GetNowPlaying());
      * @worker
+     * @chainable
      */
-    this.Add = function (handle) { }; // (uint)
+    this.Add = function (handle) { }; // (FbMetadbHandleList)
 
     /**
      * Appends the items from the supplied list. The list may be appended to itself; the original items are appended once.
      *
      * @param {FbMetadbHandleList} handle_list
+     * @return {FbMetadbHandleList} The same instance for method chaining.
      *
      * @example
      * handle_list.AddRange(fb.GetLibraryItems());
      * @worker
+     * @chainable
      */
-    this.AddRange = function (handle_list) { }; // (void)
+    this.AddRange = function (handle_list) { }; // (FbMetadbHandleList)
 
     /**
      * Embeds covers of the specified type, loaded from the specified file, into media files<br>
@@ -386,7 +395,7 @@ function FbMetadbHandleList(arg) {
     this.CalcTotalSize = function () { }; // (LONGLONG)
 
     /**
-     * @return {FbMetadbHandleList}
+     * @return {FbMetadbHandleList} A new list containing the same handles in the same order.
      *
      * @example
      * let handle_list2 = handle_list.Clone();
@@ -453,77 +462,72 @@ function FbMetadbHandleList(arg) {
     /**
      * @param {number} index
      * @param {FbMetadbHandle} handle
+     * @return {FbMetadbHandleList} The same instance for method chaining.
      *
      * @example
      * // This inserts at the end of the handle list.
      * handle_list.Insert(handle_list.Count, fb.GetNowPlaying());
      * @worker
+     * @chainable
      */
-    this.Insert = function (index, handle) { }; // (void)
+    this.Insert = function (index, handle) { }; // (FbMetadbHandleList)
 
     /**
      * Inserts the items from the supplied list. Self-insertion is supported: the source items are taken from the list before insertion.
      *
      * @param {number} index
      * @param {FbMetadbHandleList} handle_list
+     * @return {FbMetadbHandleList} The same instance for method chaining.
      * @worker
+     * @chainable
      */
-    this.InsertRange = function (index, handle_list) { }; // (void)
+    this.InsertRange = function (index, handle_list) { }; // (FbMetadbHandleList)
 
     /**
-     * Both the current list and the argument must be sorted with {@link FbMetadbHandleList#Sort Sort} before calling this method. An unsorted input causes a JavaScript exception; the current list is left unchanged.
+     * Both the current list and the argument must be sorted with {@link FbMetadbHandleList#Sort Sort} before calling this method. An unsorted input causes a JavaScript exception and leaves the current list unchanged.
      *
      * @param {FbMetadbHandleList} handle_list Sorted handle list.
+     * @return {FbMetadbHandleList} The same instance for method chaining.
      *
      * @example
-     * let one = plman.GetPlaylistItems(0);
-     * one.Sort();
-     *
-     * let two = plman.GetPlaylistItems(1);
-     * two.Sort();
-     *
-     * one.MakeDifference(two);
+     * const two = plman.GetPlaylistItems(1).Sort();
+     * const one = plman.GetPlaylistItems(0).Sort().MakeDifference(two);
      * // "one" now only contains handles that were unique to "one".
      * // Anything that also existed in "two" will have been removed.
      * @worker
+     * @chainable
      */
-    this.MakeDifference = function (handle_list) { }; // (void)
+    this.MakeDifference = function (handle_list) { }; // (FbMetadbHandleList)
 
     /**
-     * Both the current list and the argument must be sorted with {@link FbMetadbHandleList#Sort Sort} before calling this method. An unsorted input causes a JavaScript exception; the current list is left unchanged.
+     * Both the current list and the argument must be sorted with {@link FbMetadbHandleList#Sort Sort} before calling this method. An unsorted input causes a JavaScript exception and leaves the current list unchanged.
      *
      * @param {FbMetadbHandleList} handle_list Sorted handle list.
+     * @return {FbMetadbHandleList} The same instance for method chaining.
      *
      * @example
-     * let one = plman.GetPlaylistItems(0);
-     * one.Sort();
-     *
-     * let two = plman.GetPlaylistItems(1);
-     * two.Sort();
-     *
-     * one.MakeIntersection(two);
+     * const two = plman.GetPlaylistItems(1).Sort();
+     * const one = plman.GetPlaylistItems(0).Sort().MakeIntersection(two);
      * // "one" now only contains handles that were in BOTH "one" AND "two"
      * @worker
+     * @chainable
      */
-    this.MakeIntersection = function (handle_list) { }; // (void)
+    this.MakeIntersection = function (handle_list) { }; // (FbMetadbHandleList)
 
     /**
-     * Both the current list and the argument must be sorted with {@link FbMetadbHandleList#Sort Sort} before calling this method. An unsorted input causes a JavaScript exception; the current list is left unchanged.
+     * Both the current list and the argument must be sorted with {@link FbMetadbHandleList#Sort Sort} before calling this method. An unsorted input causes a JavaScript exception and leaves the current list unchanged.
      *
      * @param {FbMetadbHandleList} handle_list Sorted handle list.
+     * @return {FbMetadbHandleList} The same instance for method chaining.
      *
      * @example
-     * let one = plman.GetPlaylistItems(0);
-     * one.Sort();
-     *
-     * let two = plman.GetPlaylistItems(1);
-     * two.Sort();
-     *
-     * one.MakeUnion(two);
+     * const two = plman.GetPlaylistItems(1).Sort();
+     * const one = plman.GetPlaylistItems(0).Sort().MakeUnion(two);
      * // "one" now contains all handles from "one" AND "two" with any duplicates removed
      * @worker
+     * @chainable
      */
-    this.MakeUnion = function (handle_list) { }; // (void)
+    this.MakeUnion = function (handle_list) { }; // (FbMetadbHandleList)
 
     /**
      * @param {boolean} minimise
@@ -538,31 +542,37 @@ function FbMetadbHandleList(arg) {
     /**
      * @param {FbTitleFormat} tfo An instance of {@link FbTitleFormat FbTitleFormat}.
      * @param {number} direction > 0 - ascending.
+     * @return {FbMetadbHandleList} The same instance for method chaining.
      *
      * @example
      * let handle_list = fb.GetLibraryItems();
      * let tfo = fb.TitleFormat("%album artist%|%date%|%album%|%discnumber%|%tracknumber%");
      * handle_list.OrderByFormat(tfo, 1);
      * @worker
+     * @chainable
      */
-    this.OrderByFormat = function (tfo, direction) { }; // (void)
+    this.OrderByFormat = function (tfo, direction) { }; // (FbMetadbHandleList)
 
     /**
-     * Note: this method should only be used on a handle list containing items that are monitored as part of the Media Library.
+     * Sorts tracks by path. Use this method for tracks monitored by the Media Library.
      *
      * @method
+     * @return {FbMetadbHandleList} The same instance for method chaining.
      * @worker
+     * @chainable
      */
-    this.OrderByPath = function () { }; // (void)
+    this.OrderByPath = function () { }; // (FbMetadbHandleList)
 
     /**
      * Sorts the list in place by Media Library-relative paths, preserving all handles and their multiplicities.
      *
      * @method
+     * @return {FbMetadbHandleList} The same instance for method chaining.
      * @worker
      * @mainthread
+     * @chainable
      */
-    this.OrderByRelativePath = function () { }; // (void)
+    this.OrderByRelativePath = function () { }; // (FbMetadbHandleList)
 
     /**
      * @method
@@ -573,15 +583,19 @@ function FbMetadbHandleList(arg) {
 
     /**
      * @param {FbMetadbHandle} handle
+     * @return {FbMetadbHandleList} The same instance for method chaining.
      * @worker
+     * @chainable
      */
-    this.Remove = function (handle) { }; // (void)
+    this.Remove = function (handle) { }; // (FbMetadbHandleList)
 
     /**
      * @method
+     * @return {FbMetadbHandleList} The same instance for method chaining.
      * @worker
+     * @chainable
      */
-    this.RemoveAll = function () { }; // (void)
+    this.RemoveAll = function () { }; // (FbMetadbHandleList)
 
     /**
      * Note: a progress dialog will be shown for larger file selections.
@@ -603,36 +617,44 @@ function FbMetadbHandleList(arg) {
 
     /**
      * @param {number} idx
+     * @return {FbMetadbHandleList} The same instance for method chaining.
      *
      * @example
      * handle_list.RemoveById(0);
      * @worker
+     * @chainable
      */
-    this.RemoveById = function (idx) { }; // (void)
+    this.RemoveById = function (idx) { }; // (FbMetadbHandleList)
 
     /**
      * Removes up to num items starting at the zero-based index from. If from is outside the list or num is zero, nothing is removed. If num exceeds the remaining item count, the range is truncated at the end of the list.
      *
      * @param {number} from
      * @param {number} num
+     * @return {FbMetadbHandleList} The same instance for method chaining.
      *
      * @example
      * handle_list.RemoveRange(10, 20);
      * @worker
+     * @chainable
      */
-    this.RemoveRange = function (from, num) { }; // (void)
+    this.RemoveRange = function (from, num) { }; // (FbMetadbHandleList)
 
     /**
      * Reverses the order of the items in the handle list.
+     * @return {FbMetadbHandleList} The same instance for method chaining.
      * @worker
+     * @chainable
      */
-    this.Reverse = function() { },
+    this.Reverse = function () { }; // (FbMetadbHandleList)
 
     /**
      * Randomly shuffles the items in the handle list.
+     * @return {FbMetadbHandleList} The same instance for method chaining.
      * @worker
+     * @chainable
      */
-    this.Shuffle = function() { },
+    this.Shuffle = function () { }; // (FbMetadbHandleList)
 
     /**
      * Saves the handle list as a playlist. The output format is selected by foobar2000 from the filename extension.
@@ -646,12 +668,14 @@ function FbMetadbHandleList(arg) {
     this.SaveAs = function (path) { }; // (void)
 
     /**
-     * Remove duplicates and optimise for other handle list operations
+     * Sorts the list by handle and removes duplicates. Use this order for set operations and {@link FbMetadbHandleList#BSearch BSearch}.
      *
      * @method
+     * @return {FbMetadbHandleList} The same instance for method chaining.
      * @worker
+     * @chainable
      */
-    this.Sort = function () { }; // (void)
+    this.Sort = function () { }; // (FbMetadbHandleList)
 
     /**
      * Updated metadb tags with new values.
@@ -869,8 +893,8 @@ function FbProfiler(name) {
  */
 function FbTitleFormat(expression) {
     /**
-     * Always use Eval when you want dynamic info such as %playback_time%, %bitrate% etc.<br>
-     * {@link FbTitleFormat#EvalWithMetadb EvalWithMetadb}(fb.GetNowplaying()) will not give the results you want.
+     * Use {@link FbTitleFormat#Eval Eval} for dynamic fields such as <b>%playback_time%</b> and <b>%bitrate%</b>.<br>
+     * Passing the handle from {@link fb.GetNowPlaying} to {@link FbTitleFormat#EvalWithMetadb EvalWithMetadb} does not provide the same playback information.
      *
      * @param {boolean=} [force=false] If true, you can process text that doesn't contain
      *     title formatting even when foobar2000 isn't playing. When playing, you

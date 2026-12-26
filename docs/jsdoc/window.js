@@ -35,7 +35,7 @@ let window = {
      * let ww = 0;
      * let wh = 0;
      * 
-     * const alphabet = 'г‚ўг‚Ўг‚«г‚µг‚їгѓЉгѓЏгѓћгѓ¤гѓЈгѓ©гѓЇг‚¬г‚¶гѓЂгѓђгѓ‘г‚¤г‚Јг‚­г‚·гѓЃгѓ‹гѓ’гѓџгѓЄгѓ°г‚®г‚ёгѓ‚гѓ“гѓ”г‚¦г‚Ґг‚Їг‚№гѓ„гѓЊгѓ•гѓ гѓ¦гѓҐгѓ«г‚°г‚єгѓ–гѓ…гѓ—г‚Ёг‚§г‚±г‚»гѓ†гѓЌгѓ�гѓЎгѓ¬гѓ±г‚Іг‚јгѓ‡гѓ™гѓљг‚Єг‚©г‚іг‚Ѕгѓ€гѓЋгѓ›гѓўгѓЁгѓ§гѓ­гѓІг‚ґг‚ѕгѓ‰гѓњгѓќгѓґгѓѓгѓіABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789@#$%&*';
+     * const alphabet = 'アァカサタナハマヤャラワガザダバパイィキシチニヒミリヰギジヂビピウゥクスツヌフムユュルグズブヅプエェケセテネヘメレヱゲゼデベペオォコソトノホモヨョロヲゴゾドボポヴッンABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789@#$%&*';
      * const fontSize = 16;
      * const font = gdi.Font("Consolas", fontSize, 1);
      * const drops = [];
@@ -72,6 +72,39 @@ let window = {
     EraseOnRepaint: true, // (read, write)
 
     /**
+     * Fills newly exposed panel areas while the drawing buffers resize, after the first paint.
+     * Growing either dimension is enough, even if the other shrinks. The existing content stays in place
+     * until the next frame. Both Direct2D and GDI use the RGB channels of the ARGB value and ignore alpha.<br>
+     * The default is <b>null</b> on each script load. Assign <b>null</b> to disable the fill. Setting the property
+     * does not request a repaint and is independent of {@link window.EraseOnRepaint EraseOnRepaint}.
+     *
+     * @type {?number}
+     * @sourceFile ../../component/samples/basic/Paint Rectangles.js
+     * @example
+     * window.ResizeBackgroundColor = 0xff101825;
+     */
+    ResizeBackgroundColor: null, // (read, write)
+
+    /**
+     * Set to <b>true</b> to receive the update rectangles as the sixth argument of
+     * {@link module:Callbacks.on_paint on_paint}. The default is <b>false</b> for each script load.
+     * Changes apply to the next paint and do not request a repaint.<br>
+     * When enabled, use the rectangles to skip unaffected content and restrict background fills
+     * to the areas being updated. Direct2D clips script drawing to the bounding rectangle,
+     * so a full-panel fill can overwrite pixels between separate updates.
+     *
+     * @type {boolean}
+     * @example
+     * window.UseUpdateRegion = true;
+     *
+     * function on_paint(gr, x, y, width, height, rects) {
+     *     for (const r of rects)
+     *         gr.FillSolidRect(r.x, r.y, r.width, r.height, 0xff182430);
+     * }
+     */
+    UseUpdateRegion: false, // (read, write)
+
+    /**
      * Current graphics rendering mode.<br>
      * 0 (default) - GDI+<br>
      * 1 - Direct2D<br>
@@ -102,6 +135,25 @@ let window = {
      * @readonly
      */
     InstanceType: undefined, // (uint)
+
+    /**
+     * <b>true</b> when the foobar2000 interface hosting the panel uses dark mode,
+     * <b>false</b> when it uses light mode. This reflects the dark mode setting
+     * of Default UI or Columns UI, regardless of the panel's background colour.
+     *
+     * If you cache colours, read this property again in
+     * {@link module:Callbacks.on_colours_changed on_colours_changed} to update your palette.
+     *
+     * @type {boolean}
+     * @readonly
+     * @sourceFile ../../component/samples/basic/Network.js
+     * @example
+     * function on_paint(gr) {
+     *     const background = window.IsDark ? 0xff181b20 : 0xffeff1f4;
+     *     gr.FillSolidRect(0, 0, window.Width, window.Height, background);
+     * }
+     */
+    IsDark: undefined, // (boolean) (read)
 
     /**
      * Indicates whether this JSplitter panel is hosted as a toolbar item in Columns UI.<br>
@@ -395,16 +447,16 @@ let window = {
      * <div class="table-wrap"><table>
      * <thead><tr><th>Client</th><th>Client GUID</th></tr></thead>
      * <tbody>
-     * <tr><td>NG Playlist</td><td><code>{C882D3AC-C014-44DF-9C7E-2DADF37645A0}</code></td></tr>
-     * <tr><td>Columns Playlist</td><td><code>{0CF29D60-1262-4F55-A6E1-BC4AE6579D19}</code></td></tr>
-     * <tr><td>Item Details</td><td><code>{4E20CEED-42F6-4743-8EB3-610454457E19}</code></td></tr>
-     * <tr><td>Album List</td><td><code>{DA66E8F3-D210-4AD2-89D4-9B2CC58D0235}</code></td></tr>
-     * <tr><td>Filter Panel</td><td><code>{4D6774AF-C292-44AC-8A8F-3B0855DCBDF4}</code></td></tr>
-     * <tr><td>Biography View</td><td><code>{1CE33A5C-1D79-48F7-82EF-089EC49A9CA3}</code></td></tr>
-     * <tr><td>Artwork View</td><td><code>{E32DCBA9-A2BF-4901-AB43-228628071410}</code></td></tr>
-     * <tr><td>Playlist Switcher</td><td><code>{EB38A997-3B5F-4126-8746-262AA9C1F94B}</code></td></tr>
-     * <tr><td>Item Properties</td><td><code>{862F8A37-16E0-4A74-B27E-2B73DB567D0F}</code></td></tr>
-     * <tr><td>JSplitter</td><td><code>{E1F81EB4-63D0-4ADE-99C2-E653A8C9858F}</code></td></tr>
+     * <tr><td>NG Playlist</td><td><b>{C882D3AC-C014-44DF-9C7E-2DADF37645A0}</b></td></tr>
+     * <tr><td>Columns Playlist</td><td><b>{0CF29D60-1262-4F55-A6E1-BC4AE6579D19}</b></td></tr>
+     * <tr><td>Item Details</td><td><b>{4E20CEED-42F6-4743-8EB3-610454457E19}</b></td></tr>
+     * <tr><td>Album List</td><td><b>{DA66E8F3-D210-4AD2-89D4-9B2CC58D0235}</b></td></tr>
+     * <tr><td>Filter Panel</td><td><b>{4D6774AF-C292-44AC-8A8F-3B0855DCBDF4}</b></td></tr>
+     * <tr><td>Biography View</td><td><b>{1CE33A5C-1D79-48F7-82EF-089EC49A9CA3}</b></td></tr>
+     * <tr><td>Artwork View</td><td><b>{E32DCBA9-A2BF-4901-AB43-228628071410}</b></td></tr>
+     * <tr><td>Playlist Switcher</td><td><b>{EB38A997-3B5F-4126-8746-262AA9C1F94B}</b></td></tr>
+     * <tr><td>Item Properties</td><td><b>{862F8A37-16E0-4A74-B27E-2B73DB567D0F}</b></td></tr>
+     * <tr><td>JSplitter</td><td><b>{E1F81EB4-63D0-4ADE-99C2-E653A8C9858F}</b></td></tr>
      * </tbody>
      * </table></div>
      *
@@ -429,25 +481,25 @@ let window = {
      * <div class="table-wrap"><table>
      * <thead><tr><th>Client</th><th>Client GUID</th></tr></thead>
      * <tbody>
-     * <tr><td>Album List</td><td><code>{06B856CC-86E7-4459-A75C-2DAB5B33B8BB}</code></td></tr>
-     * <tr><td>Item Properties: Group Titles</td><td><code>{AF5A96A6-96ED-468F-8BA1-C22533C53491}</code></td></tr>
-     * <tr><td>Columns Playlist: Items</td><td><code>{82196D79-69BC-4041-8E2A-E3B4406BB6FC}</code></td></tr>
-     * <tr><td>NG Playlist: Group Titles</td><td><code>{FB127FFA-1B35-4572-9C1A-4B96A5C5D537}</code></td></tr>
-     * <tr><td>NG Playlist: Column Titles</td><td><code>{30FBD64C-2031-4F0B-A937-F21671A2E195}</code></td></tr>
-     * <tr><td>Playlist Switcher</td><td><code>{70A5C273-67AB-4BB6-B61C-F7975A6871FD}</code></td></tr>
-     * <tr><td>Filter Panel: Column Titles</td><td><code>{FCA8752B-C064-41C4-9BE3-E125C7C7FC34}</code></td></tr>
-     * <tr><td>Columns Playlist: Column Titles</td><td><code>{C0D3B76C-324D-46D3-BB3C-E81C7D3BCB85}</code></td></tr>
-     * <tr><td>Tab Stack</td><td><code>{6F000FC4-3F86-4FC5-80EA-F7AA4D9551E6}</code></td></tr>
-     * <tr><td>Console</td><td><code>{26059FEB-488B-4CE1-824E-4DF113B4558E}</code></td></tr>
-     * <tr><td>Biography View</td><td><code>{F692FE36-D0CB-40A9-A53E-1492D6EFAC65}</code></td></tr>
-     * <tr><td>NG Playlist: Items</td><td><code>{19F8E0B3-E822-4F07-B200-D4A67E4872F9}</code></td></tr>
-     * <tr><td>Playlist Tabs</td><td><code>{942C36A4-4E28-4CEA-9644-F223C9A838EC}</code></td></tr>
-     * <tr><td>Status Bar</td><td><code>{B9D5EA18-5827-40BE-A896-302A71BCAA9C}</code></td></tr>
-     * <tr><td>Item Details</td><td><code>{77F3FA70-E39C-46F8-8E8A-6ECC64DDE234}</code></td></tr>
-     * <tr><td>Item Properties: Column Titles</td><td><code>{7B9DF268-4ECC-4E10-A308-E145DA9692A5}</code></td></tr>
-     * <tr><td>Item Properties: Items</td><td><code>{755FBB3D-A8D4-46F3-B0BA-005B0A10A01A}</code></td></tr>
-     * <tr><td>Filter Panel: Items</td><td><code>{D93F1EF3-4AEE-4632-B5BF-0220CEC76DED}</code></td></tr>
-     * <tr><td>JSplitter</td><td><code>{CB659888-6550-4CC8-8410-78177A9E5E73}</code></td></tr>
+     * <tr><td>Album List</td><td><b>{06B856CC-86E7-4459-A75C-2DAB5B33B8BB}</b></td></tr>
+     * <tr><td>Item Properties: Group Titles</td><td><b>{AF5A96A6-96ED-468F-8BA1-C22533C53491}</b></td></tr>
+     * <tr><td>Columns Playlist: Items</td><td><b>{82196D79-69BC-4041-8E2A-E3B4406BB6FC}</b></td></tr>
+     * <tr><td>NG Playlist: Group Titles</td><td><b>{FB127FFA-1B35-4572-9C1A-4B96A5C5D537}</b></td></tr>
+     * <tr><td>NG Playlist: Column Titles</td><td><b>{30FBD64C-2031-4F0B-A937-F21671A2E195}</b></td></tr>
+     * <tr><td>Playlist Switcher</td><td><b>{70A5C273-67AB-4BB6-B61C-F7975A6871FD}</b></td></tr>
+     * <tr><td>Filter Panel: Column Titles</td><td><b>{FCA8752B-C064-41C4-9BE3-E125C7C7FC34}</b></td></tr>
+     * <tr><td>Columns Playlist: Column Titles</td><td><b>{C0D3B76C-324D-46D3-BB3C-E81C7D3BCB85}</b></td></tr>
+     * <tr><td>Tab Stack</td><td><b>{6F000FC4-3F86-4FC5-80EA-F7AA4D9551E6}</b></td></tr>
+     * <tr><td>Console</td><td><b>{26059FEB-488B-4CE1-824E-4DF113B4558E}</b></td></tr>
+     * <tr><td>Biography View</td><td><b>{F692FE36-D0CB-40A9-A53E-1492D6EFAC65}</b></td></tr>
+     * <tr><td>NG Playlist: Items</td><td><b>{19F8E0B3-E822-4F07-B200-D4A67E4872F9}</b></td></tr>
+     * <tr><td>Playlist Tabs</td><td><b>{942C36A4-4E28-4CEA-9644-F223C9A838EC}</b></td></tr>
+     * <tr><td>Status Bar</td><td><b>{B9D5EA18-5827-40BE-A896-302A71BCAA9C}</b></td></tr>
+     * <tr><td>Item Details</td><td><b>{77F3FA70-E39C-46F8-8E8A-6ECC64DDE234}</b></td></tr>
+     * <tr><td>Item Properties: Column Titles</td><td><b>{7B9DF268-4ECC-4E10-A308-E145DA9692A5}</b></td></tr>
+     * <tr><td>Item Properties: Items</td><td><b>{755FBB3D-A8D4-46F3-B0BA-005B0A10A01A}</b></td></tr>
+     * <tr><td>Filter Panel: Items</td><td><b>{D93F1EF3-4AEE-4632-B5BF-0220CEC76DED}</b></td></tr>
+     * <tr><td>JSplitter</td><td><b>{CB659888-6550-4CC8-8410-78177A9E5E73}</b></td></tr>
      * </tbody>
      * </table></div>
      *
@@ -512,7 +564,7 @@ let window = {
     ImportProperties: function (fileName, reload_panel) { },
 
     /**
-     * This will <b>synchronously</b> trigger {@link module:Callbacks.on_notify_data on_notify_data}(name, info) in other panels.<br>
+     * This will <b>synchronously</b> trigger {@link module:Callbacks.on_notify_data on_notify_data} with <b>name</b> and <b>info</b> in other panels.<br>
      * <b>!!! Beware !!!</b>: data passed via <b>info</b> argument must NOT be used or modified in the source panel after invoking this method.
      * <div class="doc-note warning">
      * <b>Legacy compatibility API</b><br>Existing scripts can keep using {@link window.NotifyOthers NotifyOthers} unchanged. For new asynchronous structured-clone messaging between panels and Workers, prefer {@link BroadcastChannel}.<br></div>
@@ -761,8 +813,8 @@ let window = {
     /**
      * Enables tracking of the mouse cursor entering/exiting the panel area. By default = false.<br>
      * The following functions are used to handle events:<br>
-     * {@link module:Callbacks.on_panel_mouse_enter on_panel_mouse_enter}(name) - cursor entering the panel area, name is the panel name<br>
-     * {@link module:Callbacks.on_panel_mouse_leave on_panel_mouse_leave}(name) - cursor leaving the panel area, name is the panel name
+     * {@link module:Callbacks.on_panel_mouse_enter on_panel_mouse_enter} receives the panel <b>name</b> when the cursor enters the panel area.<br>
+     * {@link module:Callbacks.on_panel_mouse_leave on_panel_mouse_leave} receives the panel <b>name</b> when the cursor leaves the panel area.
      *
      * @type {boolean}
      */
@@ -771,7 +823,7 @@ let window = {
     /**
      * Enables tracking of the mouse cursor position within the panel area.<br>
      * By default = false . The following function is used to handle the event:<br>
-     * {@link module:Callbacks.on_panel_mouse_move on_panel_mouse_move}(name, x, y, mask): the event of moving the cursor within the panel area, name is the name of the panel, x, y are the coordinates of the point on the panel.
+     * {@link module:Callbacks.on_panel_mouse_move on_panel_mouse_move} receives the panel <b>name</b>, panel coordinates <b>x</b> and <b>y</b>, and the mouse state <b>mask</b>.
      *
      * @type {boolean}
      */

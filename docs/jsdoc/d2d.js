@@ -270,9 +270,9 @@ let d2d = {
      * thread pool, without blocking the panel or Worker JavaScript thread.
      * Arguments and defaults are identical to {@link d2d.Compile Compile}.
      * Returns a Promise resolving to {@link D2DCompileInfo} with a
-     * <b>Uint8Array Code</b> and <b>string Error</b>.
+     * <b>Uint8Array</b> in {@link D2DCompileInfo#Code Code} and a string in {@link D2DCompileInfo#Error Error}.
      * An HLSL compilation error <b>resolves</b> with a nonempty {@link D2DCompileInfo#Error D2DCompileInfo.Error},
-     * just like synchronous Compile(); setup or task failures <b>reject</b>
+     * as with {@link d2d.Compile Compile}. Setup or task failures <b>reject</b>
      * the Promise. This differs from {@link vis.CreateAsync}, whose shader
      * compilation failures reject its Promise.
      *

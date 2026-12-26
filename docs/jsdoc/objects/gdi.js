@@ -1,8 +1,20 @@
 ﻿/**
- * Represents a bitmap image. Native errors reported by bitmap operations are exposed as JavaScript Error exceptions.
- * Accessing a bitmap after its ownership has been transferred to a Worker also throws Error.
- * Some methods retain explicit failure return values (for example, null from GetPixelData or false from SaveAs); see their individual contracts.
+ * Represents a bitmap image. Bitmap operations report native failures as JavaScript {@link Error} exceptions.
+ * Accessing a bitmap after its ownership has been transferred to a {@link Worker} also throws {@link Error}.
+ * Some methods report failure through their return values. For example, {@link GdiBitmap#GetPixelData GetPixelData} can return <b>null</b> and {@link GdiBitmap#SaveAs SaveAs} can return <b>false</b>.
  *
+ * {@link GdiBitmap#ApplyMask ApplyMask}, {@link GdiBitmap#RotateFlip RotateFlip} and {@link GdiBitmap#StackBlur StackBlur}
+ * modify the current bitmap and return it. {@link GdiBitmap#Resize Resize}, {@link GdiBitmap#ApplyAlpha ApplyAlpha}
+ * and {@link GdiBitmap#InvertColours InvertColours} each return a new bitmap.
+ * Call {@link GdiBitmap#ReleaseGraphics ReleaseGraphics} before processing the bitmap or transferring it to a {@link Worker}.
+ * @example
+ * const cover = gdi.Image('D:\\Images\\cover.png');
+ * if (cover) {
+ *     const preview = cover.Resize(320, 320);
+ *     console.log(preview.StackBlur(6) === preview); // true
+ *     const faded = preview.ApplyAlpha(180);
+ *     console.log(faded === preview); // false
+ * }
  * @constructor
  * @param {GdiBitmap} arg
  * @throws {Error} If the source bitmap is invalid or detached, or the copy cannot be created.
@@ -32,7 +44,7 @@ function GdiBitmap(arg) {
      * Original encoded image format, as an uppercase string (e.g. "JPEG", "PNG", "WEBP" or "SVG").
      * The format is determined by the decoder, not by the file extension. This also applies to embedded album artwork.
      * Returns null for bitmaps created from scratch or raw pixel data, or when the original format is unknown.
-     * The original format is preserved by operations such as Clone, Resize and ApplyAlpha, as well as Worker cloning and transfer.
+     * The original format is preserved by operations such as {@link GdiBitmap#Clone Clone}, {@link GdiBitmap#Resize Resize} and {@link GdiBitmap#ApplyAlpha ApplyAlpha}, as well as {@link Worker} cloning and transfer.
      * Saving the bitmap does not change this property.
      *
      * Recognized formats: BMP, JPEG, PNG, GIF, TIFF, ICO, WEBP, SVG, WMF, EMF, WMP, DDS, HEIF, DNG, RAW and JXL.
@@ -50,23 +62,39 @@ function GdiBitmap(arg) {
     this.SourceFormat = undefined;
 
     /**
-     * @param {number} alpha Valid values 0-255.
-     * @return {GdiBitmap}
-     * @throws {Error} If the resulting bitmap cannot be created or the alpha operation fails.
+     * Scales the opacity of a copy.
+     * @param {number} alpha Opacity multiplier from 0 (transparent) to 255 (unchanged).
+     * @return {GdiBitmap} A new bitmap. The original stays unchanged.
+     * @throws {Error} If the bitmap cannot be created or the alpha operation fails.
      * @worker
      */
     this.ApplyAlpha = function (alpha) { }; // (GdiBitmap)
 
     /**
-     * Changes will be saved in the current bitmap.
+     * Applies a mask to this bitmap.
      *
-     * @param {GdiBitmap} img
-     *
-     * @throws {Error} If the mask is null, its dimensions do not match, or the mask operation fails.
+     * For reliable results, finish drawing on both the bitmap and the mask with {@link GdiBitmap#ReleaseGraphics ReleaseGraphics} before applying the mask.
+     * @see {@link GdiBitmap#ApplyMaskNew ApplyMaskNew}
+     * @param {GdiBitmap} mask A mask with matching dimensions.
+     * @return {GdiBitmap} The same instance for method chaining.
+     * @chainable
+     * @throws {Error} If either bitmap is detached, the mask is invalid or the operation fails.
      * @sourceFile ../../component/samples/basic/ApplyMask.js
      * @worker
      */
-    this.ApplyMask = function (img) { }; // (void)
+    this.ApplyMask = function (mask) { }; // (GdiBitmap)
+
+    /**
+     * Applies a mask to a copy.
+     * @see {@link GdiBitmap#ApplyMask ApplyMask}
+     * @param {GdiBitmap} mask A mask with matching dimensions.
+     * @return {GdiBitmap} A new bitmap. The original stays unchanged.
+     * @throws {Error} If either bitmap is detached, the mask is invalid or the operation fails.
+     * @example
+     * const masked = cover.ApplyMaskNew(mask).StackBlur(4);
+     * @worker
+     */
+    this.ApplyMaskNew = function (mask) { }; // (GdiBitmap)
 
     /**
      * @param {number} x
@@ -107,7 +135,7 @@ function GdiBitmap(arg) {
      * const shadow = img.CreateShapeMask(0x80000000);
      * shadow.StackBlur(10);
      * @sourceFile ../../component/samples/basic/CreateShapeMask.js
-     * @see GdiBitmap#ApplyMask
+     * @see {@link GdiBitmap#ApplyMask ApplyMask}
      * @worker
      */
     this.CreateShapeMask = function (colour) { }; // (GdiBitmap) [, colour]
@@ -127,11 +155,11 @@ function GdiBitmap(arg) {
 
     /**
      * Extracts representative colours from the image using K-means clustering in the RGB colour space.<br>
-     * Returns a JSON array in string form so you need to use JSON.parse() on the result.<br>
-     * Each entry contains a colour and its relative frequency in the clustered image.<br>
-     * Uses a different method for calculating colours than {@link GdiBitmap#GetColourScheme GetColourScheme}.<br>
-     * Image is automatically resized during processing for performance reasons so there's no
-     * need to resize before calling the method.
+     * Returns a JSON string. Use <b>JSON.parse</b> to obtain the array.<br>
+     * Each entry's <b>freq</b> is the fraction of sampled pixels assigned to that colour cluster.<br>
+     * Large images are sampled at regular intervals. If only the most frequent clusters are
+     * returned, their frequencies may add up to less than 1.<br>
+     * Uses a different method for calculating colours than {@link GdiBitmap#GetColourScheme GetColourScheme}.
      *
      * @param {number} max_count maximum number of colours to return
      * @return {string} JSON array string. May be "[]" if no colours can be extracted.
@@ -150,7 +178,7 @@ function GdiBitmap(arg) {
 
     /**
      * Extracts representative colours from the image using K-means++ clustering in the Oklab colour space.<br>
-     * Returns a JSON array in string form so you need to use JSON.parse() on the result.<br>
+     * Returns a JSON string. Use <b>JSON.parse</b> to obtain the array.<br>
      * Each entry contains a colour and its relative frequency in the clustered image.<br>
      * K-means++ initialization improves the distribution of the initial cluster centres, while Oklab
      * provides a perceptually more uniform distance metric than RGB.<br>
@@ -215,10 +243,21 @@ function GdiBitmap(arg) {
     this.GetThemeColourSchemeJSON = function (paletteSize) { }; // (string)
     
     /**
-     * Note: don't forget to use {@link GdiBitmap#ReleaseGraphics ReleaseGraphics} after work on {@link GdiGraphics GdiGraphics} is done!
+     * Starts a drawing session on this bitmap. Call {@link GdiBitmap#ReleaseGraphics ReleaseGraphics} in a <b>finally</b> block to end it.
+     * Keep a reference to the bitmap until the session ends. The graphics object does not keep its bitmap alive.
+     * Release the graphics object before transferring this bitmap to a {@link Worker}.
      *
      * @return {GdiGraphics}
      * @throws {Error} If a graphics object cannot be created.
+     * @example
+     * const img = gdi.CreateImage(100, 100);
+     * const gr = img.GetGraphics();
+     * try {
+     *     gr.FillSolidRect(10, 10, 80, 80, 0xffff0000);
+     * } finally {
+     *     img.ReleaseGraphics(gr);
+     * }
+     * const thumbnail = img.Resize(50, 50).StackBlur(5);
      * @worker
      */
     this.GetGraphics = function () { };
@@ -276,16 +315,17 @@ function GdiBitmap(arg) {
     this.HasTransparency = function () { }; // (boolean)
 
     /**
-     * Inverts the colours in a bitmap, to create a negative image.
-     * i.e. White becomes black, black becomes white, etc.
-     * @return {GdiBitmap}
-     * @throws {Error} If the inverted bitmap cannot be created.
+     * Inverts the colours of a copy.
+     * @return {GdiBitmap} A new bitmap. The original stays unchanged.
+     * @throws {Error} If the bitmap is detached or the inversion fails.
      * @worker
      */
     this.InvertColours = function () { }; // (GdiBitmap)
 
     /**
-     * @param {GdiGraphics} gr
+     * Ends the drawing session. To draw again, request a new graphics object with {@link GdiBitmap#GetGraphics GetGraphics}.
+     *
+     * @param {GdiGraphics} gr The graphics object returned by {@link GdiBitmap#GetGraphics GetGraphics} on this bitmap.
      * @return {number} HRESULT. S_OK (0) on success; E_POINTER or E_INVALIDARG for invalid graphics objects.
      * @throws {Error} If a JavaScript exception occurs while handling the graphics object.
      * @worker
@@ -293,23 +333,38 @@ function GdiBitmap(arg) {
     this.ReleaseGraphics = function (gr) { }; // (HRESULT)
 
     /**
-     * @param {number} w
-     * @param {number} h
+     * Creates a resized copy.
+     * @param {number} w Width in pixels.
+     * @param {number} h Height in pixels.
      * @param {number=} [mode=0] See {@link module:Flags.InterpolationMode InterpolationMode}
-     * @return {GdiBitmap}
-     * @throws {Error} If the resized bitmap cannot be created.
+     * @return {GdiBitmap} A new bitmap. The original stays unchanged.
+     * @throws {Error} If the bitmap is detached or resizing fails.
      * @worker
      */
-    this.Resize = function (w, h, mode) { }; // (GdiBitmap) [, mode]
+    this.Resize = function (w, h, mode) { }; // (GdiBitmap)
 
     /**
-     * Changes will be saved in the current bitmap.
+     * Rotates or flips this bitmap.
      *
+     * For reliable results, call {@link GdiBitmap#ReleaseGraphics ReleaseGraphics} before rotating or flipping the bitmap.
+     * @see {@link GdiBitmap#RotateFlipNew RotateFlipNew}
      * @param {number} mode See {@link module:Flags.RotateFlipType RotateFlipType}
-     * @throws {Error} If the rotation or flip operation fails.
+     * @return {GdiBitmap} The same instance for method chaining.
+     * @chainable
+     * @throws {Error} If the bitmap is detached or the rotation or flip fails.
      * @worker
      */
-    this.RotateFlip = function (mode) { }; // (void)
+    this.RotateFlip = function (mode) { }; // (GdiBitmap)
+
+    /**
+     * Rotates or flips a copy.
+     * @see {@link GdiBitmap#RotateFlip RotateFlip}
+     * @param {number} mode See {@link module:Flags.RotateFlipType RotateFlipType}
+     * @return {GdiBitmap} A new bitmap. The original stays unchanged.
+     * @throws {Error} If the bitmap is detached or the rotation or flip fails.
+     * @worker
+     */
+    this.RotateFlipNew = function (mode) { }; // (GdiBitmap)
 
     /**
      * Saves the bitmap to an image file.
@@ -336,20 +391,32 @@ function GdiBitmap(arg) {
     this.SaveAs = function (path, format) { }; // (boolean) [, format]
 
     /**
-     * Changes will be saved in the current bitmap.
-     * A native blur failure may leave the bitmap unchanged without throwing.
+     * Blurs this bitmap.
+     * If GDI+ cannot lock the pixels, the image stays unblurred.
      *
+     * For reliable results, call {@link GdiBitmap#ReleaseGraphics ReleaseGraphics} before blurring the bitmap.
+     * @see {@link GdiBitmap#StackBlurNew StackBlurNew}
      * @param {number} radius Valid values 2-254.
-     *
-     * @throws {Error} If the bitmap is detached or another exception is raised. Not every native blur failure is reported as an exception.
-     * @example <caption>Blur image</caption>
-     * // `samples/basic/StackBlur (image).js`
-     *
+     * @return {GdiBitmap} The same instance for method chaining.
+     * @chainable
+     * @throws {Error} If the bitmap is detached or another exception is raised.
      * @example <caption>Blur text</caption>
      * // `samples/basic/StackBlur (text).js`
      * @worker
      */
-    this.StackBlur = function (radius) { }; // (void)
+    this.StackBlur = function (radius) { }; // (GdiBitmap)
+
+    /**
+     * Blurs a copy.
+     * @see {@link GdiBitmap#StackBlur StackBlur}
+     * If GDI+ cannot lock the pixels, the image stays unblurred.
+     * @param {number} radius Valid values 2-254.
+     * @return {GdiBitmap} A new bitmap. The original stays unchanged.
+     * @throws {Error} If the bitmap is detached or another exception is raised.
+     * @sourceFile ../../component/samples/basic/StackBlur (image).js
+     * @worker
+     */
+    this.StackBlurNew = function (radius) { }; // (GdiBitmap)
 }
 
 /**
@@ -454,9 +521,11 @@ function GdiBrush(arg) {
      *
      * @param {number} dx
      * @param {number} dy
+     * @return {GdiBrush} The same instance for method chaining.
      * @worker
+     * @chainable
      */
-    this.Translate = function(dx, dy) {}
+    this.Translate = function (dx, dy) { }; // (GdiBrush)
 
     /**
      * Applies rotation matrix to the current {@link GdiBrush GdiBrush} matrix.<br>
@@ -465,9 +534,11 @@ function GdiBrush(arg) {
      * @param {float} angle Angle of rotation in degrees
      * @param {number=} [cx=0] Rotation center point x coord
      * @param {number=} [cy=0] Rotation center point y coord
+     * @return {GdiBrush} The same instance for method chaining.
      * @worker
+     * @chainable
      */
-    this.Rotate = function(angle, cx, cy) {}
+    this.Rotate = function (angle, cx, cy) { }; // (GdiBrush)
 
     /**
      * Applies scale matrix to the current {@link GdiBrush GdiBrush} matrix.<br>
@@ -477,9 +548,11 @@ function GdiBrush(arg) {
      * @param {float=} [sy=0] The y-axis scale factor. If zero sx will be used as sy
      * @param {number=} [cx=0] Scale center point x coord
      * @param {number=} [cy=0] Scale center point y coord
+     * @return {GdiBrush} The same instance for method chaining.
      * @worker
+     * @chainable
      */
-    this.Scale = function(sz, sy, cx, cy) {}
+    this.Scale = function (sx, sy, cx, cy) { }; // (GdiBrush)
     
     /**
      * Applies skew matrix to the current {@link GdiBrush GdiBrush} matrix.<br>
@@ -489,21 +562,28 @@ function GdiBrush(arg) {
      * @param {float} angleY The y-axis skew angle, which is measured in degrees clockwise from the x-axis.
      * @param {number=} [cx=0] Skew center point x coord
      * @param {number=} [cy=0] Skew center point y coord
+     * @return {GdiBrush} The same instance for method chaining.
      * @worker
+     * @chainable
      */
-    this.Skew = function(angleX, angleY, cx, cy) {}
+    this.Skew = function (angleX, angleY, cx, cy) { }; // (GdiBrush)
 
     /**
      * Saves current {@link GdiBrush GdiBrush} matrix in internal stack. To restore the matrix use {@link GdiBrush#PopTransform PopTransform}.
+     * @return {GdiBrush} The same instance for method chaining.
      * @worker
+     * @chainable
      */
-    this.PushTransform = function() {}
+    this.PushTransform = function () { }; // (GdiBrush)
 
     /**
      * Restores {@link GdiBrush GdiBrush} matrix from internal stack pushed previously by {@link GdiBrush#PushTransform PushTransform}.
+     * If the stack is empty, the current transform stays unchanged.
+     * @return {GdiBrush} The same instance for method chaining.
      * @worker
+     * @chainable
      */
-    this.PopTransform = function() {}
+    this.PopTransform = function () { }; // (GdiBrush)
 
     /**
      * Gets {@link GdiBrush GdiBrush} current transformation matrix of 3x2 size (Float32Array(6))<br>
@@ -519,31 +599,37 @@ function GdiBrush(arg) {
      * Replaces the current {@link GdiBrush GdiBrush} matrix with specified transformation matrix of 3x2 size.<br>
      * Matrix3x2 helper class from the component/docs/Matrix.js will be useful
      * @param {Float32Array} matrix Array that presents 3x2 matrix for transformation (length = 6)
-     * 
+     * @return {GdiBrush} The same instance for method chaining.
      * @sourceFile ../../component/docs/Matrix.js
      * @worker
+     * @chainable
      */
-    this.SetTransform = function(matrix) {}
+    this.SetTransform = function (matrix) { }; // (GdiBrush)
 
     /**
      * Resets current {@link GdiBrush GdiBrush} matrix to original identity matrix.
+     * @return {GdiBrush} The same instance for method chaining.
      * @worker
+     * @chainable
      */
-    this.ResetTransform = function () {}
+    this.ResetTransform = function () { }; // (GdiBrush)
 
     /**
      * Applies specified transformation matrix of 3x2 size to the current {@link GdiBrush GdiBrush} matrix.<br>
      * Matrix3x2 helper class from the component/docs/Matrix.js will be useful
      * @param {Float32Array} matrix Array that presents 3x2 matrix for transformation (length = 6)
-     * 
+     * @return {GdiBrush} The same instance for method chaining.
      * @sourceFile ../../component/docs/Matrix.js
      * @worker
+     * @chainable
      */
-    this.ApplyTransform = function(matrix) {}    
+    this.ApplyTransform = function (matrix) { }; // (GdiBrush)
 }
 
 /**
  * Typically used inside {@link module:Callbacks.on_paint on_paint}.<br>
+ * When using {@link GdiBitmap#GetGraphics GdiBitmap.GetGraphics}, keep the bitmap alive until you call
+ * {@link GdiBitmap#ReleaseGraphics GdiBitmap.ReleaseGraphics}. Drawing with the released graphics object throws an {@link Error}.
  *
  * Note: there are many different ways to get colours:
  * {@link window.GetColourDUI window.GetColourDUI}/{@link window.GetColourCUI window.GetColourCUI},

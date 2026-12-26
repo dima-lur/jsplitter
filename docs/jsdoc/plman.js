@@ -152,7 +152,7 @@ let plman = {
      *
      * The view and paths are saved with the autoplaylist. Its contents update automatically as the Media Library changes, independently of the creating script or panel. JSplitter must remain installed.
      *
-     * <b>Multivalue branching (View pattern only)</b><br>Supports the branching syntax of <a href="https://wiki.hydrogenaudio.org/index.php?title=Foobar2000%3ATitleformat_Album_List">Album List</a> and <a href="https://wiki.hydrogenaudio.org/index.php?title=Foobar2000%3AComponents%2FFacets_%28foo_facets%29#Multivalue_fields">Facets</a>, based on Columns UI Album List Panel. These extensions are not available in <b>fb.TitleFormat()</b>, the query or the sort pattern. The script must use equivalent branching rules and preprocess its own extensions.
+     * <b>Multivalue branching (View pattern only)</b><br>Supports the branching syntax of <a href="https://wiki.hydrogenaudio.org/index.php?title=Foobar2000%3ATitleformat_Album_List">Album List</a> and <a href="https://wiki.hydrogenaudio.org/index.php?title=Foobar2000%3AComponents%2FFacets_%28foo_facets%29#Multivalue_fields">Facets</a>, based on Columns UI Album List Panel. These extensions are not available in {@link fb.TitleFormat}, the query or the sort pattern. The script must use equivalent branching rules and preprocess its own extensions.
      *
      * <div class="table-wrap">
      * <table>
@@ -178,7 +178,7 @@ let plman = {
      *
      * The created playlist is not activated. Its query and sorting options can be edited via {@link plman.ShowAutoPlaylistUI}; the view and paths are read-only. For a query-only autoplaylist, see {@link plman.CreateAutoPlaylist}.
      *
-     * @param {number} playlistIndex Insertion index; use plman.PlaylistCount to append.
+     * @param {number} playlistIndex Insertion index; use {@link plman.PlaylistCount} to append.
      * @param {string} name Name of the new autoplaylist. An empty string requests an automatic name.
      * @param {string} view Original title formatting expression for the hierarchy. An empty string uses library-relative folder paths.
      * @param {Array<Array<string>>} paths Array of selected paths, each an array of complete node labels from the root (excluding the synthetic root label). An empty outer array selects all music; empty inner arrays are invalid. Empty labels are allowed.
@@ -628,7 +628,7 @@ let plman = {
     SelectQueryItems: function (playlistIndex, query) { }, 
 
     /**
-     * Workaround so you can use the Edit menu or run {@link fb.RunMainMenuCommand}("Edit/Something...")
+     * Workaround so you can use the Edit menu or run Edit commands through {@link fb.RunMainMenuCommand}
      * when your panel has focus and a dedicated playlist viewer doesn't.
      *
      * @example

@@ -225,7 +225,7 @@ let fb = {
 
     /**
      * Clears active playlist.<br>
-     * If you wish to clear a specific playlist, use {@link plman.ClearPlaylist}(playlistIndex).
+     * If you wish to clear a specific playlist, use {@link plman.ClearPlaylist} with <b>playlistIndex</b>.
      * @worker
      * @mainthread
      */
@@ -293,18 +293,18 @@ let fb = {
      * <br>
      * Quick tips:<br>
      * - If you need only to drag from your panel with copy (i.e. without physically moving them):
-     *      use only {@link fb.DoDragDrop DoDragDrop}(handles, DROPEFFECT_COPY | DROPEFFECT_LINK).<br>
+     *      combine <b>DROPEFFECT_COPY</b> and <b>DROPEFFECT_LINK</b> in the <b>effect</b> argument of {@link fb.DoDragDrop DoDragDrop}.<br>
      * - If you need only to receive drop to your panel with copy:
-     *      handle <b>on_drop_*()</b> callbacks, while setting action.effect argument to (DROPEFFECT_COPY | DROPEFFECT_LINK).<br>
+     *      in the drag callbacks, combine <b>DROPEFFECT_COPY</b> and <b>DROPEFFECT_LINK</b> in {@link DropTargetAction#Effect DropTargetAction.Effect}.<br>
      * <br>
      * Full drag-n-drop interface description:<br>
      * - Drag-n-drop interface is based on Microsoft IDropSource and IDropTarget interfaces, so a lot of info (including examples) could be gathered from MSDN (IDropSource, IDropTarget, DoDragDrop, DROPEFFECT).<br>
-     * - Drag operation is started with DoDragDrop (whether it is called by your panel, or externally) with okEffects argument supplied.<br>
-     * - DoDragDrop blocks code execution until the drag operation is finished (callbacks will be called properly though). It returns effect from Action.Effect from on_drag_drop after completion.<br>
+     * - Drag operation is started with {@link fb.DoDragDrop DoDragDrop} (whether it is called by your panel, or externally) with okEffects argument supplied.<br>
+     * - {@link fb.DoDragDrop DoDragDrop} blocks code execution until the drag operation is finished (callbacks will be called properly though). It returns effect from {@link DropTargetAction#Effect DropTargetAction.Effect} from {@link module:Callbacks.on_drag_drop on_drag_drop} after completion.<br>
      * - (Spider Monkey Panel specific) Drag operation is canceled when any mouse button is pressed.<br>
-     * - (Spider Monkey Panel specific) All mouse callbacks are suppressed during drag operation (including on_mouse_lbtn_up, but excluding on_mouse_mbtn_up and on_mouse_rbtn_up).<br>
-     * - Every drag callback receives Action argument. Action.Effect contains okEffects from DoDragDrop call. Action.Effect should be changed to the desired effect in the callback.
-     *   If the returned Action.Effect was not in okEffects or is equal to DROPEFFECT_NONE (=== 0), then drop will be denied:
+     * - (Spider Monkey Panel specific) All mouse callbacks are suppressed during drag operation (including {@link module:Callbacks.on_mouse_lbtn_up on_mouse_lbtn_up}, but excluding {@link module:Callbacks.on_mouse_mbtn_up on_mouse_mbtn_up} and {@link module:Callbacks.on_mouse_rbtn_up on_mouse_rbtn_up}).<br>
+     * - Every drag callback receives Action argument. {@link DropTargetAction#Effect DropTargetAction.Effect} contains okEffects from the {@link fb.DoDragDrop DoDragDrop} call. {@link DropTargetAction#Effect DropTargetAction.Effect} should be changed to the desired effect in the callback.
+     *   If the returned {@link DropTargetAction#Effect DropTargetAction.Effect} was not in okEffects or is equal to DROPEFFECT_NONE (=== 0), then drop will be denied:
      *   cursor icon will be changed, on_drag_drop won't be called after releasing lmbtn, on_drag_leave will be called instead.<br>
      * - DROPEFFECT_LINK should be used as fallback in case effect argument does not have DROPEFFECT_COPY (===1), since some external drops only allow DROPEFFECT_LINK effect.<br>
      * - Changing effect on key modifiers is nice (to be in line with native Windows behaviour): see the example below.<br>
@@ -382,13 +382,13 @@ let fb = {
 
     /**
      * Returns the audio streams exposed by the input decoder for <b>handle</b> as array of {@link AudioStreamInfo} objects.<br>
-     * Returns an empty array when the file's input decoder does not expose stream information.
+     * Returns an empty array if the file is missing or the decoder does not expose stream information.
      * Related methods: {@link fb.SetAudioStream SetAudioStream}.
      *
      * @param {FbMetadbHandle} handle
      * @return {Array<AudioStreamInfo>}
      *
-     * @throws {Error} If <b>handle</b> is null or foobar2000&apos;s input stream selector is unavailable.
+     * @throws {Error} If <b>handle</b> is null, foobar2000&apos;s input stream selector is unavailable, or the stream reader fails to open for another reason.
      * @example
      * const handle = fb.GetFocusItem();
      * if (handle) {
@@ -830,14 +830,14 @@ let fb = {
 
     /**
      * Selects an audio stream for <b>handle</b> and stores it as the user's stream preference.<br>
-     * <b>Available only in foobar2000 v2.0 and above</b>. Throws an {@link Error} when API is unavailable, the file does not support stream selection, or <b>index</b> is out of bounds.<br>
+     * <b>Available only in foobar2000 v2.0 and above</b>. Throws an {@link Error} when API is unavailable, the file is missing or does not support stream selection, or <b>index</b> is out of bounds.<br>
      * If the file is currently playing and the effective selection changes, playback is restarted so the new stream is applied immediately.<br>
      * <br>
      * Related methods: {@link fb.GetAudioStreams GetAudioStreams}.
      *
      * @param {FbMetadbHandle} handle
      * @param {number} index Zero-based stream index returned by {@link fb.GetAudioStreams GetAudioStreams}.
-     * @throws {Error} If <b>handle</b> is null, foobar2000 2.0 stream selection is unavailable, the file does not support audio stream selection, or <b>index</b> is out of bounds.
+     * @throws {Error} If <b>handle</b> is null, foobar2000 2.0 stream selection is unavailable, the file is missing or does not support audio stream selection, or <b>index</b> is out of bounds.
      * @example
      * const handle = fb.GetFocusItem();
      * if (handle) {

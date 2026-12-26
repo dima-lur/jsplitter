@@ -63,7 +63,7 @@ let http = {
      * Text responses are decoded as UTF-8 regardless of Content-Type. For other encodings or binary data, set {@link HttpOptions.ResponseType ResponseType} to <b>binary</b> and process the returned bytes as needed. For large files, use {@link http.DownloadAsync} instead of storing the whole response in memory.
      *
      * @param {string} url HTTP or HTTPS URL.
-     * @param {HttpOptions=} [options] Optional request settings.
+     * @param {HttpOptions=} [options=undefined] Optional request settings.
      * @return {HttpTask} The running or queued operation. Its {@link HttpTask#Result Result} Promise resolves to a {@link HttpResponse}, or rejects on cancellation or failure (see {@link HttpTask}).
      * @throws {Error} If the arguments are invalid or the operation cannot be started.
      * @example
@@ -89,6 +89,8 @@ let http = {
      * task.Result.then(response => console.log(response.Status, response.Body))
      *     .catch(e => console.log(e.message));
      * @sourceFile ../../component/samples/basic/Network.js
+     * @sourceFile ../../component/samples/complete/js/lastfm_web.js
+     * @sourceFile ../../component/samples/complete/js/list.js
      * @see http.DownloadAsync
      * @worker
      */
@@ -102,7 +104,7 @@ let http = {
      *
      * @param {string} url HTTP or HTTPS URL.
      * @param {string} path Destination file path. Relative paths are resolved as described in {@link utils.ReadTextFile}.
-     * @param {HttpOptions=} [options] Optional request settings.
+     * @param {HttpOptions=} [options=undefined] Optional request settings.
      * @return {HttpTask} The running or queued operation. Its {@link HttpTask#Result Result} Promise resolves to a {@link HttpDownloadResponse}, or rejects on cancellation or failure (see {@link HttpTask}).
      * @throws {Error} If the arguments are invalid or the operation cannot be started.
      * @example
@@ -133,6 +135,7 @@ let http = {
      *     if (activeTask) activeTask.Abort();
      * }
      * @sourceFile ../../component/samples/basic/Network.js
+     * @sourceFile ../../component/samples/complete/js/thumbs.js
      * @see http.RequestAsync
      * @worker
      */

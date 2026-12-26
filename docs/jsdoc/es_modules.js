@@ -87,7 +87,7 @@
  * console.log(import.meta.url);
  * ```
  *
- * <h2>include()</h2>
+ * <h2>{@link include}</h2>
  * {@link include include} is not available while executing an ES module. Use static <b>import</b> statements instead.
  *
  * <h2>Error handling</h2>

@@ -17,7 +17,7 @@
 function on_always_on_top_changed(state) { }
 
 /**
- * Note: in order to use this callback, use {@link window.DlgCode}(DLGC_WANTCHARS).<br>
+ * To receive this callback, include {@link module:Flags.DLGC_WANTCHARS DLGC_WANTCHARS} in {@link window.DlgCode}.<br>
  * See {@link module:Flags.DLGC_WANTCHARS DLGC_WANTCHARS}
  *
  * @memberof module:Callbacks
@@ -26,8 +26,9 @@ function on_always_on_top_changed(state) { }
 function on_char(code) { }
 
 /**
- * Called when colours are changed via default UI/columns UI preferences.<br>
- * Note: use {@link window.GetColourCUI} / {@link window.GetColourDUI} to get new colours.
+ * Called when the host interface reports a colour change. Read {@link window.IsDark}
+ * here to update a cached palette. To use the current interface colours, call
+ * {@link window.GetColourDUI} for Default UI or {@link window.GetColourCUI} for Columns UI.
  * 
  * @memberof module:Callbacks
  */
@@ -120,7 +121,8 @@ function on_focus(is_focused) { }
 function on_font_changed() { }
 
 /**
- * Called when thread created by {@link utils.GetAlbumArtAsync} or {@link utils.GetAlbumArtAsyncV2} is done.
+ * Called when {@link utils.GetAlbumArtAsync} completes.<br>
+ * If the panel script is unloaded before delivery, the result is discarded.
  *
  * @memberof module:Callbacks
  * @param {FbMetadbHandle} handle
@@ -196,7 +198,7 @@ function on_item_played(handle) { }
 
 /**
  * Requires "Grab focus" enabled in the Configuration window.<br>
- * In order to use arrow keys, use {@link window.DlgCode}(DLGC_WANTARROWS) (see {@link module:Flags.DLGC_WANTARROWS DLGC_WANTARROWS}).<br>
+ * To receive arrow keys, include {@link module:Flags.DLGC_WANTARROWS DLGC_WANTARROWS} in {@link window.DlgCode}.<br>
  * <br>
  * Note: keyboard shortcuts defined in the main preferences are always executed first
  * and are not passed to the callback.
@@ -208,7 +210,7 @@ function on_key_down(vkey) { }
 
 /**
  * Requires "Grab focus" enabled in the Configuration window.<br>
- * In order to use arrow keys, use {@link window.DlgCode}(DLGC_WANTARROWS) (see {@link module:Flags.DLGC_WANTARROWS DLGC_WANTARROWS}).
+ * To receive arrow keys, include {@link module:Flags.DLGC_WANTARROWS DLGC_WANTARROWS} in {@link window.DlgCode}.
  *
  * @memberof module:Callbacks
  * @param {number} vkey Virtual Key Code (for example {@link module:Flags.VK_LEFT VK_LEFT}), refer to {@link http://msdn.microsoft.com/en-us/library/ms927178.aspx}
@@ -234,7 +236,8 @@ function on_library_items_changed(handle_list) { }
 function on_library_items_removed(handle_list) { }
 
 /**
- * Called when thread created by {@link gdi.LoadImageAsync} is done.
+ * Called when {@link gdi.LoadImageAsync} or {@link d2d.LoadImageAsync} completes.<br>
+ * If the panel script is unloaded before delivery, the result is discarded.
  *
  * @memberof module:Callbacks
  * @param {number} cookie the return value from the {@link gdi.LoadImageAsync} call
@@ -441,12 +444,27 @@ function on_notify_data(name, info) { }
 function on_output_device_changed() { }
 
 /**
- * Called when window is ready to draw.
+ * Called once per paint operation for both GDI and Direct2D. Coordinates are in panel client pixels.<br>
+ * By default the callback receives five arguments describing the graphics context and the bounding
+ * rectangle of the update. Set {@link window.UseUpdateRegion} to <b>true</b> to receive the sixth argument, <b>rects</b>.<br>
+ * Windows can merge or split requests from {@link window.RepaintRect}. The rectangles are sorted
+ * from top to bottom and left to right and do not overlap. A rectangular update, including a full
+ * repaint, has one entry. An empty update has none. When the region is unavailable or the panel
+ * supplies a background to pseudo-transparent children, the list falls back to the bounds.<br>
+ * Direct2D uses a bounding clip for script drawing. When skipping content between rectangles,
+ * keep your background and translucent drawing inside the updated areas. Use separate fills or
+ * a matching {@link D2DGraphics#PushClip D2DGraphics.PushClip} and {@link D2DGraphics#PopClip D2DGraphics.PopClip} pair for each rectangle. Use {@link window.Repaint} for a full repaint.
  *
  * @memberof module:Callbacks
- * @param {GdiGraphics} gr
+ * @param {D2DGraphics|GdiGraphics} gr Current graphics context.
+ * @param {number} x Left edge of the bounding rectangle.
+ * @param {number} y Top edge of the bounding rectangle.
+ * @param {number} width Width of the bounding rectangle.
+ * @param {number} height Height of the bounding rectangle.
+ * @param {Object[]} [rects] Array of rectangles with integer <b>x</b>, <b>y</b>, <b>width</b> and <b>height</b> fields.
+ * @sourceFile ../../component/samples/basic/Paint Rectangles.js
  */
-function on_paint(gr) { }
+function on_paint(gr, x, y, width, height, rects) { }
 
 /**
  * Called when "playback follow cursor" state is changed.
