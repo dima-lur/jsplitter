@@ -685,7 +685,7 @@ window.SetInterval(() =&gt; { window.Repaint(); }, <span class="tok-number">50</
                 <div class="eyebrow"><span class="kind kind-property">property</span></div>
                 <h2><a class="anchor" href="#HandOnButtons">HandOnButtons</a></h2>
             </div>
-            <div class="source-location">jsdoc/window.js:804</div>
+            <div class="source-location">jsdoc/window.js:808</div>
         </header>
         <pre class="signature"><code>HandOnButtons: boolean = false</code></pre>
         
@@ -1124,7 +1124,7 @@ window.SetInterval(() =&gt; { window.Repaint(); }, <span class="tok-number">50</
                 <div class="eyebrow"><span class="kind kind-property">property</span></div>
                 <h2><a class="anchor" href="#TrackMouseEnterLeaveOnPanels">TrackMouseEnterLeaveOnPanels</a></h2>
             </div>
-            <div class="source-location">jsdoc/window.js:813</div>
+            <div class="source-location">jsdoc/window.js:817</div>
         </header>
         <pre class="signature"><code>TrackMouseEnterLeaveOnPanels: boolean = false</code></pre>
         
@@ -1146,7 +1146,7 @@ window.SetInterval(() =&gt; { window.Repaint(); }, <span class="tok-number">50</
                 <div class="eyebrow"><span class="kind kind-property">property</span></div>
                 <h2><a class="anchor" href="#TrackMouseMoveOnPanels">TrackMouseMoveOnPanels</a></h2>
             </div>
-            <div class="source-location">jsdoc/window.js:823</div>
+            <div class="source-location">jsdoc/window.js:827</div>
         </header>
         <pre class="signature"><code>TrackMouseMoveOnPanels: boolean = false</code></pre>
         
@@ -1308,7 +1308,7 @@ window.SetInterval(() =&gt; { window.Repaint(); }, <span class="tok-number">50</
                 <div class="eyebrow"><span class="kind kind-method">method</span></div>
                 <h2><a class="anchor" href="#CreateButton">CreateButton</a></h2>
             </div>
-            <div class="source-location">jsdoc/window.js:750</div>
+            <div class="source-location">jsdoc/window.js:754</div>
         </header>
         <pre class="signature"><code>CreateButton(x, y, images, hover_images)</code></pre>
         
@@ -1577,7 +1577,7 @@ window.SetInterval(() =&gt; { window.Repaint(); }, <span class="tok-number">50</
                 <div class="eyebrow"><span class="kind kind-method">method</span></div>
                 <h2><a class="anchor" href="#GetButton">GetButton</a></h2>
             </div>
-            <div class="source-location">jsdoc/window.js:777</div>
+            <div class="source-location">jsdoc/window.js:781</div>
         </header>
         <pre class="signature"><code>GetButton(id)</code></pre>
         
@@ -1810,7 +1810,7 @@ window.SetInterval(() =&gt; { window.Repaint(); }, <span class="tok-number">50</
                 <div class="eyebrow"><span class="kind kind-method">method</span></div>
                 <h2><a class="anchor" href="#GetPanel">GetPanel</a></h2>
             </div>
-            <div class="source-location">jsdoc/window.js:728</div>
+            <div class="source-location">jsdoc/window.js:732</div>
         </header>
         <pre class="signature"><code>GetPanel(caption)</code></pre>
         
@@ -1847,7 +1847,7 @@ window.SetInterval(() =&gt; { window.Repaint(); }, <span class="tok-number">50</
                 <div class="eyebrow"><span class="kind kind-method">method</span></div>
                 <h2><a class="anchor" href="#GetPanelByIndex">GetPanelByIndex</a></h2>
             </div>
-            <div class="source-location">jsdoc/window.js:742</div>
+            <div class="source-location">jsdoc/window.js:746</div>
         </header>
         <pre class="signature"><code>GetPanelByIndex(index)</code></pre>
         
@@ -1884,7 +1884,7 @@ window.SetInterval(() =&gt; { window.Repaint(); }, <span class="tok-number">50</
                 <div class="eyebrow"><span class="kind kind-method">method</span></div>
                 <h2><a class="anchor" href="#GetPanelCount">GetPanelCount</a></h2>
             </div>
-            <div class="source-location">jsdoc/window.js:736</div>
+            <div class="source-location">jsdoc/window.js:740</div>
         </header>
         <pre class="signature"><code>GetPanelCount()</code></pre>
         
@@ -2005,22 +2005,28 @@ window.SetInterval(() =&gt; { window.Repaint(); }, <span class="tok-number">50</
     <article class="api-item" id="NotifyOthers" data-kind="method" data-name="notifyothers">
         <header class="api-item-header">
             <div>
-                <div class="eyebrow"><span class="kind kind-method">method</span></div>
+                <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag deprecated">deprecated</span></div>
                 <h2><a class="anchor" href="#NotifyOthers">NotifyOthers</a></h2>
             </div>
             <div class="source-location">jsdoc/window.js:566</div>
         </header>
         <pre class="signature"><code>NotifyOthers(name, info)</code></pre>
-        
-        <div class="description"><p>This will <b>synchronously</b> trigger <a href="module-Callbacks.html#on_notify_data">on_notify_data</a> with <b>name</b> and <b>info</b> in other panels.<br> <b>!!! Beware !!!</b>: data passed via <b>info</b> argument must NOT be used or modified in the source panel after invoking this method.</p>
+        <div class="notice notice-deprecated"><b>Deprecated.</b> <p>A future release of JSplitter will remove <b>window.NotifyOthers</b>, <a href="module-Callbacks.html#on_notify_data">on_notify_data</a> and the underlying synchronous notification mechanism. Do not use this API in new scripts. Migrate existing scripts to <a href="BroadcastChannel.html#BroadcastChannel">BroadcastChannel</a>.</p></div>
+        <div class="description"><p>Calls <a href="module-Callbacks.html#on_notify_data">on_notify_data</a> <b>synchronously</b> in other panels. Each callback runs before <b>NotifyOthers</b> returns.</p>
 <div class="doc-note warning">
-<b>Legacy compatibility API</b><br>Existing scripts can keep using <a href="window.html#NotifyOthers">NotifyOthers</a> unchanged. For new asynchronous structured-clone messaging between panels and Workers, prefer <a href="BroadcastChannel.html#BroadcastChannel">BroadcastChannel</a>.<br></div></div>
+    <b>Migration required</b><br>
+    Update both senders and receivers. <a href="BroadcastChannel.html#BroadcastChannel">BroadcastChannel</a> delivers messages asynchronously and gives each receiver its own copy of the data.
+    Code that relies on a reply before <b>NotifyOthers</b> returns must handle the reply asynchronously.<br>
+    <b>Shared data in existing scripts</b><br>
+    All receivers share the same <b>info</b> value. Do not modify it in a receiving panel or reuse it in the sending panel after the call.
+    If a receiver needs the data later, copy it before <a href="module-Callbacks.html#on_notify_data">on_notify_data</a> returns.
+</div></div>
         
         <section class="member-section">
             <h3>Parameters</h3>
             <div class="table-wrap"><table class="params-table">
                 <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
-                <tbody><tr><td><code>name</code></td><td><code>string</code></td><td></td></tr><tr><td><code>info</code></td><td><code>*</code></td><td></td></tr></tbody>
+                <tbody><tr><td><code>name</code></td><td><code>string</code></td><td><p>Notification name.</p></td></tr><tr><td><code>info</code></td><td><code>*</code></td><td><p>Data shared with the receiving panels.</p></td></tr></tbody>
             </table></div>
         </section>
         
@@ -2031,13 +2037,9 @@ window.SetInterval(() =&gt; { window.Repaint(); }, <span class="tok-number">50</
         
         <section class="member-section">
             <h3>Example</h3>
-            <pre class="example"><code><span class="tok-keyword">let</span> data = { 
-   <span class="tok-comment">// some data</span>
-};
-window.NotifyOthers(<span class="tok-string">&#39;have_some_data&#39;</span>, data);
-
-data = <span class="tok-literal">null</span>; <span class="tok-comment">// stop using the object immediately</span>
-<span class="tok-comment">// AddSomeAdditionalValues(data); // don&#39;t try to modify it, since it will affect the object in the other panel as well</span></code></pre>
+            <pre class="example"><code><span class="tok-comment">// Send a notification using BroadcastChannel.</span>
+<span class="tok-keyword">const</span> channel = <span class="tok-keyword">new</span> BroadcastChannel(<span class="tok-string">&#39;titleChanged&#39;</span>);
+channel.postMessage({ title: <span class="tok-string">&#39;Example&#39;</span> });</code></pre>
         </section>
         
         
@@ -2049,7 +2051,7 @@ data = <span class="tok-literal">null</span>; <span class="tok-comment">// stop 
                 <div class="eyebrow"><span class="kind kind-method">method</span></div>
                 <h2><a class="anchor" href="#RadioButtons">RadioButtons</a></h2>
             </div>
-            <div class="source-location">jsdoc/window.js:784</div>
+            <div class="source-location">jsdoc/window.js:788</div>
         </header>
         <pre class="signature"><code>RadioButtons(buttons)</code></pre>
         
@@ -2090,7 +2092,7 @@ window.RadioButtons([a, b, c]);
                 <div class="eyebrow"><span class="kind kind-method">method</span></div>
                 <h2><a class="anchor" href="#Reload">Reload</a></h2>
             </div>
-            <div class="source-location">jsdoc/window.js:586</div>
+            <div class="source-location">jsdoc/window.js:590</div>
         </header>
         <pre class="signature"><code>Reload(clear_properties)</code></pre>
         
@@ -2119,7 +2121,7 @@ window.RadioButtons([a, b, c]);
                 <div class="eyebrow"><span class="kind kind-method">method</span></div>
                 <h2><a class="anchor" href="#RemoveButton">RemoveButton</a></h2>
             </div>
-            <div class="source-location">jsdoc/window.js:798</div>
+            <div class="source-location">jsdoc/window.js:802</div>
         </header>
         <pre class="signature"><code>RemoveButton(button)</code></pre>
         
@@ -2148,7 +2150,7 @@ window.RadioButtons([a, b, c]);
                 <div class="eyebrow"><span class="kind kind-method">method</span></div>
                 <h2><a class="anchor" href="#Repaint">Repaint</a></h2>
             </div>
-            <div class="source-location">jsdoc/window.js:593</div>
+            <div class="source-location">jsdoc/window.js:597</div>
         </header>
         <pre class="signature"><code>Repaint(force)</code></pre>
         
@@ -2177,7 +2179,7 @@ window.RadioButtons([a, b, c]);
                 <div class="eyebrow"><span class="kind kind-method">method</span></div>
                 <h2><a class="anchor" href="#RepaintRect">RepaintRect</a></h2>
             </div>
-            <div class="source-location">jsdoc/window.js:602</div>
+            <div class="source-location">jsdoc/window.js:606</div>
         </header>
         <pre class="signature"><code>RepaintRect(x, y, w, h, force)</code></pre>
         
@@ -2206,7 +2208,7 @@ window.RadioButtons([a, b, c]);
                 <div class="eyebrow"><span class="kind kind-method">method</span></div>
                 <h2><a class="anchor" href="#SetCursor">SetCursor</a></h2>
             </div>
-            <div class="source-location">jsdoc/window.js:617</div>
+            <div class="source-location">jsdoc/window.js:621</div>
         </header>
         <pre class="signature"><code>SetCursor(id)</code></pre>
         
@@ -2235,7 +2237,7 @@ window.RadioButtons([a, b, c]);
                 <div class="eyebrow"><span class="kind kind-method">method</span></div>
                 <h2><a class="anchor" href="#SetImePosition">SetImePosition</a></h2>
             </div>
-            <div class="source-location">jsdoc/window.js:625</div>
+            <div class="source-location">jsdoc/window.js:629</div>
         </header>
         <pre class="signature"><code>SetImePosition(x, y)</code></pre>
         
@@ -2268,7 +2270,7 @@ window.RadioButtons([a, b, c]);
                 <div class="eyebrow"><span class="kind kind-method">method</span></div>
                 <h2><a class="anchor" href="#SetInterval">SetInterval</a></h2>
             </div>
-            <div class="source-location">jsdoc/window.js:639</div>
+            <div class="source-location">jsdoc/window.js:643</div>
         </header>
         <pre class="signature"><code>SetInterval(func, delay)</code></pre>
         
@@ -2305,7 +2307,7 @@ window.RadioButtons([a, b, c]);
                 <div class="eyebrow"><span class="kind kind-method">method</span></div>
                 <h2><a class="anchor" href="#SetProperties">SetProperties</a></h2>
             </div>
-            <div class="source-location">jsdoc/window.js:650</div>
+            <div class="source-location">jsdoc/window.js:654</div>
         </header>
         <pre class="signature"><code>SetProperties(values, reload_panel)</code></pre>
         
@@ -2339,7 +2341,7 @@ window.SetProperties(values);</code></pre>
                 <div class="eyebrow"><span class="kind kind-method">method</span></div>
                 <h2><a class="anchor" href="#SetProperty">SetProperty</a></h2>
             </div>
-            <div class="source-location">jsdoc/window.js:663</div>
+            <div class="source-location">jsdoc/window.js:667</div>
         </header>
         <pre class="signature"><code>SetProperty(name, val)</code></pre>
         
@@ -2368,7 +2370,7 @@ window.SetProperties(values);</code></pre>
                 <div class="eyebrow"><span class="kind kind-method">method</span></div>
                 <h2><a class="anchor" href="#SetShortcutFilter">SetShortcutFilter</a></h2>
             </div>
-            <div class="source-location">jsdoc/window.js:677</div>
+            <div class="source-location">jsdoc/window.js:681</div>
         </header>
         <pre class="signature"><code>SetShortcutFilter(enabled, type_only, suppress_children)</code></pre>
         
@@ -2397,7 +2399,7 @@ window.SetProperties(values);</code></pre>
                 <div class="eyebrow"><span class="kind kind-method">method</span></div>
                 <h2><a class="anchor" href="#SetTimeout">SetTimeout</a></h2>
             </div>
-            <div class="source-location">jsdoc/window.js:686</div>
+            <div class="source-location">jsdoc/window.js:690</div>
         </header>
         <pre class="signature"><code>SetTimeout(func, delay)</code></pre>
         
@@ -2434,7 +2436,7 @@ window.SetProperties(values);</code></pre>
                 <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag deprecated">deprecated</span></div>
                 <h2><a class="anchor" href="#ShowConfigure">ShowConfigure</a></h2>
             </div>
-            <div class="source-location">jsdoc/window.js:697</div>
+            <div class="source-location">jsdoc/window.js:701</div>
         </header>
         <pre class="signature"><code>ShowConfigure()</code></pre>
         <div class="notice notice-deprecated"><b>Deprecated.</b></div>
@@ -2456,7 +2458,7 @@ window.SetProperties(values);</code></pre>
                 <div class="eyebrow"><span class="kind kind-method">method</span></div>
                 <h2><a class="anchor" href="#ShowConfigureV2">ShowConfigureV2</a></h2>
             </div>
-            <div class="source-location">jsdoc/window.js:708</div>
+            <div class="source-location">jsdoc/window.js:712</div>
         </header>
         <pre class="signature"><code>ShowConfigureV2()</code></pre>
         
@@ -2478,7 +2480,7 @@ window.SetProperties(values);</code></pre>
                 <div class="eyebrow"><span class="kind kind-method">method</span></div>
                 <h2><a class="anchor" href="#ShowPanelList">ShowPanelList</a></h2>
             </div>
-            <div class="source-location">jsdoc/window.js:714</div>
+            <div class="source-location">jsdoc/window.js:718</div>
         </header>
         <pre class="signature"><code>ShowPanelList()</code></pre>
         
@@ -2500,7 +2502,7 @@ window.SetProperties(values);</code></pre>
                 <div class="eyebrow"><span class="kind kind-method">method</span></div>
                 <h2><a class="anchor" href="#ShowProperties">ShowProperties</a></h2>
             </div>
-            <div class="source-location">jsdoc/window.js:720</div>
+            <div class="source-location">jsdoc/window.js:724</div>
         </header>
         <pre class="signature"><code>ShowProperties()</code></pre>
         

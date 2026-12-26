@@ -1889,7 +1889,7 @@
     "signature": "on_notify_data(name, info)",
     "type": null,
     "value": null,
-    "description": "Called in other panels after {@link window.NotifyOthers} is executed.<br>\nThis callback belongs to the legacy {@link window.NotifyOthers NotifyOthers} compatibility path. New code that needs asynchronous structured-clone messaging between panels and/or Workers should prefer {@link BroadcastChannel}.<br>\n<br>\n<b>!!! Beware !!!</b><br>\n1. Data from <b>info</b> argument is only accessible inside {@link module:Callbacks.on_notify_data on_notify_data} callback:\n   if stored and accessed outside of the callback it will throw JS error.<br>\n   This also applies to the data produced from that <b>info</b>: e.g. storing {@link FbMetadbHandle#Path info.Path} directly (if <b>info</b> is {@link FbMetadbHandle}).<br>\n2. If you want to store the data from <b>info</b> you have to perform a deep copy:<br>\n   - <b>String(info)</b> for strings.<br>\n   - <b>JSON.parse(JSON.stringify(info))</b> for serializable objects.<br>\n   - <b>new ObjectType(info)</b> for objects that have an approppriate constructor available, e.g. {@link GdiBitmap} or {@link FbMetadbHandleList}.<br>\n3. <b>info</b> argument is shared between panels, so it should NOT be modified in any way.",
+    "description": "Called synchronously when another panel invokes {@link window.NotifyOthers}.\n<div class=\"doc-note warning\">\n    <b>Shared data in existing scripts</b><br>\n    Do not modify <b>info</b>. It is shared between panels and is valid only during this callback.\n    To retain a value, copy it before returning. This also applies to properties such as {@link FbMetadbHandle#Path info.Path}.<br>\n    Use <b>String(info)</b> for strings, <b>JSON.parse(JSON.stringify(info))</b> for JSON data or a copy constructor for supported objects such as {@link GdiBitmap} and {@link FbMetadbHandleList}.\n</div>",
     "params": [
       {
         "type": "string",
@@ -1897,7 +1897,7 @@
         "rawName": "name",
         "optional": false,
         "variadic": false,
-        "description": ""
+        "description": "Notification name."
       },
       {
         "type": "*",
@@ -1905,17 +1905,19 @@
         "rawName": "info",
         "optional": false,
         "variadic": false,
-        "description": ""
+        "description": "Data shared with the sending panel and other receivers."
       }
     ],
     "properties": [],
     "returns": null,
     "throws": [],
-    "examples": [],
+    "examples": [
+      "// Receive notifications in another panel using the same channel name.\nconst channel = new BroadcastChannel('titleChanged');\nchannel.onmessage = event => console.log(event.data.title);"
+    ],
     "sourceFiles": [],
     "readonly": false,
     "static": false,
-    "deprecated": false,
+    "deprecated": "A future release of JSplitter will remove this callback along with {@link window.NotifyOthers}. Migrate receivers to {@link BroadcastChannel#onmessage BroadcastChannel.onmessage}.",
     "worker": false,
     "mainThread": false,
     "chainable": false,
@@ -15369,7 +15371,7 @@
     ],
     "type": null,
     "value": null,
-    "description": "Named asynchronous messaging channel shared by JSplitter panel and Worker realms.<br>\n\n{@link BroadcastChannel BroadcastChannel} is the recommended API for new many-to-many communication between independent JSplitter panels and Workers. Every open channel with the same name participates in the same process-wide JSplitter namespace. A sender publishes a value with {@link BroadcastChannel#postMessage postMessage}, and every other currently open channel with that name receives a {@link MessageEvent}. The sending channel itself does not receive its own message.<br>\n\nUnlike {@link Worker#postMessage Worker.postMessage}, which addresses one specific Worker owned by one panel, {@link BroadcastChannel BroadcastChannel} is intentionally decoupled: the sender does not need to know which panels or Workers are listening.\n<div class=\"doc-note warning\">\n    <b>For new code, prefer {@link BroadcastChannel} over {@link window.NotifyOthers}.</b><br>\n    The legacy {@link window.NotifyOthers} mechanism is synchronous and exposes the same live JavaScript value to other panels. This tightly couples the sender and receivers: changes made to a shared object can be visible across panels, and notification handling can directly affect the sender's execution.<br>\n    {@link BroadcastChannel} avoids these limitations by delivering messages asynchronously and using structured clone, so each recipient receives its own independent copy of the transmitted data.<br>\n    {@link window.NotifyOthers} remains available for compatibility with existing scripts.\n</div>\n<h2>Quick start</h2>\n\nCreate two JSplitter panels.\n\nIn the first panel, create a channel and wait for messages:\n\n```js\nconst channel = new BroadcastChannel('my-script-state');\n\nchannel.onmessage = function (event) {\n    console.log('Panel A received:', event.data);\n};\n```\nThen run this code in the second panel:\n```js\nconst channel = new BroadcastChannel('my-script-state');\n\nchannel.postMessage({\n    type: 'selection-changed',\n    playlist: 3,\n    index: 34\n});\n```\nThe other panel receives an independent structured-clone copy of the object. The sending <b>channel object</b> does not receive its own post. If the same realm (panel or worker) creates a second {@link BroadcastChannel BroadcastChannel} with the same name, that second channel is a separate receiver and can receive the message.\n\n<h2>Panel and Worker use the same API</h2>\n{@link BroadcastChannel BroadcastChannel} is also available inside Workers. This makes it useful when a Worker should publish state to panels or to other Workers without routing every message through its parent Worker object.\n\n```js\n// PANEL\nconst channel = new BroadcastChannel('analysis-results');\nchannel.onmessage = event => {\n    console.log('Result:', event.data);\n};\n\nconst worker = new Worker(`\n    const channel = new BroadcastChannel('analysis-results');\n\n    channel.postMessage({\n        type: 'ready',\n        worker: self.name\n    });\n`, 'analyser');\n```\n\nUse direct {@link Worker#postMessage Worker.postMessage} when the message belongs to one known parent/Worker pair. Use {@link BroadcastChannel BroadcastChannel} when the relationship is naturally publish/subscribe or when several panels and/or Workers may participate.\n\n<h2>Channel names and scope</h2>\nThe constructor name is converted to a string. Use a stable, sufficiently specific name such as <b>my.package.playback-state</b> to avoid accidental collisions with unrelated scripts. Symbols cannot be converted to a channel name and throw a TypeError.<br>\n\nJSplitter does not have browser origins or storage partitions. All live JSplitter panel and Worker realms inside the same foobar2000 process share one {@link BroadcastChannel BroadcastChannel} namespace. Channels do not cross process boundaries and are not persistent; closing foobar2000 destroys the namespace.\n\n<h2>Messages and structured clone</h2>\n{@link BroadcastChannel#postMessage postMessage} uses the same structured-clone infrastructure as Worker messaging. Ordinary supported JavaScript values are copied, and supported JSplitter host wrappers can be reconstructed in the destination realm. See the <b>Host objects in messages</b> section of {@link Worker} for the current cloneable host-object list.<br>\n\n<h2>No ownership transfer</h2>\n{@link BroadcastChannel BroadcastChannel} has <b>no transfer-list argument</b>. Its {@link BroadcastChannel#postMessage postMessage} accepts the message value only. This is different from direct {@link Worker#postMessage Worker.postMessage} and Worker-global {@link WorkerGlobalScope#postMessage postMessage}, where a second transfer-list argument can move ownership of selected transferable objects to one specific destination.<br>\n\nA broadcast may have zero, one, or many receivers. There is no single receiver that can take ownership of a transferred resource, so {@link BroadcastChannel BroadcastChannel} always uses clone semantics. If a host object is cloneable, every receiver gets its own reconstructed representation and the sender's source object remains usable. No object is detached by {@link BroadcastChannel BroadcastChannel}.<br>\n\n```js\n// BroadcastChannel: clone. The sender keeps a usable bitmap.\nconst channel = new BroadcastChannel('artwork');\nchannel.postMessage({ bitmap: bitmap });\n// bitmap is still usable here\n\n// Direct Worker messaging: transfer ownership to one Worker.\nworker.postMessage({ bitmap: bitmap }, [bitmap]);\n// bitmap is detached here after a successful transfer\n```\n\nUse {@link BroadcastChannel BroadcastChannel} when several independent panels and/or Workers should receive cloned data by channel name. Use direct Worker messaging when one known destination should take ownership of a transferable resource. See <b>Transferring ownership</b> in {@link Worker} for the transfer model and the current transferable host-object list.<br>\n\nSerialization is performed synchronously by {@link BroadcastChannel#postMessage postMessage}. Before delivering the message, JSplitter first serializes it for all current receivers. If serialization fails for any receiver, {@link BroadcastChannel#postMessage postMessage} throws and no message is delivered, preventing a partial broadcast.\n\nSerialization is also performed when there are no receivers. This matches the Web API behaviour, where posting a value that cannot be cloned can still throw even if nobody is listening.\n\n<div class=\"doc-note warning\"><b>JSplitter implementation note:</b><br>\nJSplitter currently performs an independent structured serialization for each receiver because some native host-object snapshots are destination-owned. Consequently, side-effectful getters or Proxy traps in the value being serialized can run once per receiver. Avoid side effects in values passed to {@link BroadcastChannel#postMessage postMessage}.</div>\n\n<h2>Receiving messages</h2>\nUse {@link BroadcastChannel#onmessage onmessage} or the inherited {@link EventTarget#addEventListener addEventListener} API. Delivery is asynchronous. Messages posted sequentially by one sender are queued in the same order for a given receiver.\n\nTrusted {@link BroadcastChannel BroadcastChannel} <b>message</b> events are {@link MessageEvent} objects. In JSplitter they use:\n<ul class=\"doc-article-list\">\n<li>{@link MessageEvent#data event.data} — the reconstructed payload.</li>\n<li>{@link MessageEvent#origin event.origin} — empty string.</li>\n<li>{@link MessageEvent#source event.source} — <b>null</b>.</li>\n<li>{@link MessageEvent#ports event.ports} — empty frozen array.</li>\n<li>{@link MessageEvent#direction event.direction} — <b>\"broadcast\"</b>.</li>\n</ul>\n\nIf a receiver cannot reconstruct a serialized value, its {@link BroadcastChannel#onmessageerror onmessageerror} handler receives a {@link MessageEvent MessageEvent} whose {@link MessageEvent#data MessageEvent.data} is <b>null</b>, {@link MessageEvent#direction MessageEvent.direction} is <b>\"broadcast\"</b>, and {@link MessageEvent#errorMessage errorMessage} contains a JSplitter diagnostic string.\n\n<h2>Lifetime and {@link BroadcastChannel#close close}</h2>\nCall {@link BroadcastChannel#close close} when a {@link BroadcastChannel BroadcastChannel} instance is no longer needed. This disconnects only that instance from the named channel: it can no longer send or receive messages, while other instances with the same name continue to work normally. Closing is idempotent. A queued delivery is ignored if the destination instance is closed before it runs.\n\nJSplitter automatically cleans up channels when a panel script is reloaded/unloaded or when a Worker terminates. An open channel with a <b>message</b> or <b>messageerror</b> listener is kept alive while its realm lives, matching the useful lifetime behaviour of the Web API; closing the channel releases that listener root. An unreachable open channel with no message listeners may be garbage-collected and removed automatically.\n\nFor the browser API model, see {@link https://html.spec.whatwg.org/multipage/web-messaging.html#broadcasting-to-other-browsing-contexts HTML Living Standard: BroadcastChannel}.",
+    "description": "Named asynchronous messaging channel shared by JSplitter panel and Worker realms.<br>\n\n{@link BroadcastChannel BroadcastChannel} is the recommended API for new many-to-many communication between independent JSplitter panels and Workers. Every open channel with the same name participates in the same process-wide JSplitter namespace. A sender publishes a value with {@link BroadcastChannel#postMessage postMessage}, and every other currently open channel with that name receives a {@link MessageEvent}. The sending channel itself does not receive its own message.<br>\n\nUnlike {@link Worker#postMessage Worker.postMessage}, which addresses one specific Worker owned by one panel, {@link BroadcastChannel BroadcastChannel} is intentionally decoupled: the sender does not need to know which panels or Workers are listening.\n<div class=\"doc-note warning\">\n    <b>Migrating from {@link window.NotifyOthers}</b><br>\n    A future release of JSplitter will remove {@link window.NotifyOthers} and {@link module:Callbacks.on_notify_data on_notify_data}.\n    Replace both ends of the synchronous notification with channels that share the same name.\n    {@link BroadcastChannel} delivers a separate copy to each receiver asynchronously.\n    If the sender needs a result, have the receiver send a reply and handle it in {@link BroadcastChannel#onmessage onmessage}.\n</div>\n<h2>Quick start</h2>\n\nCreate two JSplitter panels.\n\nIn the first panel, create a channel and wait for messages:\n\n```js\nconst channel = new BroadcastChannel('my-script-state');\n\nchannel.onmessage = function (event) {\n    console.log('Panel A received:', event.data);\n};\n```\nThen run this code in the second panel:\n```js\nconst channel = new BroadcastChannel('my-script-state');\n\nchannel.postMessage({\n    type: 'selection-changed',\n    playlist: 3,\n    index: 34\n});\n```\nThe other panel receives an independent structured-clone copy of the object. The sending <b>channel object</b> does not receive its own post. If the same realm (panel or worker) creates a second {@link BroadcastChannel BroadcastChannel} with the same name, that second channel is a separate receiver and can receive the message.\n\n<h2>Panel and Worker use the same API</h2>\n{@link BroadcastChannel BroadcastChannel} is also available inside Workers. This makes it useful when a Worker should publish state to panels or to other Workers without routing every message through its parent Worker object.\n\n```js\n// PANEL\nconst channel = new BroadcastChannel('analysis-results');\nchannel.onmessage = event => {\n    console.log('Result:', event.data);\n};\n\nconst worker = new Worker(`\n    const channel = new BroadcastChannel('analysis-results');\n\n    channel.postMessage({\n        type: 'ready',\n        worker: self.name\n    });\n`, 'analyser');\n```\n\nUse direct {@link Worker#postMessage Worker.postMessage} when the message belongs to one known parent/Worker pair. Use {@link BroadcastChannel BroadcastChannel} when the relationship is naturally publish/subscribe or when several panels and/or Workers may participate.\n\n<h2>Channel names and scope</h2>\nThe constructor name is converted to a string. Use a stable, sufficiently specific name such as <b>my.package.playback-state</b> to avoid accidental collisions with unrelated scripts. Symbols cannot be converted to a channel name and throw a TypeError.<br>\n\nJSplitter does not have browser origins or storage partitions. All live JSplitter panel and Worker realms inside the same foobar2000 process share one {@link BroadcastChannel BroadcastChannel} namespace. Channels do not cross process boundaries and are not persistent; closing foobar2000 destroys the namespace.\n\n<h2>Messages and structured clone</h2>\n{@link BroadcastChannel#postMessage postMessage} uses the same structured-clone infrastructure as Worker messaging. Ordinary supported JavaScript values are copied, and supported JSplitter host wrappers can be reconstructed in the destination realm. See the <b>Host objects in messages</b> section of {@link Worker} for the current cloneable host-object list.<br>\n\n<h2>No ownership transfer</h2>\n{@link BroadcastChannel BroadcastChannel} has <b>no transfer-list argument</b>. Its {@link BroadcastChannel#postMessage postMessage} accepts the message value only. This is different from direct {@link Worker#postMessage Worker.postMessage} and Worker-global {@link WorkerGlobalScope#postMessage postMessage}, where a second transfer-list argument can move ownership of selected transferable objects to one specific destination.<br>\n\nA broadcast may have zero, one, or many receivers. There is no single receiver that can take ownership of a transferred resource, so {@link BroadcastChannel BroadcastChannel} always uses clone semantics. If a host object is cloneable, every receiver gets its own reconstructed representation and the sender's source object remains usable. No object is detached by {@link BroadcastChannel BroadcastChannel}.<br>\n\n```js\n// BroadcastChannel: clone. The sender keeps a usable bitmap.\nconst channel = new BroadcastChannel('artwork');\nchannel.postMessage({ bitmap: bitmap });\n// bitmap is still usable here\n\n// Direct Worker messaging: transfer ownership to one Worker.\nworker.postMessage({ bitmap: bitmap }, [bitmap]);\n// bitmap is detached here after a successful transfer\n```\n\nUse {@link BroadcastChannel BroadcastChannel} when several independent panels and/or Workers should receive cloned data by channel name. Use direct Worker messaging when one known destination should take ownership of a transferable resource. See <b>Transferring ownership</b> in {@link Worker} for the transfer model and the current transferable host-object list.<br>\n\nSerialization is performed synchronously by {@link BroadcastChannel#postMessage postMessage}. Before delivering the message, JSplitter first serializes it for all current receivers. If serialization fails for any receiver, {@link BroadcastChannel#postMessage postMessage} throws and no message is delivered, preventing a partial broadcast.\n\nSerialization is also performed when there are no receivers. This matches the Web API behaviour, where posting a value that cannot be cloned can still throw even if nobody is listening.\n\n<div class=\"doc-note warning\"><b>JSplitter implementation note:</b><br>\nJSplitter currently performs an independent structured serialization for each receiver because some native host-object snapshots are destination-owned. Consequently, side-effectful getters or Proxy traps in the value being serialized can run once per receiver. Avoid side effects in values passed to {@link BroadcastChannel#postMessage postMessage}.</div>\n\n<h2>Receiving messages</h2>\nUse {@link BroadcastChannel#onmessage onmessage} or the inherited {@link EventTarget#addEventListener addEventListener} API. Delivery is asynchronous. Messages posted sequentially by one sender are queued in the same order for a given receiver.\n\nTrusted {@link BroadcastChannel BroadcastChannel} <b>message</b> events are {@link MessageEvent} objects. In JSplitter they use:\n<ul class=\"doc-article-list\">\n<li>{@link MessageEvent#data event.data} — the reconstructed payload.</li>\n<li>{@link MessageEvent#origin event.origin} — empty string.</li>\n<li>{@link MessageEvent#source event.source} — <b>null</b>.</li>\n<li>{@link MessageEvent#ports event.ports} — empty frozen array.</li>\n<li>{@link MessageEvent#direction event.direction} — <b>\"broadcast\"</b>.</li>\n</ul>\n\nIf a receiver cannot reconstruct a serialized value, its {@link BroadcastChannel#onmessageerror onmessageerror} handler receives a {@link MessageEvent MessageEvent} whose {@link MessageEvent#data MessageEvent.data} is <b>null</b>, {@link MessageEvent#direction MessageEvent.direction} is <b>\"broadcast\"</b>, and {@link MessageEvent#errorMessage errorMessage} contains a JSplitter diagnostic string.\n\n<h2>Lifetime and {@link BroadcastChannel#close close}</h2>\nCall {@link BroadcastChannel#close close} when a {@link BroadcastChannel BroadcastChannel} instance is no longer needed. This disconnects only that instance from the named channel: it can no longer send or receive messages, while other instances with the same name continue to work normally. Closing is idempotent. A queued delivery is ignored if the destination instance is closed before it runs.\n\nJSplitter automatically cleans up channels when a panel script is reloaded/unloaded or when a Worker terminates. An open channel with a <b>message</b> or <b>messageerror</b> listener is kept alive while its realm lives, matching the useful lifetime behaviour of the Web API; closing the channel releases that listener root. An unreachable open channel with no message listeners may be garbage-collected and removed automatically.\n\nFor the browser API model, see {@link https://html.spec.whatwg.org/multipage/web-messaging.html#broadcasting-to-other-browsing-contexts HTML Living Standard: BroadcastChannel}.",
     "params": [
       {
         "type": "*",
@@ -15436,7 +15438,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/broadcast_channel.js",
-      "line": 130
+      "line": 131
     }
   },
   {
@@ -15467,7 +15469,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/broadcast_channel.js",
-      "line": 138
+      "line": 139
     }
   },
   {
@@ -15498,7 +15500,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/broadcast_channel.js",
-      "line": 146
+      "line": 147
     }
   },
   {
@@ -15547,7 +15549,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/broadcast_channel.js",
-      "line": 154
+      "line": 155
     }
   },
   {
@@ -15578,7 +15580,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/broadcast_channel.js",
-      "line": 166
+      "line": 167
     }
   },
   {
@@ -44198,7 +44200,7 @@
     "signature": "ZipArchive()",
     "type": null,
     "value": null,
-    "description": "Created by {@link zip.Create} or {@link zip.Open}. Editing methods return the same archive for method chaining.\nEdits are queued in call order. {@link ZipArchive#Count Count}, {@link ZipArchive#GetEntry GetEntry},\n{@link ZipArchive#GetEntries GetEntries}, reads, tests and extraction use the last saved contents until\n{@link ZipArchive#SaveAsync SaveAsync} succeeds. Each successful save replaces that snapshot and clears the queue.\n\nOnly one task can run per archive. Wait for {@link ZipTask#Result ZipTask.Result} before editing, closing or starting another task.\nExamples below use `archive` for an open archive and `await` inside an async function.\n\n<h3>Entry patterns</h3>\n{@link ZipArchive#GetEntries GetEntries}, {@link ZipArchive#Remove Remove} and {@link ZipArchive#ExtractAsync ExtractAsync}\nmatch the entire path from the archive root. Matching is case-sensitive, so `*.txt` skips `README.TXT`.\nBoth slash styles work. The JavaScript strings `'docs/**&#47;*.txt'` and `'docs\\\\**\\\\*.txt'` select the same files.\nAbsolute paths and `..` are rejected.\n\n<div class=\"table-wrap\"><table>\n<thead><tr><th>Pattern</th><th>What it selects</th><th>Matching paths</th></tr></thead>\n<tbody>\n<tr><td>`*.txt`</td><td>Text files at the root. `*` matches zero or more characters within one name.</td><td>`readme.txt`</td></tr>\n<tr><td>`docs/*.txt`</td><td>Text files directly inside `docs`.</td><td>`docs/a.txt`, `docs/notes.txt`</td></tr>\n<tr><td>`docs/?.txt`</td><td>Exactly one Unicode character before `.txt`.</td><td>`docs/a.txt`, `docs/Я.txt`</td></tr>\n<tr><td>`docs/**&#47;*.txt`</td><td>Text files anywhere under `docs`. Only a standalone `**` path component spans zero or more directory levels.</td><td>`docs/a.txt`, `docs/en/a.txt`</td></tr>\n<tr><td>`**&#47;cover.jpg`</td><td>Files named `cover.jpg` at any depth, including the root.</td><td>`cover.jpg`, `art/front/cover.jpg`</td></tr>\n<tr><td>`docs/`</td><td>The directory entry, if present, and its entire subtree.</td><td>`docs/`, `docs/en/`, `docs/en/logo.png`</td></tr>\n<tr><td>`**`</td><td>Every entry, including explicit directories.</td><td>`readme.txt`, `docs/`, `docs/en/a.txt`</td></tr>\n</tbody>\n</table></div>\n\nPass a nonempty array to match any of its patterns. Overlapping patterns select each entry once.\nFor example, `['docs/', 'docs/*.txt']` selects `docs/a.txt` once. Distinct entries with the same path keep their own indices.\n\nUse an exact path or a saved index for {@link ZipArchive#GetEntry GetEntry}, {@link ZipArchive#ReadText ReadText},\n{@link ZipArchive#ReadBinary ReadBinary} and {@link ZipArchive#Rename Rename}.",
+    "description": "Created by {@link zip.Create} or {@link zip.Open}. Editing methods return the same archive for method chaining.\nEdits are queued in call order. {@link ZipArchive#Count Count}, {@link ZipArchive#GetEntry GetEntry},\n{@link ZipArchive#GetEntries GetEntries}, reads, tests and extraction use the last saved contents until\n{@link ZipArchive#SaveAsync SaveAsync} succeeds. Each successful save replaces that snapshot and clears the queue.\n\nOnly one task can run per archive. Wait for {@link ZipTask#Result ZipTask.Result} before editing, closing or starting another task.\nExamples below use <b>archive</b> for an open archive and <b>await</b> inside an async function.\n\n<h3>Entry patterns</h3>\n{@link ZipArchive#GetEntries GetEntries}, {@link ZipArchive#Remove Remove} and {@link ZipArchive#ExtractAsync ExtractAsync}\nmatch the entire path from the archive root. Matching is case-sensitive, so <b>*.txt</b> skips <b>README.TXT</b>.\nBoth slash styles work. The JavaScript strings <b>'docs/**&#47;*.txt'</b> and <b>'docs\\\\**\\\\*.txt'</b> select the same files.\nAbsolute paths and <b>..</b> are rejected.\n\n<div class=\"table-wrap\"><table>\n<thead><tr><th>Pattern</th><th>What it selects</th><th>Matching paths</th></tr></thead>\n<tbody>\n<tr><td><b>*.txt</b></td><td>Text files at the root. <b>*</b> matches zero or more characters within one name.</td><td><b>readme.txt</b></td></tr>\n<tr><td><b>docs/*.txt</b></td><td>Text files directly inside <b>docs</b>.</td><td><b>docs/a.txt</b>, <b>docs/notes.txt</b></td></tr>\n<tr><td><b>docs/?.txt</b></td><td>Exactly one Unicode character before <b>.txt</b>.</td><td><b>docs/a.txt</b>, <b>docs/Я.txt</b></td></tr>\n<tr><td><b>docs/**&#47;*.txt</b></td><td>Text files anywhere under <b>docs</b>. Only a standalone <b>**</b> path component spans zero or more directory levels.</td><td><b>docs/a.txt</b>, <b>docs/en/a.txt</b></td></tr>\n<tr><td><b>**&#47;cover.jpg</b></td><td>Files named <b>cover.jpg</b> at any depth, including the root.</td><td><b>cover.jpg</b>, <b>art/front/cover.jpg</b></td></tr>\n<tr><td><b>docs/</b></td><td>The directory entry, if present, and its entire subtree.</td><td><b>docs/</b>, <b>docs/en/</b>, <b>docs/en/logo.png</b></td></tr>\n<tr><td><b>**</b></td><td>Every entry, including explicit directories.</td><td><b>readme.txt</b>, <b>docs/</b>, <b>docs/en/a.txt</b></td></tr>\n</tbody>\n</table></div>\n\nPass a nonempty array to match any of its patterns. Overlapping patterns select each entry once.\nFor example, <b>['docs/', 'docs/*.txt']</b> selects <b>docs/a.txt</b> once. Distinct entries with the same path keep their own indices.\n\nUse an exact path or a saved index for {@link ZipArchive#GetEntry GetEntry}, {@link ZipArchive#ReadText ReadText},\n{@link ZipArchive#ReadBinary ReadBinary} and {@link ZipArchive#Rename Rename}.",
     "params": [],
     "properties": [],
     "returns": null,
@@ -58279,7 +58281,7 @@
     "signature": "NotifyOthers(name, info)",
     "type": null,
     "value": null,
-    "description": "This will <b>synchronously</b> trigger {@link module:Callbacks.on_notify_data on_notify_data} with <b>name</b> and <b>info</b> in other panels.<br>\n<b>!!! Beware !!!</b>: data passed via <b>info</b> argument must NOT be used or modified in the source panel after invoking this method.\n<div class=\"doc-note warning\">\n<b>Legacy compatibility API</b><br>Existing scripts can keep using {@link window.NotifyOthers NotifyOthers} unchanged. For new asynchronous structured-clone messaging between panels and Workers, prefer {@link BroadcastChannel}.<br></div>",
+    "description": "Calls {@link module:Callbacks.on_notify_data on_notify_data} <b>synchronously</b> in other panels.\nEach callback runs before <b>NotifyOthers</b> returns.\n\n<div class=\"doc-note warning\">\n    <b>Migration required</b><br>\n    Update both senders and receivers. {@link BroadcastChannel} delivers messages asynchronously and gives each receiver its own copy of the data.\n    Code that relies on a reply before <b>NotifyOthers</b> returns must handle the reply asynchronously.<br>\n    <b>Shared data in existing scripts</b><br>\n    All receivers share the same <b>info</b> value. Do not modify it in a receiving panel or reuse it in the sending panel after the call.\n    If a receiver needs the data later, copy it before {@link module:Callbacks.on_notify_data on_notify_data} returns.\n</div>",
     "params": [
       {
         "type": "string",
@@ -58287,7 +58289,7 @@
         "rawName": "name",
         "optional": false,
         "variadic": false,
-        "description": ""
+        "description": "Notification name."
       },
       {
         "type": "*",
@@ -58295,19 +58297,19 @@
         "rawName": "info",
         "optional": false,
         "variadic": false,
-        "description": ""
+        "description": "Data shared with the receiving panels."
       }
     ],
     "properties": [],
     "returns": null,
     "throws": [],
     "examples": [
-      "let data = { \n   // some data\n};\nwindow.NotifyOthers('have_some_data', data);\n\ndata = null; // stop using the object immediately\n// AddSomeAdditionalValues(data); // don't try to modify it, since it will affect the object in the other panel as well"
+      "// Send a notification using BroadcastChannel.\nconst channel = new BroadcastChannel('titleChanged');\nchannel.postMessage({ title: 'Example' });"
     ],
     "sourceFiles": [],
     "readonly": false,
     "static": false,
-    "deprecated": false,
+    "deprecated": "A future release of JSplitter will remove <b>window.NotifyOthers</b>, {@link module:Callbacks.on_notify_data on_notify_data} and the underlying synchronous notification mechanism.\nDo not use this API in new scripts. Migrate existing scripts to {@link BroadcastChannel}.",
     "worker": false,
     "mainThread": false,
     "chainable": false,
@@ -58359,7 +58361,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/window.js",
-      "line": 586
+      "line": 590
     }
   },
   {
@@ -58400,7 +58402,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/window.js",
-      "line": 593
+      "line": 597
     }
   },
   {
@@ -58473,7 +58475,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/window.js",
-      "line": 602
+      "line": 606
     }
   },
   {
@@ -58513,7 +58515,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/window.js",
-      "line": 617
+      "line": 621
     }
   },
   {
@@ -58563,7 +58565,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/window.js",
-      "line": 625
+      "line": 629
     }
   },
   {
@@ -58619,7 +58621,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/window.js",
-      "line": 639
+      "line": 643
     }
   },
   {
@@ -58670,7 +58672,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/window.js",
-      "line": 650
+      "line": 654
     }
   },
   {
@@ -58718,7 +58720,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/window.js",
-      "line": 663
+      "line": 667
     }
   },
   {
@@ -58777,7 +58779,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/window.js",
-      "line": 677
+      "line": 681
     }
   },
   {
@@ -58833,7 +58835,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/window.js",
-      "line": 686
+      "line": 690
     }
   },
   {
@@ -58864,7 +58866,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/window.js",
-      "line": 697
+      "line": 701
     }
   },
   {
@@ -58895,7 +58897,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/window.js",
-      "line": 708
+      "line": 712
     }
   },
   {
@@ -58926,7 +58928,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/window.js",
-      "line": 714
+      "line": 718
     }
   },
   {
@@ -58957,7 +58959,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/window.js",
-      "line": 720
+      "line": 724
     }
   },
   {
@@ -59005,7 +59007,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/window.js",
-      "line": 728
+      "line": 732
     }
   },
   {
@@ -59039,7 +59041,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/window.js",
-      "line": 736
+      "line": 740
     }
   },
   {
@@ -59087,7 +59089,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/window.js",
-      "line": 742
+      "line": 746
     }
   },
   {
@@ -59157,7 +59159,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/window.js",
-      "line": 750
+      "line": 754
     }
   },
   {
@@ -59200,7 +59202,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/window.js",
-      "line": 777
+      "line": 781
     }
   },
   {
@@ -59247,7 +59249,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/window.js",
-      "line": 784
+      "line": 788
     }
   },
   {
@@ -59287,7 +59289,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/window.js",
-      "line": 798
+      "line": 802
     }
   },
   {
@@ -59318,7 +59320,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/window.js",
-      "line": 804
+      "line": 808
     }
   },
   {
@@ -59349,7 +59351,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/window.js",
-      "line": 813
+      "line": 817
     }
   },
   {
@@ -59380,7 +59382,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/window.js",
-      "line": 823
+      "line": 827
     }
   },
   {

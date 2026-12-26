@@ -1825,20 +1825,26 @@
     <article class="api-item" id="on_notify_data" data-kind="function" data-name="on_notify_data">
         <header class="api-item-header">
             <div>
-                <div class="eyebrow"><span class="kind kind-function">function</span></div>
+                <div class="eyebrow"><span class="kind kind-function">function</span><span class="flag deprecated">deprecated</span></div>
                 <h2><a class="anchor" href="#on_notify_data">on_notify_data</a></h2>
             </div>
             <div class="source-location">Callbacks.js:418</div>
         </header>
         <pre class="signature"><code>on_notify_data(name, info)</code></pre>
-        
-        <div class="description"><p>Called in other panels after <a href="window.html#NotifyOthers">window.NotifyOthers</a> is executed.<br> This callback belongs to the legacy <a href="window.html#NotifyOthers">NotifyOthers</a> compatibility path. New code that needs asynchronous structured-clone messaging between panels and/or Workers should prefer <a href="BroadcastChannel.html#BroadcastChannel">BroadcastChannel</a>.<br> <br> <b>!!! Beware !!!</b><br> 1. Data from <b>info</b> argument is only accessible inside <a href="module-Callbacks.html#on_notify_data">on_notify_data</a> callback: if stored and accessed outside of the callback it will throw JS error.<br> This also applies to the data produced from that <b>info</b>: e.g. storing <a href="FbMetadbHandle.html#Path">info.Path</a> directly (if <b>info</b> is <a href="FbMetadbHandle.html#FbMetadbHandle">FbMetadbHandle</a>).<br> 2. If you want to store the data from <b>info</b> you have to perform a deep copy:<br> - <b>String(info)</b> for strings.<br> - <b>JSON.parse(JSON.stringify(info))</b> for serializable objects.<br> - <b>new ObjectType(info)</b> for objects that have an approppriate constructor available, e.g. <a href="GdiBitmap.html#GdiBitmap">GdiBitmap</a> or <a href="FbMetadbHandleList.html#FbMetadbHandleList">FbMetadbHandleList</a>.<br> 3. <b>info</b> argument is shared between panels, so it should NOT be modified in any way.</p></div>
+        <div class="notice notice-deprecated"><b>Deprecated.</b> <p>A future release of JSplitter will remove this callback along with <a href="window.html#NotifyOthers">window.NotifyOthers</a>. Migrate receivers to <a href="BroadcastChannel.html#onmessage">BroadcastChannel.onmessage</a>.</p></div>
+        <div class="description"><p>Called synchronously when another panel invokes <a href="window.html#NotifyOthers">window.NotifyOthers</a>.</p>
+<div class="doc-note warning">
+    <b>Shared data in existing scripts</b><br>
+    Do not modify <b>info</b>. It is shared between panels and is valid only during this callback.
+    To retain a value, copy it before returning. This also applies to properties such as <a href="FbMetadbHandle.html#Path">info.Path</a>.<br>
+    Use <b>String(info)</b> for strings, <b>JSON.parse(JSON.stringify(info))</b> for JSON data or a copy constructor for supported objects such as <a href="GdiBitmap.html#GdiBitmap">GdiBitmap</a> and <a href="FbMetadbHandleList.html#FbMetadbHandleList">FbMetadbHandleList</a>.
+</div></div>
         
         <section class="member-section">
             <h3>Parameters</h3>
             <div class="table-wrap"><table class="params-table">
                 <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
-                <tbody><tr><td><code>name</code></td><td><code>string</code></td><td></td></tr><tr><td><code>info</code></td><td><code>*</code></td><td></td></tr></tbody>
+                <tbody><tr><td><code>name</code></td><td><code>string</code></td><td><p>Notification name.</p></td></tr><tr><td><code>info</code></td><td><code>*</code></td><td><p>Data shared with the sending panel and other receivers.</p></td></tr></tbody>
             </table></div>
         </section>
         
@@ -1847,6 +1853,12 @@
         
         
         
+        <section class="member-section">
+            <h3>Example</h3>
+            <pre class="example"><code><span class="tok-comment">// Receive notifications in another panel using the same channel name.</span>
+<span class="tok-keyword">const</span> channel = <span class="tok-keyword">new</span> BroadcastChannel(<span class="tok-string">&#39;titleChanged&#39;</span>);
+channel.onmessage = event =&gt; console.log(event.data.title);</code></pre>
+        </section>
         
         
     </article>

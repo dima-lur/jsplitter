@@ -5,29 +5,29 @@
  * {@link ZipArchive#SaveAsync SaveAsync} succeeds. Each successful save replaces that snapshot and clears the queue.
  *
  * Only one task can run per archive. Wait for {@link ZipTask#Result ZipTask.Result} before editing, closing or starting another task.
- * Examples below use `archive` for an open archive and `await` inside an async function.
+ * Examples below use <b>archive</b> for an open archive and <b>await</b> inside an async function.
  *
  * <h3>Entry patterns</h3>
  * {@link ZipArchive#GetEntries GetEntries}, {@link ZipArchive#Remove Remove} and {@link ZipArchive#ExtractAsync ExtractAsync}
- * match the entire path from the archive root. Matching is case-sensitive, so `*.txt` skips `README.TXT`.
- * Both slash styles work. The JavaScript strings `'docs/**&#47;*.txt'` and `'docs\\**\\*.txt'` select the same files.
- * Absolute paths and `..` are rejected.
+ * match the entire path from the archive root. Matching is case-sensitive, so <b>*.txt</b> skips <b>README.TXT</b>.
+ * Both slash styles work. The JavaScript strings <b>'docs/**&#47;*.txt'</b> and <b>'docs\\**\\*.txt'</b> select the same files.
+ * Absolute paths and <b>..</b> are rejected.
  *
  * <div class="table-wrap"><table>
  * <thead><tr><th>Pattern</th><th>What it selects</th><th>Matching paths</th></tr></thead>
  * <tbody>
- * <tr><td>`*.txt`</td><td>Text files at the root. `*` matches zero or more characters within one name.</td><td>`readme.txt`</td></tr>
- * <tr><td>`docs/*.txt`</td><td>Text files directly inside `docs`.</td><td>`docs/a.txt`, `docs/notes.txt`</td></tr>
- * <tr><td>`docs/?.txt`</td><td>Exactly one Unicode character before `.txt`.</td><td>`docs/a.txt`, `docs/Я.txt`</td></tr>
- * <tr><td>`docs/**&#47;*.txt`</td><td>Text files anywhere under `docs`. Only a standalone `**` path component spans zero or more directory levels.</td><td>`docs/a.txt`, `docs/en/a.txt`</td></tr>
- * <tr><td>`**&#47;cover.jpg`</td><td>Files named `cover.jpg` at any depth, including the root.</td><td>`cover.jpg`, `art/front/cover.jpg`</td></tr>
- * <tr><td>`docs/`</td><td>The directory entry, if present, and its entire subtree.</td><td>`docs/`, `docs/en/`, `docs/en/logo.png`</td></tr>
- * <tr><td>`**`</td><td>Every entry, including explicit directories.</td><td>`readme.txt`, `docs/`, `docs/en/a.txt`</td></tr>
+ * <tr><td><b>*.txt</b></td><td>Text files at the root. <b>*</b> matches zero or more characters within one name.</td><td><b>readme.txt</b></td></tr>
+ * <tr><td><b>docs/*.txt</b></td><td>Text files directly inside <b>docs</b>.</td><td><b>docs/a.txt</b>, <b>docs/notes.txt</b></td></tr>
+ * <tr><td><b>docs/?.txt</b></td><td>Exactly one Unicode character before <b>.txt</b>.</td><td><b>docs/a.txt</b>, <b>docs/Я.txt</b></td></tr>
+ * <tr><td><b>docs/**&#47;*.txt</b></td><td>Text files anywhere under <b>docs</b>. Only a standalone <b>**</b> path component spans zero or more directory levels.</td><td><b>docs/a.txt</b>, <b>docs/en/a.txt</b></td></tr>
+ * <tr><td><b>**&#47;cover.jpg</b></td><td>Files named <b>cover.jpg</b> at any depth, including the root.</td><td><b>cover.jpg</b>, <b>art/front/cover.jpg</b></td></tr>
+ * <tr><td><b>docs/</b></td><td>The directory entry, if present, and its entire subtree.</td><td><b>docs/</b>, <b>docs/en/</b>, <b>docs/en/logo.png</b></td></tr>
+ * <tr><td><b>**</b></td><td>Every entry, including explicit directories.</td><td><b>readme.txt</b>, <b>docs/</b>, <b>docs/en/a.txt</b></td></tr>
  * </tbody>
  * </table></div>
  *
  * Pass a nonempty array to match any of its patterns. Overlapping patterns select each entry once.
- * For example, `['docs/', 'docs/*.txt']` selects `docs/a.txt` once. Distinct entries with the same path keep their own indices.
+ * For example, <b>['docs/', 'docs/*.txt']</b> selects <b>docs/a.txt</b> once. Distinct entries with the same path keep their own indices.
  *
  * Use an exact path or a saved index for {@link ZipArchive#GetEntry GetEntry}, {@link ZipArchive#ReadText ReadText},
  * {@link ZipArchive#ReadBinary ReadBinary} and {@link ZipArchive#Rename Rename}.

@@ -503,22 +503,22 @@
         
         
         <div class="description"><p>Created by <a href="zip.html#Create">zip.Create</a> or <a href="zip.html#Open">zip.Open</a>. Editing methods return the same archive for method chaining. Edits are queued in call order. <a href="ZipArchive.html#Count">Count</a>, <a href="ZipArchive.html#GetEntry">GetEntry</a>, <a href="ZipArchive.html#GetEntries">GetEntries</a>, reads, tests and extraction use the last saved contents until <a href="ZipArchive.html#SaveAsync">SaveAsync</a> succeeds. Each successful save replaces that snapshot and clears the queue.</p>
-<p>Only one task can run per archive. Wait for <a href="ZipTask.html#Result">ZipTask.Result</a> before editing, closing or starting another task. Examples below use <code>archive</code> for an open archive and <code>await</code> inside an async function.</p>
+<p>Only one task can run per archive. Wait for <a href="ZipTask.html#Result">ZipTask.Result</a> before editing, closing or starting another task. Examples below use <b>archive</b> for an open archive and <b>await</b> inside an async function.</p>
 <h3 id="entry-patterns">Entry patterns <a class="section-permalink" href="#entry-patterns" title="Copy section link" aria-label="Copy link to Entry patterns"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h3>
-<p><a href="ZipArchive.html#GetEntries">GetEntries</a>, <a href="ZipArchive.html#Remove">Remove</a> and <a href="ZipArchive.html#ExtractAsync">ExtractAsync</a> match the entire path from the archive root. Matching is case-sensitive, so <code>*.txt</code> skips <code>README.TXT</code>. Both slash styles work. The JavaScript strings <code>'docs/**&#47;*.txt'</code> and <code>'docs\\**\\*.txt'</code> select the same files. Absolute paths and <code>..</code> are rejected.</p>
+<p><a href="ZipArchive.html#GetEntries">GetEntries</a>, <a href="ZipArchive.html#Remove">Remove</a> and <a href="ZipArchive.html#ExtractAsync">ExtractAsync</a> match the entire path from the archive root. Matching is case-sensitive, so <b>*.txt</b> skips <b>README.TXT</b>. Both slash styles work. The JavaScript strings <b>'docs/**&#47;*.txt'</b> and <b>'docs\\**\\*.txt'</b> select the same files. Absolute paths and <b>..</b> are rejected.</p>
 <div class="table-wrap"><table>
 <thead><tr><th>Pattern</th><th>What it selects</th><th>Matching paths</th></tr></thead>
 <tbody>
-<tr><td><code>*.txt</code></td><td>Text files at the root. <code>*</code> matches zero or more characters within one name.</td><td><code>readme.txt</code></td></tr>
-<tr><td><code>docs/*.txt</code></td><td>Text files directly inside <code>docs</code>.</td><td><code>docs/a.txt</code>, <code>docs/notes.txt</code></td></tr>
-<tr><td><code>docs/?.txt</code></td><td>Exactly one Unicode character before <code>.txt</code>.</td><td><code>docs/a.txt</code>, <code>docs/Я.txt</code></td></tr>
-<tr><td><code>docs/**&#47;*.txt</code></td><td>Text files anywhere under <code>docs</code>. Only a standalone <code>**</code> path component spans zero or more directory levels.</td><td><code>docs/a.txt</code>, <code>docs/en/a.txt</code></td></tr>
-<tr><td><code>**&#47;cover.jpg</code></td><td>Files named <code>cover.jpg</code> at any depth, including the root.</td><td><code>cover.jpg</code>, <code>art/front/cover.jpg</code></td></tr>
-<tr><td><code>docs/</code></td><td>The directory entry, if present, and its entire subtree.</td><td><code>docs/</code>, <code>docs/en/</code>, <code>docs/en/logo.png</code></td></tr>
-<tr><td><code>**</code></td><td>Every entry, including explicit directories.</td><td><code>readme.txt</code>, <code>docs/</code>, <code>docs/en/a.txt</code></td></tr>
+<tr><td><b>*.txt</b></td><td>Text files at the root. <b>*</b> matches zero or more characters within one name.</td><td><b>readme.txt</b></td></tr>
+<tr><td><b>docs/*.txt</b></td><td>Text files directly inside <b>docs</b>.</td><td><b>docs/a.txt</b>, <b>docs/notes.txt</b></td></tr>
+<tr><td><b>docs/?.txt</b></td><td>Exactly one Unicode character before <b>.txt</b>.</td><td><b>docs/a.txt</b>, <b>docs/Я.txt</b></td></tr>
+<tr><td><b>docs/**&#47;*.txt</b></td><td>Text files anywhere under <b>docs</b>. Only a standalone <b>**</b> path component spans zero or more directory levels.</td><td><b>docs/a.txt</b>, <b>docs/en/a.txt</b></td></tr>
+<tr><td><b>**&#47;cover.jpg</b></td><td>Files named <b>cover.jpg</b> at any depth, including the root.</td><td><b>cover.jpg</b>, <b>art/front/cover.jpg</b></td></tr>
+<tr><td><b>docs/</b></td><td>The directory entry, if present, and its entire subtree.</td><td><b>docs/</b>, <b>docs/en/</b>, <b>docs/en/logo.png</b></td></tr>
+<tr><td><b>**</b></td><td>Every entry, including explicit directories.</td><td><b>readme.txt</b>, <b>docs/</b>, <b>docs/en/a.txt</b></td></tr>
 </tbody>
 </table></div>
-<p>Pass a nonempty array to match any of its patterns. Overlapping patterns select each entry once. For example, <code>['docs/', 'docs/*.txt']</code> selects <code>docs/a.txt</code> once. Distinct entries with the same path keep their own indices.</p>
+<p>Pass a nonempty array to match any of its patterns. Overlapping patterns select each entry once. For example, <b>['docs/', 'docs/*.txt']</b> selects <b>docs/a.txt</b> once. Distinct entries with the same path keep their own indices.</p>
 <p>Use an exact path or a saved index for <a href="ZipArchive.html#GetEntry">GetEntry</a>, <a href="ZipArchive.html#ReadText">ReadText</a>, <a href="ZipArchive.html#ReadBinary">ReadBinary</a> and <a href="ZipArchive.html#Rename">Rename</a>.</p></div>
         
         

@@ -13,10 +13,11 @@
  *
  * Unlike {@link Worker#postMessage Worker.postMessage}, which addresses one specific Worker owned by one panel, {@link BroadcastChannel BroadcastChannel} is intentionally decoupled: the sender does not need to know which panels or Workers are listening.
  * <div class="doc-note warning">
- *     <b>For new code, prefer {@link BroadcastChannel} over {@link window.NotifyOthers}.</b><br>
- *     The legacy {@link window.NotifyOthers} mechanism is synchronous and exposes the same live JavaScript value to other panels. This tightly couples the sender and receivers: changes made to a shared object can be visible across panels, and notification handling can directly affect the sender's execution.<br>
- *     {@link BroadcastChannel} avoids these limitations by delivering messages asynchronously and using structured clone, so each recipient receives its own independent copy of the transmitted data.<br>
- *     {@link window.NotifyOthers} remains available for compatibility with existing scripts.
+ *     <b>Migrating from {@link window.NotifyOthers}</b><br>
+ *     A future release of JSplitter will remove {@link window.NotifyOthers} and {@link module:Callbacks.on_notify_data on_notify_data}.
+ *     Replace both ends of the synchronous notification with channels that share the same name.
+ *     {@link BroadcastChannel} delivers a separate copy to each receiver asynchronously.
+ *     If the sender needs a result, have the receiver send a reply and handle it in {@link BroadcastChannel#onmessage onmessage}.
  * </div>
  * <h2>Quick start</h2>
  * 

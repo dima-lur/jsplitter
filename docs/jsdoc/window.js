@@ -564,22 +564,26 @@ let window = {
     ImportProperties: function (fileName, reload_panel) { },
 
     /**
-     * This will <b>synchronously</b> trigger {@link module:Callbacks.on_notify_data on_notify_data} with <b>name</b> and <b>info</b> in other panels.<br>
-     * <b>!!! Beware !!!</b>: data passed via <b>info</b> argument must NOT be used or modified in the source panel after invoking this method.
-     * <div class="doc-note warning">
-     * <b>Legacy compatibility API</b><br>Existing scripts can keep using {@link window.NotifyOthers NotifyOthers} unchanged. For new asynchronous structured-clone messaging between panels and Workers, prefer {@link BroadcastChannel}.<br></div>
+     * Calls {@link module:Callbacks.on_notify_data on_notify_data} <b>synchronously</b> in other panels.
+     * Each callback runs before <b>NotifyOthers</b> returns.
      *
-     * @param {string} name
-     * @param {*} info
-     * 
+     * <div class="doc-note warning">
+     *     <b>Migration required</b><br>
+     *     Update both senders and receivers. {@link BroadcastChannel} delivers messages asynchronously and gives each receiver its own copy of the data.
+     *     Code that relies on a reply before <b>NotifyOthers</b> returns must handle the reply asynchronously.<br>
+     *     <b>Shared data in existing scripts</b><br>
+     *     All receivers share the same <b>info</b> value. Do not modify it in a receiving panel or reuse it in the sending panel after the call.
+     *     If a receiver needs the data later, copy it before {@link module:Callbacks.on_notify_data on_notify_data} returns.
+     * </div>
+     *
+     * @deprecated A future release of JSplitter will remove <b>window.NotifyOthers</b>, {@link module:Callbacks.on_notify_data on_notify_data} and the underlying synchronous notification mechanism.
+     * Do not use this API in new scripts. Migrate existing scripts to {@link BroadcastChannel}.
+     * @param {string} name Notification name.
+     * @param {*} info Data shared with the receiving panels.
      * @example
-     * let data = { 
-     *    // some data
-     * };
-     * window.NotifyOthers('have_some_data', data);
-     * 
-     * data = null; // stop using the object immediately
-     * // AddSomeAdditionalValues(data); // don't try to modify it, since it will affect the object in the other panel as well
+     * // Send a notification using BroadcastChannel.
+     * const channel = new BroadcastChannel('titleChanged');
+     * channel.postMessage({ title: 'Example' });
      */
     NotifyOthers: function (name, info) { }, // (void)
 

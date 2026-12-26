@@ -416,22 +416,22 @@ function on_mouse_wheel(step) { }
 function on_mouse_wheel_h(step) { }
 
 /**
- * Called in other panels after {@link window.NotifyOthers} is executed.<br>
- * This callback belongs to the legacy {@link window.NotifyOthers NotifyOthers} compatibility path. New code that needs asynchronous structured-clone messaging between panels and/or Workers should prefer {@link BroadcastChannel}.<br>
- * <br>
- * <b>!!! Beware !!!</b><br>
- * 1. Data from <b>info</b> argument is only accessible inside {@link module:Callbacks.on_notify_data on_notify_data} callback:
- *    if stored and accessed outside of the callback it will throw JS error.<br>
- *    This also applies to the data produced from that <b>info</b>: e.g. storing {@link FbMetadbHandle#Path info.Path} directly (if <b>info</b> is {@link FbMetadbHandle}).<br>
- * 2. If you want to store the data from <b>info</b> you have to perform a deep copy:<br>
- *    - <b>String(info)</b> for strings.<br>
- *    - <b>JSON.parse(JSON.stringify(info))</b> for serializable objects.<br>
- *    - <b>new ObjectType(info)</b> for objects that have an approppriate constructor available, e.g. {@link GdiBitmap} or {@link FbMetadbHandleList}.<br>
- * 3. <b>info</b> argument is shared between panels, so it should NOT be modified in any way.
+ * Called synchronously when another panel invokes {@link window.NotifyOthers}.
+ * <div class="doc-note warning">
+ *     <b>Shared data in existing scripts</b><br>
+ *     Do not modify <b>info</b>. It is shared between panels and is valid only during this callback.
+ *     To retain a value, copy it before returning. This also applies to properties such as {@link FbMetadbHandle#Path info.Path}.<br>
+ *     Use <b>String(info)</b> for strings, <b>JSON.parse(JSON.stringify(info))</b> for JSON data or a copy constructor for supported objects such as {@link GdiBitmap} and {@link FbMetadbHandleList}.
+ * </div>
  *
  * @memberof module:Callbacks
- * @param {string} name
- * @param {*} info
+ * @deprecated A future release of JSplitter will remove this callback along with {@link window.NotifyOthers}. Migrate receivers to {@link BroadcastChannel#onmessage BroadcastChannel.onmessage}.
+ * @param {string} name Notification name.
+ * @param {*} info Data shared with the sending panel and other receivers.
+ * @example
+ * // Receive notifications in another panel using the same channel name.
+ * const channel = new BroadcastChannel('titleChanged');
+ * channel.onmessage = event => console.log(event.data.title);
  */
 function on_notify_data(name, info) { }
 
