@@ -258,6 +258,15 @@ td p { margin: 0; }
 .table-wrap > table > tbody > tr:last-child > td { border-bottom: 0; }
 tr:target > td, td:target, .unresolved-link:target { background: var(--tint); }
 .table-wrap > table > tbody > tr > td:nth-child(-n+2):not([colspan]) { width: 1%; white-space: nowrap; }
+/* Let short types keep their natural width. Long unions wrap at the separators. */
+.params-table > tbody > tr > td:nth-child(2) > code,
+.properties-table > tbody > tr > td:nth-child(2) > code {
+    display: inline-block;
+    vertical-align: top;
+    width: max-content;
+    max-width: 34ch;
+    white-space: normal;
+}
 .table-wrap > table > tbody > tr > td:nth-child(3) { min-width: 210px; }
 .property-group-main > td { border-bottom: 0; }
 .property-group-children > td { padding-top: 0; }

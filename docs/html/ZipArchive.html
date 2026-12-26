@@ -667,7 +667,7 @@
             <h3>Parameters</h3>
             <div class="table-wrap"><table class="params-table">
                 <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
-                <tbody><tr><td><code>path</code></td><td><code>string</code></td><td><p>Relative path inside the archive. End it with a slash to add a directory.</p></td></tr><tr><td><code>data = undefined</code><span class="mini-flag">optional</span></td><td><code>(string|Uint8Array)</code></td><td><p>Required for files. Use an empty string for a zero-byte file. Omit <b>data</b> for a directory.</p></td></tr><tr><td><code>options = undefined</code><span class="mini-flag">optional</span></td><td><code><a class="type-link" href="globals.html#ZipAddOptions">ZipAddOptions</a></code></td><td><p>Entry settings. <a href="globals.html#ZipAddOptions.Codepage">Codepage</a> and <a href="globals.html#WriteBOM">WriteBOM</a> apply only to strings.</p></td></tr></tbody>
+                <tbody><tr><td><code>path</code></td><td><code>string</code></td><td><p>Relative path inside the archive. End it with a slash to add a directory.</p></td></tr><tr><td><code>data = undefined</code><span class="mini-flag">optional</span></td><td><code>(string|<wbr>Uint8Array)</code></td><td><p>Required for files. Use an empty string for a zero-byte file. Omit <b>data</b> for a directory.</p></td></tr><tr><td><code>options = undefined</code><span class="mini-flag">optional</span></td><td><code><a class="type-link" href="globals.html#ZipAddOptions">ZipAddOptions</a></code></td><td><p>Entry settings. <a href="globals.html#ZipAddOptions.Codepage">Codepage</a> and <a href="globals.html#WriteBOM">WriteBOM</a> apply only to strings.</p></td></tr></tbody>
             </table></div>
         </section>
         
@@ -822,7 +822,7 @@
             <h3>Parameters</h3>
             <div class="table-wrap"><table class="params-table">
                 <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
-                <tbody><tr><td><code>destination</code></td><td><code>string</code></td><td></td></tr><tr><td><code>pattern = &quot;**&quot;</code><span class="mini-flag">optional</span></td><td><code>(string|Array.&lt;string&gt;)</code></td><td><p>One mask or a nonempty list of masks. By default, extracts all saved entries.</p></td></tr><tr><td><code>options = undefined</code><span class="mini-flag">optional</span></td><td><code><a class="type-link" href="globals.html#ZipTaskOptions">ZipTaskOptions</a></code></td><td><p>Extraction settings and progress callback.</p></td></tr></tbody>
+                <tbody><tr><td><code>destination</code></td><td><code>string</code></td><td></td></tr><tr><td><code>pattern = &quot;**&quot;</code><span class="mini-flag">optional</span></td><td><code>(string|<wbr>Array.&lt;string&gt;)</code></td><td><p>One mask or a nonempty list of masks. By default, extracts all saved entries.</p></td></tr><tr><td><code>options = undefined</code><span class="mini-flag">optional</span></td><td><code><a class="type-link" href="globals.html#ZipTaskOptions">ZipTaskOptions</a></code></td><td><p>Extraction settings and progress callback.</p></td></tr></tbody>
             </table></div>
         </section>
         
@@ -855,7 +855,7 @@
             <h3>Parameters</h3>
             <div class="table-wrap"><table class="params-table">
                 <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
-                <tbody><tr><td><code>pattern = &quot;**&quot;</code><span class="mini-flag">optional</span></td><td><code>(string|Array.&lt;string&gt;)</code></td><td><p>One mask or a nonempty list of masks. By default, includes all saved entries.</p></td></tr></tbody>
+                <tbody><tr><td><code>pattern = &quot;**&quot;</code><span class="mini-flag">optional</span></td><td><code>(string|<wbr>Array.&lt;string&gt;)</code></td><td><p>One mask or a nonempty list of masks. By default, includes all saved entries.</p></td></tr></tbody>
             </table></div>
         </section>
         
@@ -888,7 +888,7 @@
             <h3>Parameters</h3>
             <div class="table-wrap"><table class="params-table">
                 <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
-                <tbody><tr><td><code>path_or_index</code></td><td><code>string|number</code></td><td></td></tr></tbody>
+                <tbody><tr><td><code>path_or_index</code></td><td><code>string|<wbr>number</code></td><td></td></tr></tbody>
             </table></div>
         </section>
         
@@ -921,7 +921,7 @@
             <h3>Parameters</h3>
             <div class="table-wrap"><table class="params-table">
                 <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
-                <tbody><tr><td><code>path_or_index</code></td><td><code>string|number</code></td><td></td></tr></tbody>
+                <tbody><tr><td><code>path_or_index</code></td><td><code>string|<wbr>number</code></td><td></td></tr></tbody>
             </table></div>
         </section>
         
@@ -954,7 +954,7 @@
             <h3>Parameters</h3>
             <div class="table-wrap"><table class="params-table">
                 <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
-                <tbody><tr><td><code>path_or_index</code></td><td><code>string|number</code></td><td></td></tr><tr><td><code>codepage = 65001</code><span class="mini-flag">optional</span></td><td><code>number</code></td><td><p>Defaults to UTF-8. Use 0 for automatic detection.</p></td></tr></tbody>
+                <tbody><tr><td><code>path_or_index</code></td><td><code>string|<wbr>number</code></td><td></td></tr><tr><td><code>codepage = 65001</code><span class="mini-flag">optional</span></td><td><code>number</code></td><td><p>Defaults to UTF-8. Use 0 for automatic detection.</p></td></tr></tbody>
             </table></div>
         </section>
         
@@ -987,7 +987,7 @@
             <h3>Parameters</h3>
             <div class="table-wrap"><table class="params-table">
                 <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
-                <tbody><tr><td><code>pattern_or_index</code></td><td><code>string|Array.&lt;string&gt;|number</code></td><td></td></tr></tbody>
+                <tbody><tr><td><code>pattern_or_index</code></td><td><code>string|<wbr>Array.&lt;string&gt;|<wbr>number</code></td><td></td></tr></tbody>
             </table></div>
         </section>
         
@@ -1020,7 +1020,7 @@
             <h3>Parameters</h3>
             <div class="table-wrap"><table class="params-table">
                 <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
-                <tbody><tr><td><code>path_or_index</code></td><td><code>string|number</code></td><td></td></tr><tr><td><code>new_path</code></td><td><code>string</code></td><td></td></tr><tr><td><code>overwrite = undefined</code><span class="mini-flag">optional</span></td><td><code>boolean</code></td><td><p>Inherits <a href="globals.html#Overwrite">ZipOptions.Overwrite</a> (true by default). When false, conflicting entries keep their names.</p></td></tr></tbody>
+                <tbody><tr><td><code>path_or_index</code></td><td><code>string|<wbr>number</code></td><td></td></tr><tr><td><code>new_path</code></td><td><code>string</code></td><td></td></tr><tr><td><code>overwrite = undefined</code><span class="mini-flag">optional</span></td><td><code>boolean</code></td><td><p>Inherits <a href="globals.html#Overwrite">ZipOptions.Overwrite</a> (true by default). When false, conflicting entries keep their names.</p></td></tr></tbody>
             </table></div>
         </section>
         
