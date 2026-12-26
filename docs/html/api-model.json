@@ -44198,13 +44198,13 @@
     "signature": "ZipArchive()",
     "type": null,
     "value": null,
-    "description": "Created by {@link zip.Create} or {@link zip.Open}. Editing methods return the same archive for method chaining.\nEdits are queued in call order. {@link ZipArchive#Count Count}, {@link ZipArchive#GetEntry GetEntry},\n{@link ZipArchive#GetEntries GetEntries}, reads, tests and extraction use the last saved contents until\n{@link ZipArchive#SaveAsync SaveAsync} succeeds. Each successful save replaces that snapshot and clears the queue.\n<br>Paths are case-sensitive. Both slash styles are accepted. Absolute paths and parent traversal are rejected.\nPatterns match entire paths. A single star matches any characters within one component, a question mark matches\none character, and a double star as a separate component matches zero or more levels.\nA trailing slash selects a directory and its subtree. An array matches any of its patterns.\n<br>Only one task can run per archive. Wait for {@link ZipTask#Result ZipTask.Result} before editing, closing or starting another task.",
+    "description": "Created by {@link zip.Create} or {@link zip.Open}. Editing methods return the same archive for method chaining.\nEdits are queued in call order. {@link ZipArchive#Count Count}, {@link ZipArchive#GetEntry GetEntry},\n{@link ZipArchive#GetEntries GetEntries}, reads, tests and extraction use the last saved contents until\n{@link ZipArchive#SaveAsync SaveAsync} succeeds. Each successful save replaces that snapshot and clears the queue.\n\nOnly one task can run per archive. Wait for {@link ZipTask#Result ZipTask.Result} before editing, closing or starting another task.\nExamples below use `archive` for an open archive and `await` inside an async function.\n\n<h3>Entry patterns</h3>\n{@link ZipArchive#GetEntries GetEntries}, {@link ZipArchive#Remove Remove} and {@link ZipArchive#ExtractAsync ExtractAsync}\nmatch the entire path from the archive root. Matching is case-sensitive, so `*.txt` skips `README.TXT`.\nBoth slash styles work. The JavaScript strings `'docs/**&#47;*.txt'` and `'docs\\\\**\\\\*.txt'` select the same files.\nAbsolute paths and `..` are rejected.\n\n<div class=\"table-wrap\"><table>\n<thead><tr><th>Pattern</th><th>What it selects</th><th>Matching paths</th></tr></thead>\n<tbody>\n<tr><td>`*.txt`</td><td>Text files at the root. `*` matches zero or more characters within one name.</td><td>`readme.txt`</td></tr>\n<tr><td>`docs/*.txt`</td><td>Text files directly inside `docs`.</td><td>`docs/a.txt`, `docs/notes.txt`</td></tr>\n<tr><td>`docs/?.txt`</td><td>Exactly one Unicode character before `.txt`.</td><td>`docs/a.txt`, `docs/Я.txt`</td></tr>\n<tr><td>`docs/**&#47;*.txt`</td><td>Text files anywhere under `docs`. Only a standalone `**` path component spans zero or more directory levels.</td><td>`docs/a.txt`, `docs/en/a.txt`</td></tr>\n<tr><td>`**&#47;cover.jpg`</td><td>Files named `cover.jpg` at any depth, including the root.</td><td>`cover.jpg`, `art/front/cover.jpg`</td></tr>\n<tr><td>`docs/`</td><td>The directory entry, if present, and its entire subtree.</td><td>`docs/`, `docs/en/`, `docs/en/logo.png`</td></tr>\n<tr><td>`**`</td><td>Every entry, including explicit directories.</td><td>`readme.txt`, `docs/`, `docs/en/a.txt`</td></tr>\n</tbody>\n</table></div>\n\nPass a nonempty array to match any of its patterns. Overlapping patterns select each entry once.\nFor example, `['docs/', 'docs/*.txt']` selects `docs/a.txt` once. Distinct entries with the same path keep their own indices.\n\nUse an exact path or a saved index for {@link ZipArchive#GetEntry GetEntry}, {@link ZipArchive#ReadText ReadText},\n{@link ZipArchive#ReadBinary ReadBinary} and {@link ZipArchive#Rename Rename}.",
     "params": [],
     "properties": [],
     "returns": null,
     "throws": [],
     "examples": [
-      "const archive = zip.Create().Add('readme.txt', 'Hello').Add('images/');\nconst task = archive.SaveAsync();"
+      "async function example() {\n    const archive = zip.Create().Add('docs/a.txt', 'Hello').Add('docs/en/b.txt', 'Hi');\n    await archive.SaveAsync().Result;\n    console.log(archive.GetEntries('docs/*.txt').length); // 1\n    console.log(archive.GetEntries('docs/').length);      // 2\n    archive.Close();\n}"
     ],
     "sourceFiles": [],
     "readonly": false,
@@ -44251,7 +44251,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/zip.js",
-      "line": 19
+      "line": 47
     }
   },
   {
@@ -44282,7 +44282,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/zip.js",
-      "line": 26
+      "line": 54
     }
   },
   {
@@ -44313,7 +44313,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/zip.js",
-      "line": 33
+      "line": 61
     }
   },
   {
@@ -44344,7 +44344,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/zip.js",
-      "line": 39
+      "line": 67
     }
   },
   {
@@ -44375,7 +44375,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/zip.js",
-      "line": 45
+      "line": 73
     }
   },
   {
@@ -44406,7 +44406,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/zip.js",
-      "line": 52
+      "line": 80
     }
   },
   {
@@ -44417,7 +44417,7 @@
     "signature": "GetEntries(pattern)",
     "type": null,
     "value": null,
-    "description": "Lists saved entries in archive order. Editing returned metadata has no effect on the archive.",
+    "description": "Lists saved entries in archive order. Filtering preserves each {@link ZipEntry.Index Index}.\nEditing returned metadata has no effect on the archive.",
     "params": [
       {
         "type": "(string|Array.<string>)",
@@ -44426,7 +44426,7 @@
         "optional": true,
         "variadic": false,
         "default": "\"**\"",
-        "description": "One mask or a nonempty list of masks. By default, includes all saved entries."
+        "description": "One <a href=\"#entry-patterns\">entry pattern</a> or a nonempty array of patterns. Omit to list all saved entries."
       }
     ],
     "properties": [],
@@ -44435,7 +44435,9 @@
       "description": ""
     },
     "throws": [],
-    "examples": [],
+    "examples": [
+      "const paths = pattern => archive.GetEntries(pattern).map(e => e.Path);\nconsole.log(paths('*.txt'));           // Root only\nconsole.log(paths('docs/?.txt'));      // docs/a.txt, but not docs/ab.txt\nconsole.log(paths('docs\\\\**\\\\*.txt'));  // docs/a.txt and docs/en/ab.txt\nconsole.log(paths(['images/', '*.md'])); // All images/ entries and root .md files"
+    ],
     "sourceFiles": [],
     "readonly": false,
     "static": false,
@@ -44450,7 +44452,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/zip.js",
-      "line": 59
+      "line": 87
     }
   },
   {
@@ -44469,7 +44471,7 @@
         "rawName": "path_or_index",
         "optional": false,
         "variadic": false,
-        "description": ""
+        "description": "Exact archive path or zero-based index in the saved directory."
       }
     ],
     "properties": [],
@@ -44478,7 +44480,9 @@
       "description": "Null if missing."
     },
     "throws": [],
-    "examples": [],
+    "examples": [
+      "const entry = archive.GetEntry('docs/readme.txt');\nif (entry) console.log(entry.Index, entry.Size);"
+    ],
     "sourceFiles": [],
     "readonly": false,
     "static": false,
@@ -44493,7 +44497,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/zip.js",
-      "line": 67
+      "line": 102
     }
   },
   {
@@ -44512,7 +44516,7 @@
         "rawName": "path_or_index",
         "optional": false,
         "variadic": false,
-        "description": ""
+        "description": "Exact archive path or zero-based index in the saved directory."
       },
       {
         "type": "number",
@@ -44530,7 +44534,9 @@
       "description": ""
     },
     "throws": [],
-    "examples": [],
+    "examples": [
+      "for (const entry of archive.GetEntries('lyrics\\\\**\\\\*.lrc')) {\n    console.log(entry.Path, archive.ReadText(entry.Index));\n}"
+    ],
     "sourceFiles": [],
     "readonly": false,
     "static": false,
@@ -44545,7 +44551,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/zip.js",
-      "line": 75
+      "line": 113
     }
   },
   {
@@ -44564,7 +44570,7 @@
         "rawName": "path_or_index",
         "optional": false,
         "variadic": false,
-        "description": ""
+        "description": "Exact archive path or zero-based index in the saved directory."
       }
     ],
     "properties": [],
@@ -44573,7 +44579,9 @@
       "description": ""
     },
     "throws": [],
-    "examples": [],
+    "examples": [
+      "const cover = archive.ReadBinary('images/cover.jpg');\nconsole.log(cover.length);"
+    ],
     "sourceFiles": [],
     "readonly": false,
     "static": false,
@@ -44588,7 +44596,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/zip.js",
-      "line": 84
+      "line": 126
     }
   },
   {
@@ -44651,7 +44659,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/zip.js",
-      "line": 92
+      "line": 137
     }
   },
   {
@@ -44714,7 +44722,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/zip.js",
-      "line": 106
+      "line": 151
     }
   },
   {
@@ -44725,7 +44733,7 @@
     "signature": "AddFolder(folder, path, options)",
     "type": null,
     "value": null,
-    "description": "Queues the contents of a directory. {@link ZipArchive#SaveAsync SaveAsync} walks it recursively and skips links.\nLater {@link ZipArchive#Remove Remove} calls can exclude files before compression. You can pass <b>options</b> in place of <b>path</b>.",
+    "description": "Queues the contents of a directory. {@link ZipArchive#SaveAsync SaveAsync} walks it recursively and skips links.\nThe destination prefix is a literal path. To exclude files before compression, call {@link ZipArchive#Remove Remove}\nafter adding the folder and include the prefix in your patterns. You can pass <b>options</b> in place of <b>path</b>.",
     "params": [
       {
         "type": "string",
@@ -44760,7 +44768,9 @@
       "description": "The same instance for method chaining."
     },
     "throws": [],
-    "examples": [],
+    "examples": [
+      "archive.AddFolder('D:\\\\Music', 'music')\n    .Remove(['music/cache/', 'music\\\\**\\\\*.tmp']);"
+    ],
     "sourceFiles": [],
     "readonly": false,
     "static": false,
@@ -44775,7 +44785,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/zip.js",
-      "line": 119
+      "line": 164
     }
   },
   {
@@ -44786,7 +44796,7 @@
     "signature": "Remove(pattern_or_index)",
     "type": null,
     "value": null,
-    "description": "Removes matches at this point in the queue. Missing entries are ignored. A numeric index refers to a saved entry.",
+    "description": "Removes entries that match when the save operation reaches this edit. This includes earlier additions and renames.\nLater additions are unaffected. Missing entries are ignored.",
     "params": [
       {
         "type": "string|Array.<string>|number",
@@ -44794,7 +44804,7 @@
         "rawName": "pattern_or_index",
         "optional": false,
         "variadic": false,
-        "description": ""
+        "description": "One <a href=\"#entry-patterns\">entry pattern</a>, a nonempty array of patterns or a zero-based saved index.\nA path matches all copies. An index selects one."
       }
     ],
     "properties": [],
@@ -44803,7 +44813,10 @@
       "description": "The same instance for method chaining."
     },
     "throws": [],
-    "examples": [],
+    "examples": [
+      "archive.Remove(['**\\\\*.tmp', 'cache/']) // All .tmp files and the cache subtree at the root\n    .Add('cache/keep.txt', 'Keep me'); // Later additions are kept",
+      "// Keep the first copy of readme.txt and remove any duplicates.\nfor (const entry of archive.GetEntries('readme.txt').slice(1)) archive.Remove(entry.Index);"
+    ],
     "sourceFiles": [],
     "readonly": false,
     "static": false,
@@ -44818,7 +44831,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/zip.js",
-      "line": 131
+      "line": 180
     }
   },
   {
@@ -44837,7 +44850,7 @@
         "rawName": "path_or_index",
         "optional": false,
         "variadic": false,
-        "description": ""
+        "description": "Exact path at this point in the queue or a zero-based saved index. Wildcards are not supported."
       },
       {
         "type": "string",
@@ -44845,7 +44858,7 @@
         "rawName": "new_path",
         "optional": false,
         "variadic": false,
-        "description": ""
+        "description": "New path inside the archive."
       },
       {
         "type": "boolean",
@@ -44863,7 +44876,9 @@
       "description": "The same instance for method chaining."
     },
     "throws": [],
-    "examples": [],
+    "examples": [
+      "archive.Rename('docs/', 'manual/')\n    .Rename('manual/start.txt', 'manual/index.txt');"
+    ],
     "sourceFiles": [],
     "readonly": false,
     "static": false,
@@ -44878,7 +44893,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/zip.js",
-      "line": 140
+      "line": 197
     }
   },
   {
@@ -44897,7 +44912,9 @@
       "description": "The same instance for method chaining."
     },
     "throws": [],
-    "examples": [],
+    "examples": [
+      "archive.Remove('drafts/');\narchive.DiscardChanges(); // Undo all pending edits"
+    ],
     "sourceFiles": [],
     "readonly": false,
     "static": false,
@@ -44912,7 +44929,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/zip.js",
-      "line": 152
+      "line": 212
     }
   },
   {
@@ -44950,7 +44967,9 @@
       "description": "{@link ZipTask#Result ZipTask.Result} resolves to a <b>Uint8Array</b> for memory output or <b>undefined</b> for a file."
     },
     "throws": [],
-    "examples": [],
+    "examples": [
+      "const bytes = await archive.Remove('**\\\\*.bak').SaveAsync(null).Result;\nconsole.log(bytes.length); // The edited ZIP is now in memory"
+    ],
     "sourceFiles": [],
     "readonly": false,
     "static": false,
@@ -44965,7 +44984,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/zip.js",
-      "line": 160
+      "line": 223
     }
   },
   {
@@ -44984,7 +45003,7 @@
         "rawName": "destination",
         "optional": false,
         "variadic": false,
-        "description": ""
+        "description": "Output directory on disk. By default, files keep their full archive paths."
       },
       {
         "type": "(string|Array.<string>)",
@@ -44993,7 +45012,7 @@
         "optional": true,
         "variadic": false,
         "default": "\"**\"",
-        "description": "One mask or a nonempty list of masks. By default, extracts all saved entries."
+        "description": "One <a href=\"#entry-patterns\">entry pattern</a> or a nonempty array of patterns. Matching happens before flattening. Omit to extract all saved entries."
       },
       {
         "type": "ZipTaskOptions",
@@ -45011,7 +45030,10 @@
       "description": "{@link ZipTask#Result ZipTask.Result} resolves to <b>undefined</b>."
     },
     "throws": [],
-    "examples": [],
+    "examples": [
+      "// Extract the docs subtree and every cover.jpg, preserving their paths.\nawait archive.ExtractAsync('D:\\\\Export', ['docs/', '**\\\\cover.jpg'], { Overwrite: false }).Result;",
+      "// Copy PNG files at any depth under art directly into the output folder.\nconst options = { Flatten: true, Overwrite: false };\nawait archive.ExtractAsync('D:\\\\Images', 'art\\\\**\\\\*.png', options).Result;"
+    ],
     "sourceFiles": [],
     "readonly": false,
     "static": false,
@@ -45026,7 +45048,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/zip.js",
-      "line": 173
+      "line": 239
     }
   },
   {
@@ -45055,7 +45077,9 @@
       "description": "{@link ZipTask#Result ZipTask.Result} resolves to <b>true</b> on success and rejects on failure."
     },
     "throws": [],
-    "examples": [],
+    "examples": [
+      "await archive.TestAsync().Result;\nconsole.log('All saved files passed verification.');"
+    ],
     "sourceFiles": [],
     "readonly": false,
     "static": false,
@@ -45070,7 +45094,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/zip.js",
-      "line": 184
+      "line": 257
     }
   },
   {
@@ -45086,7 +45110,9 @@
     "properties": [],
     "returns": null,
     "throws": [],
-    "examples": [],
+    "examples": [
+      "archive.Close();\nconsole.log(archive.IsClosed); // true"
+    ],
     "sourceFiles": [],
     "readonly": false,
     "static": false,
@@ -45101,7 +45127,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/zip.js",
-      "line": 192
+      "line": 268
     }
   },
   {
@@ -45132,7 +45158,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/zip.js",
-      "line": 199
+      "line": 278
     }
   },
   {
@@ -45163,7 +45189,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/zip.js",
-      "line": 207
+      "line": 286
     }
   },
   {
@@ -45194,7 +45220,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/zip.js",
-      "line": 214
+      "line": 293
     }
   },
   {
@@ -45228,7 +45254,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/zip.js",
-      "line": 221
+      "line": 300
     }
   },
   {
@@ -61653,7 +61679,7 @@
     "signature": null,
     "type": null,
     "value": null,
-    "description": "ZIP and ZIP64 archives in panels and Workers. Use {@link zip.Create} to start an archive or {@link zip.Open} to inspect or edit an existing one.\nRelative filesystem paths follow the same rules as {@link utils.ReadTextFile}. Internal paths are relative to the archive root.",
+    "description": "ZIP and ZIP64 archives in panels and Workers. Use {@link zip.Create} to start an archive or {@link zip.Open} to inspect or edit an existing one.\nRelative filesystem paths follow the same rules as {@link utils.ReadTextFile}. Internal paths are relative to the archive root.\nSee <a href=\"ZipArchive.html#entry-patterns\">entry patterns</a> for selecting files by name, extension or directory.",
     "params": [],
     "properties": [],
     "returns": null,
@@ -61703,7 +61729,7 @@
     },
     "throws": [],
     "examples": [
-      "async function backup(folder, destination) {\n    return zip.Create()\n        .AddFolder(folder, 'data')\n        .Remove(['data/*.tmp', 'data/cache/'])\n        .Add('version.txt', '1')\n        .SaveAsync(destination).Result;\n}"
+      "async function backup(folder, destination) {\n    await zip.Create()\n        .AddFolder(folder, 'data')\n        .Remove(['data\\\\**\\\\*.tmp', 'data/cache/'])\n        .Add('version.txt', '1')\n        .SaveAsync(destination, { Overwrite: false }).Result;\n}"
     ],
     "sourceFiles": [
       "../../component/samples/basic/ZipArchive.js"
@@ -61721,7 +61747,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/zip.js",
-      "line": 58
+      "line": 59
     }
   },
   {
@@ -61763,7 +61789,9 @@
         "description": "If the archive cannot be opened or contains invalid relative paths."
       }
     ],
-    "examples": [],
+    "examples": [
+      "const archive = zip.Open('D:\\\\Backups\\\\music.zip');\nfor (const entry of archive.GetEntries('**\\\\cover.jpg')) console.log(entry.Path);\narchive.Close();"
+    ],
     "sourceFiles": [],
     "readonly": false,
     "static": false,
@@ -61778,7 +61806,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/zip.js",
-      "line": 75
+      "line": 76
     }
   },
   {

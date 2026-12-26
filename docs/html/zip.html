@@ -502,7 +502,7 @@
         </header>
         
         
-        <div class="description"><p>ZIP and ZIP64 archives in panels and Workers. Use <a href="zip.html#Create">zip.Create</a> to start an archive or <a href="zip.html#Open">zip.Open</a> to inspect or edit an existing one. Relative filesystem paths follow the same rules as <a href="utils.html#ReadTextFile">utils.ReadTextFile</a>. Internal paths are relative to the archive root.</p></div>
+        <div class="description"><p>ZIP and ZIP64 archives in panels and Workers. Use <a href="zip.html#Create">zip.Create</a> to start an archive or <a href="zip.html#Open">zip.Open</a> to inspect or edit an existing one. Relative filesystem paths follow the same rules as <a href="utils.html#ReadTextFile">utils.ReadTextFile</a>. Internal paths are relative to the archive root. See <a href="ZipArchive.html#entry-patterns">entry patterns</a> for selecting files by name, extension or directory.</p></div>
         
         
         
@@ -520,7 +520,7 @@
                 <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
                 <h2><a class="anchor" href="#Create">Create</a></h2>
             </div>
-            <div class="source-location">jsdoc/zip.js:58</div>
+            <div class="source-location">jsdoc/zip.js:59</div>
         </header>
         <pre class="signature"><code>Create(options)</code></pre>
         
@@ -546,11 +546,11 @@
         <section class="member-section">
             <h3>Example</h3>
             <pre class="example"><code><span class="tok-keyword">async</span> <span class="tok-keyword">function</span> backup(folder, destination) {
-    <span class="tok-keyword">return</span> zip.Create()
+    <span class="tok-keyword">await</span> zip.Create()
         .AddFolder(folder, <span class="tok-string">&#39;data&#39;</span>)
-        .Remove([<span class="tok-string">&#39;data/*.tmp&#39;</span>, <span class="tok-string">&#39;data/cache/&#39;</span>])
+        .Remove([<span class="tok-string">&#39;data\\**\\*.tmp&#39;</span>, <span class="tok-string">&#39;data/cache/&#39;</span>])
         .Add(<span class="tok-string">&#39;version.txt&#39;</span>, <span class="tok-string">&#39;1&#39;</span>)
-        .SaveAsync(destination).Result;
+        .SaveAsync(destination, { Overwrite: <span class="tok-literal">false</span> }).Result;
 }</code></pre>
         </section>
         
@@ -567,7 +567,7 @@
                 <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
                 <h2><a class="anchor" href="#Open">Open</a></h2>
             </div>
-            <div class="source-location">jsdoc/zip.js:75</div>
+            <div class="source-location">jsdoc/zip.js:76</div>
         </header>
         <pre class="signature"><code>Open(source, options)</code></pre>
         
@@ -594,6 +594,12 @@
         </section>
         
         
+        <section class="member-section">
+            <h3>Example</h3>
+            <pre class="example"><code><span class="tok-keyword">const</span> archive = zip.Open(<span class="tok-string">&#39;D:\\Backups\\music.zip&#39;</span>);
+<span class="tok-keyword">for</span> (<span class="tok-keyword">const</span> entry <span class="tok-keyword">of</span> archive.GetEntries(<span class="tok-string">&#39;**\\cover.jpg&#39;</span>)) console.log(entry.Path);
+archive.Close();</code></pre>
+        </section>
         
         
     </article><footer class="page-footer"><a href="index.html">JSplitter API</a><a href="#top">Back to top ↑</a></footer></main>

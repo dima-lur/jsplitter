@@ -3,16 +3,44 @@
  * Edits are queued in call order. {@link ZipArchive#Count Count}, {@link ZipArchive#GetEntry GetEntry},
  * {@link ZipArchive#GetEntries GetEntries}, reads, tests and extraction use the last saved contents until
  * {@link ZipArchive#SaveAsync SaveAsync} succeeds. Each successful save replaces that snapshot and clears the queue.
- * <br>Paths are case-sensitive. Both slash styles are accepted. Absolute paths and parent traversal are rejected.
- * Patterns match entire paths. A single star matches any characters within one component, a question mark matches
- * one character, and a double star as a separate component matches zero or more levels.
- * A trailing slash selects a directory and its subtree. An array matches any of its patterns.
- * <br>Only one task can run per archive. Wait for {@link ZipTask#Result ZipTask.Result} before editing, closing or starting another task.
+ *
+ * Only one task can run per archive. Wait for {@link ZipTask#Result ZipTask.Result} before editing, closing or starting another task.
+ * Examples below use `archive` for an open archive and `await` inside an async function.
+ *
+ * <h3>Entry patterns</h3>
+ * {@link ZipArchive#GetEntries GetEntries}, {@link ZipArchive#Remove Remove} and {@link ZipArchive#ExtractAsync ExtractAsync}
+ * match the entire path from the archive root. Matching is case-sensitive, so `*.txt` skips `README.TXT`.
+ * Both slash styles work. The JavaScript strings `'docs/**&#47;*.txt'` and `'docs\\**\\*.txt'` select the same files.
+ * Absolute paths and `..` are rejected.
+ *
+ * <div class="table-wrap"><table>
+ * <thead><tr><th>Pattern</th><th>What it selects</th><th>Matching paths</th></tr></thead>
+ * <tbody>
+ * <tr><td>`*.txt`</td><td>Text files at the root. `*` matches zero or more characters within one name.</td><td>`readme.txt`</td></tr>
+ * <tr><td>`docs/*.txt`</td><td>Text files directly inside `docs`.</td><td>`docs/a.txt`, `docs/notes.txt`</td></tr>
+ * <tr><td>`docs/?.txt`</td><td>Exactly one Unicode character before `.txt`.</td><td>`docs/a.txt`, `docs/Я.txt`</td></tr>
+ * <tr><td>`docs/**&#47;*.txt`</td><td>Text files anywhere under `docs`. Only a standalone `**` path component spans zero or more directory levels.</td><td>`docs/a.txt`, `docs/en/a.txt`</td></tr>
+ * <tr><td>`**&#47;cover.jpg`</td><td>Files named `cover.jpg` at any depth, including the root.</td><td>`cover.jpg`, `art/front/cover.jpg`</td></tr>
+ * <tr><td>`docs/`</td><td>The directory entry, if present, and its entire subtree.</td><td>`docs/`, `docs/en/`, `docs/en/logo.png`</td></tr>
+ * <tr><td>`**`</td><td>Every entry, including explicit directories.</td><td>`readme.txt`, `docs/`, `docs/en/a.txt`</td></tr>
+ * </tbody>
+ * </table></div>
+ *
+ * Pass a nonempty array to match any of its patterns. Overlapping patterns select each entry once.
+ * For example, `['docs/', 'docs/*.txt']` selects `docs/a.txt` once. Distinct entries with the same path keep their own indices.
+ *
+ * Use an exact path or a saved index for {@link ZipArchive#GetEntry GetEntry}, {@link ZipArchive#ReadText ReadText},
+ * {@link ZipArchive#ReadBinary ReadBinary} and {@link ZipArchive#Rename Rename}.
  * @constructor
  * @hideconstructor
  * @example
- * const archive = zip.Create().Add('readme.txt', 'Hello').Add('images/');
- * const task = archive.SaveAsync();
+ * async function example() {
+ *     const archive = zip.Create().Add('docs/a.txt', 'Hello').Add('docs/en/b.txt', 'Hi');
+ *     await archive.SaveAsync().Result;
+ *     console.log(archive.GetEntries('docs/*.txt').length); // 1
+ *     console.log(archive.GetEntries('docs/').length);      // 2
+ *     archive.Close();
+ * }
  * @worker
  */
 function ZipArchive() {
@@ -57,34 +85,51 @@ function ZipArchive() {
     this.IsClosed = false;
 
     /**
-     * Lists saved entries in archive order. Editing returned metadata has no effect on the archive.
-     * @param {(string|Array.<string>)=} [pattern="**"] One mask or a nonempty list of masks. By default, includes all saved entries.
+     * Lists saved entries in archive order. Filtering preserves each {@link ZipEntry.Index Index}.
+     * Editing returned metadata has no effect on the archive.
+     * @param {(string|Array.<string>)=} [pattern="**"] One <a href="#entry-patterns">entry pattern</a> or a nonempty array of patterns. Omit to list all saved entries.
      * @return {Array.<ZipEntry>}
+     * @example
+     * const paths = pattern => archive.GetEntries(pattern).map(e => e.Path);
+     * console.log(paths('*.txt'));           // Root only
+     * console.log(paths('docs/?.txt'));      // docs/a.txt, but not docs/ab.txt
+     * console.log(paths('docs\\**\\*.txt'));  // docs/a.txt and docs/en/ab.txt
+     * console.log(paths(['images/', '*.md'])); // All images/ entries and root .md files
      * @worker
      */
     this.GetEntries = function (pattern) { };
 
     /**
      * Looks up a saved entry. When names repeat, the first matching entry wins. Use an index to select a specific occurrence.
-     * @param {string|number} path_or_index
+     * @param {string|number} path_or_index Exact archive path or zero-based index in the saved directory.
      * @return {?ZipEntry} Null if missing.
+     * @example
+     * const entry = archive.GetEntry('docs/readme.txt');
+     * if (entry) console.log(entry.Index, entry.Size);
      * @worker
      */
     this.GetEntry = function (path_or_index) { };
 
     /**
      * Reads a complete file synchronously. Use {@link ZipArchive#ExtractAsync ExtractAsync} to stream large files to disk.
-     * @param {string|number} path_or_index
+     * @param {string|number} path_or_index Exact archive path or zero-based index in the saved directory.
      * @param {number=} [codepage=65001] Defaults to UTF-8. Use 0 for automatic detection.
      * @return {string}
+     * @example
+     * for (const entry of archive.GetEntries('lyrics\\**\\*.lrc')) {
+     *     console.log(entry.Path, archive.ReadText(entry.Index));
+     * }
      * @worker
      */
     this.ReadText = function (path_or_index, codepage) { };
 
     /**
      * Reads a complete file synchronously.
-     * @param {string|number} path_or_index
+     * @param {string|number} path_or_index Exact archive path or zero-based index in the saved directory.
      * @return {Uint8Array}
+     * @example
+     * const cover = archive.ReadBinary('images/cover.jpg');
+     * console.log(cover.length);
      * @worker
      */
     this.ReadBinary = function (path_or_index) { };
@@ -118,20 +163,32 @@ function ZipArchive() {
 
     /**
      * Queues the contents of a directory. {@link ZipArchive#SaveAsync SaveAsync} walks it recursively and skips links.
-     * Later {@link ZipArchive#Remove Remove} calls can exclude files before compression. You can pass <b>options</b> in place of <b>path</b>.
+     * The destination prefix is a literal path. To exclude files before compression, call {@link ZipArchive#Remove Remove}
+     * after adding the folder and include the prefix in your patterns. You can pass <b>options</b> in place of <b>path</b>.
      * @param {string} folder Source directory on disk.
      * @param {string=} [path=""] Destination prefix. An empty string places the contents at the archive root.
      * @param {ZipAddOptions=} [options=undefined] Only {@link ZipAddOptions.Overwrite Overwrite} and {@link ZipAddOptions.Level Level} apply.
      * @return {ZipArchive} The same instance for method chaining.
+     * @example
+     * archive.AddFolder('D:\\Music', 'music')
+     *     .Remove(['music/cache/', 'music\\**\\*.tmp']);
      * @worker
      * @chainable
      */
     this.AddFolder = function (folder, path, options) { };
 
     /**
-     * Removes matches at this point in the queue. Missing entries are ignored. A numeric index refers to a saved entry.
-     * @param {string|Array.<string>|number} pattern_or_index
+     * Removes entries that match when the save operation reaches this edit. This includes earlier additions and renames.
+     * Later additions are unaffected. Missing entries are ignored.
+     * @param {string|Array.<string>|number} pattern_or_index One <a href="#entry-patterns">entry pattern</a>, a nonempty array of patterns or a zero-based saved index.
+     * A path matches all copies. An index selects one.
      * @return {ZipArchive} The same instance for method chaining.
+     * @example
+     * archive.Remove(['**\\*.tmp', 'cache/']) // All .tmp files and the cache subtree at the root
+     *     .Add('cache/keep.txt', 'Keep me'); // Later additions are kept
+     * @example
+     * // Keep the first copy of readme.txt and remove any duplicates.
+     * for (const entry of archive.GetEntries('readme.txt').slice(1)) archive.Remove(entry.Index);
      * @worker
      * @chainable
      */
@@ -140,10 +197,13 @@ function ZipArchive() {
     /**
      * Renames a file or moves a subtree when both paths end in a slash. An index selects just one entry.
      * A missing source path or a directory target without a trailing slash fails at save time.
-     * @param {string|number} path_or_index
-     * @param {string} new_path
+     * @param {string|number} path_or_index Exact path at this point in the queue or a zero-based saved index. Wildcards are not supported.
+     * @param {string} new_path New path inside the archive.
      * @param {boolean=} [overwrite=undefined] Inherits {@link ZipOptions.Overwrite ZipOptions.Overwrite} (true by default). When false, conflicting entries keep their names.
      * @return {ZipArchive} The same instance for method chaining.
+     * @example
+     * archive.Rename('docs/', 'manual/')
+     *     .Rename('manual/start.txt', 'manual/index.txt');
      * @worker
      * @chainable
      */
@@ -152,6 +212,9 @@ function ZipArchive() {
     /**
      * Clears queued edits and restores the saved comment.
      * @return {ZipArchive} The same instance for method chaining.
+     * @example
+     * archive.Remove('drafts/');
+     * archive.DiscardChanges(); // Undo all pending edits
      * @worker
      * @chainable
      */
@@ -166,6 +229,9 @@ function ZipArchive() {
      * @param {?string=} [destination=undefined] Omit to save to the current file or to memory if {@link ZipArchive#Path Path} is <b>null</b>. Pass <b>null</b> to force memory output.
      * @param {ZipTaskOptions=} [options=undefined] Only {@link ZipTaskOptions.Overwrite Overwrite} and {@link ZipTaskOptions.OnProgress OnProgress} apply.
      * @return {ZipTask} {@link ZipTask#Result ZipTask.Result} resolves to a <b>Uint8Array</b> for memory output or <b>undefined</b> for a file.
+     * @example
+     * const bytes = await archive.Remove('**\\*.bak').SaveAsync(null).Result;
+     * console.log(bytes.length); // The edited ZIP is now in memory
      * @worker
      */
     this.SaveAsync = function (destination, options) { };
@@ -173,10 +239,17 @@ function ZipArchive() {
     /**
      * Streams selected saved files to disk. Completed files remain if the operation is cancelled. Links are rejected.
      * You can pass <b>options</b> in place of <b>pattern</b>. With {@link ZipTaskOptions.Flatten Flatten} enabled, {@link ZipTaskOptions.Overwrite Overwrite} also controls duplicate base names.
-     * @param {string} destination
-     * @param {(string|Array.<string>)=} [pattern="**"] One mask or a nonempty list of masks. By default, extracts all saved entries.
+     * @param {string} destination Output directory on disk. By default, files keep their full archive paths.
+     * @param {(string|Array.<string>)=} [pattern="**"] One <a href="#entry-patterns">entry pattern</a> or a nonempty array of patterns. Matching happens before flattening. Omit to extract all saved entries.
      * @param {ZipTaskOptions=} [options=undefined] Extraction settings and progress callback.
      * @return {ZipTask} {@link ZipTask#Result ZipTask.Result} resolves to <b>undefined</b>.
+     * @example
+     * // Extract the docs subtree and every cover.jpg, preserving their paths.
+     * await archive.ExtractAsync('D:\\Export', ['docs/', '**\\cover.jpg'], { Overwrite: false }).Result;
+     * @example
+     * // Copy PNG files at any depth under art directly into the output folder.
+     * const options = { Flatten: true, Overwrite: false };
+     * await archive.ExtractAsync('D:\\Images', 'art\\**\\*.png', options).Result;
      * @worker
      */
     this.ExtractAsync = function (destination, pattern, options) { };
@@ -185,12 +258,18 @@ function ZipArchive() {
      * Reads and verifies saved files in the background without extracting them.
      * @param {ZipTaskOptions=} [options=undefined] Only {@link ZipTaskOptions.OnProgress OnProgress} applies.
      * @return {ZipTask} {@link ZipTask#Result ZipTask.Result} resolves to <b>true</b> on success and rejects on failure.
+     * @example
+     * await archive.TestAsync().Result;
+     * console.log('All saved files passed verification.');
      * @worker
      */
     this.TestAsync = function (options) { };
 
     /**
      * Releases saved data and discards pending changes. Calling again is harmless.
+     * @example
+     * archive.Close();
+     * console.log(archive.IsClosed); // true
      * @worker
      */
     this.Close = function () { };

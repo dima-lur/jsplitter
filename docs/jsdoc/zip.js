@@ -51,6 +51,7 @@
 /**
  * ZIP and ZIP64 archives in panels and Workers. Use {@link zip.Create} to start an archive or {@link zip.Open} to inspect or edit an existing one.
  * Relative filesystem paths follow the same rules as {@link utils.ReadTextFile}. Internal paths are relative to the archive root.
+ * See <a href="ZipArchive.html#entry-patterns">entry patterns</a> for selecting files by name, extension or directory.
  * @namespace
  * @worker
  */
@@ -61,11 +62,11 @@ let zip = {
      * @return {ZipArchive}
      * @example
      * async function backup(folder, destination) {
-     *     return zip.Create()
+     *     await zip.Create()
      *         .AddFolder(folder, 'data')
-     *         .Remove(['data/*.tmp', 'data/cache/'])
+     *         .Remove(['data\\**\\*.tmp', 'data/cache/'])
      *         .Add('version.txt', '1')
-     *         .SaveAsync(destination).Result;
+     *         .SaveAsync(destination, { Overwrite: false }).Result;
      * }
      * @sourceFile ../../component/samples/basic/ZipArchive.js
      * @worker
@@ -80,6 +81,10 @@ let zip = {
      * @param {ZipOptions=} [options=undefined] Options for reading the archive and adding new entries.
      * @return {ZipArchive}
      * @throws {Error} If the archive cannot be opened or contains invalid relative paths.
+     * @example
+     * const archive = zip.Open('D:\\Backups\\music.zip');
+     * for (const entry of archive.GetEntries('**\\cover.jpg')) console.log(entry.Path);
+     * archive.Close();
      * @worker
      */
     Open: function (source, options) { }
