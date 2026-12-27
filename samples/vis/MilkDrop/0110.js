@@ -361,11 +361,11 @@ float4 main(VS_OUTPUT input) : SV_Target {
     float2 shiftedUv = uv + dxy / size * step30;
 
     float3 warped = HistoryWrap(shiftedUv);
-    float backupRetention = pow(0.8, step30);
-    float3 original = HistoryWrap(texelUv) * backupRetention;
-    float3 result = max(warped, original) - 0.004 * step30;
-
-    return float4(saturate(result), 1.0);
+    // Keep the mesh moving at display rate. Fade in the retained detail
+    // after the maximum so fractional steps do not brighten the trails twice.
+    float3 original = HistoryWrap(texelUv) * 0.8;
+    float3 target = saturate(max(warped, original) - 0.004);
+    return float4(lerp(target, warped, 1.0 - step30), 1.0);
 }`;
 
     const image = `

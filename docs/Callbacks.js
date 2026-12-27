@@ -153,7 +153,7 @@ function on_ime_start() { }
 /**
  * Called when the temporary text currently being composed by an Input Method Editor (IME) changes.<br>
  * <br>
- * The supplied text is a live preview, not committed input. It can grow, shrink, be replaced,
+ * The supplied <b>text</b> is a live preview, not committed input. It can grow, shrink, be replaced,
  * become empty, or be cancelled entirely before {@link module:Callbacks.on_ime_end on_ime_end}.
  * Do not append it permanently to your text buffer; committed characters are delivered through
  * {@link module:Callbacks.on_char on_char}.
@@ -249,7 +249,7 @@ function on_load_image_done(cookie, image, image_path) { }
 
 /**
  * On the main menu>File>Spider Monkey Panel, there are 10 menu items and whichever number
- * is selected is sent as the "index" to this callback. <br>
+ * is selected is sent as the <b>index</b> to this callback. <br>
  * Being main menu items now means you can bind them to global keyboard shortcuts, standard toolbar buttons, panel stack splitter
  * buttons, etc.<br>
  * Remember to think carefully about where you use this code as you probably only
@@ -420,7 +420,7 @@ function on_mouse_wheel_h(step) { }
  * <div class="doc-note warning">
  *     <b>Shared data in existing scripts</b><br>
  *     Do not modify <b>info</b>. It is shared between panels and is valid only during this callback.
- *     To retain a value, copy it before returning. This also applies to properties such as {@link FbMetadbHandle#Path info.Path}.<br>
+ *     To retain a value, copy it before returning. This also applies to properties such as {@link FbMetadbHandle#Path FbMetadbHandle.Path}.<br>
  *     Use <b>String(info)</b> for strings, <b>JSON.parse(JSON.stringify(info))</b> for JSON data or a copy constructor for supported objects such as {@link GdiBitmap} and {@link FbMetadbHandleList}.
  * </div>
  *
@@ -653,7 +653,7 @@ function on_selection_changed() { }
 
 /**
  * Called when panel is resized.<br>
- * Note: width and height arguments have the same values as {@link window.Width} and {@link window.Height}.<br>
+ * Note: <b>width</b> and <b>height</b> arguments have the same values as {@link window.Width} and {@link window.Height}.<br>
  * <b>IMPORTANT</b>: do NOT call {@link window.Repaint} from this callback!
  *
  * @memberof module:Callbacks

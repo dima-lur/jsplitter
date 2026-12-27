@@ -796,7 +796,7 @@ console.log(gdi.CreateImage(<span class="tok-number">100</span>, <span class="to
         </header>
         <pre class="signature"><code>CreateRawBitmap()</code></pre>
         
-        <div class="description"><p>Create a DDB bitmap from <a href="GdiBitmap.html#GdiBitmap">GdiBitmap</a>, which is used in <a href="GdiGraphics.html#GdiDrawBitmap">GdiDrawBitmap</a></p></div>
+        <div class="description"><p>Create a DDB bitmap from <a href="GdiBitmap.html#GdiBitmap">GdiBitmap</a>, which is used in <a href="GdiGraphics.html#GdiDrawBitmap">GdiGraphics.GdiDrawBitmap</a></p></div>
         
         
         
@@ -878,7 +878,7 @@ shadow.StackBlur(<span class="tok-number">10</span>);</code></pre>
         </header>
         <pre class="signature"><code>GetColourScheme(max_count)</code></pre>
         
-        <div class="description"><p>Returns up to max_count representative colours found in the image.<br> This is a legacy colour extraction method. For colour frequency information and more advanced clustering, use <a href="GdiBitmap.html#GetColourSchemeJSON">GetColourSchemeJSON</a> or <a href="GdiBitmap.html#GetColourSchemeJSONV2">GetColourSchemeJSONV2</a>.</p></div>
+        <div class="description"><p>Returns up to <b>max_count</b> representative colours found in the image.<br> This is a legacy colour extraction method. For colour frequency information and more advanced clustering, use <a href="GdiBitmap.html#GetColourSchemeJSON">GetColourSchemeJSON</a> or <a href="GdiBitmap.html#GetColourSchemeJSONV2">GetColourSchemeJSONV2</a>.</p></div>
         
         <section class="member-section">
             <h3>Parameters</h3>
@@ -961,7 +961,7 @@ console.log(toRGB(colours[<span class="tok-number">0</span>].col)); <span class=
         </header>
         <pre class="signature"><code>GetColourSchemeJSONV2(max_count, min_chroma)</code></pre>
         
-        <div class="description"><p>Extracts representative colours from the image using K-means++ clustering in the Oklab colour space.<br> Returns a JSON string. Use <b>JSON.parse</b> to obtain the array.<br> Each entry contains a colour and its relative frequency in the clustered image.<br> K-means++ initialization improves the distribution of the initial cluster centres, while Oklab provides a perceptually more uniform distance metric than RGB.<br> The optional min_chroma parameter limits the initial cluster centre selection to pixels with at least the specified Oklab chroma. It does not filter pixels or colours from the clustering result.</p></div>
+        <div class="description"><p>Extracts representative colours from the image using K-means++ clustering in the Oklab colour space.<br> Returns a JSON string. Use <b>JSON.parse</b> to obtain the array.<br> Each entry contains a colour and its relative frequency in the clustered image.<br> K-means++ initialization improves the distribution of the initial cluster centres, while Oklab provides a perceptually more uniform distance metric than RGB.<br> The optional <b>min_chroma</b> parameter limits the initial cluster centre selection to pixels with at least the specified Oklab chroma. It does not filter pixels or colours from the clustering result.</p></div>
         
         <section class="member-section">
             <h3>Parameters</h3>
@@ -1242,7 +1242,7 @@ utils.WriteBinaryFile(<span class="tok-string">&quot;D:\\Field.bin&quot;</span>,
         
         <section class="member-section compact-section">
             <h3>Returns</h3>
-            <div><code>number</code> — <p>HRESULT. S_OK (0) on success; E_POINTER or E_INVALIDARG for invalid graphics objects.</p></div>
+            <div><code>number</code> — <p>HRESULT. <b>S_OK</b> (0) on success; <b>E_POINTER</b> or <b>E_INVALIDARG</b> for invalid graphics objects.</p></div>
         </section>
         
         <section class="member-section compact-section">
@@ -1476,7 +1476,7 @@ utils.WriteBinaryFile(<span class="tok-string">&quot;D:\\Field.bin&quot;</span>,
         </header>
         <pre class="signature"><code>StackBlurNew(radius)</code></pre>
         
-        <div class="description"><p>Blurs a copy.</p></div>
+        <div class="description"><p>Blurs a copy. If GDI+ cannot lock the pixels, the image stays unblurred.</p></div>
         
         <section class="member-section">
             <h3>Parameters</h3>
@@ -1502,7 +1502,7 @@ utils.WriteBinaryFile(<span class="tok-string">&quot;D:\\Field.bin&quot;</span>,
         
         <section class="member-section">
             <h3>See also</h3>
-            <ul class="see-also-list"><li><p><a href="GdiBitmap.html#StackBlur">StackBlur</a> If GDI+ cannot lock the pixels, the image stays unblurred.</p></li></ul>
+            <ul class="see-also-list"><li><p><a href="GdiBitmap.html#StackBlur">StackBlur</a></p></li></ul>
         </section>
         
         <section class="member-section">

@@ -254,7 +254,7 @@ float4 main(PSInput input) : SV_Target {
 }`;
 
     return {
-        name: "0011", sourceId: 5, source, updateIntervalMs: 17,
+        name: "0011", seedFeedback: false, sourceId: 5, source, updateIntervalMs: 17,
         renderer: {
             compute: { shader: compute, count: 1816, groups: 1 },
             geometry: [

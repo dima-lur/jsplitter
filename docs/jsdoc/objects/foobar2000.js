@@ -8,7 +8,7 @@
 class FbAudioChunk {
     /**
      * Copies the chunk's interleaved PCM samples into an existing <b>Float32Array</b> without allocating a new JavaScript sample array.
-     * The destination must have room for at least <b>SampleCount * ChannelCount</b> values.
+     * The <b>destination</b> must have room for at least {@link FbAudioChunk#SampleCount SampleCount} × {@link FbAudioChunk#ChannelCount ChannelCount} values.
      * This is useful for real-time visualizations that reuse the same buffer on every update; the legacy {@link FbAudioChunk#Data Data} property remains unchanged for compatibility.
      *
      * @param {Float32Array} destination Destination buffer.
@@ -162,7 +162,7 @@ function FbMetadbHandle() {
     this.Compare = function (handle) { }; // (boolean)
 
     /**
-     * @param {boolean} [want_full_info=false] This enables full retrieval of tags that have been blocked with [b][url=https://www.foobar2000.org/LargeFieldsConfig-v2]LargeFieldsConfig-v2[/url][/b] in the latest foobar2000 2.26 previews.
+     * @param {boolean} [want_full_info=false] This enables full retrieval of tags that have been blocked with {@link https://www.foobar2000.org/LargeFieldsConfig-v2 LargeFieldsConfig-v2} in the latest foobar2000 2.26 previews.
      * @return {?FbFileInfo} null if file info is not available.
      * @worker
      */
@@ -170,7 +170,7 @@ function FbMetadbHandle() {
 }
 
 /**
- * Object returned by {@link FbMetadbHandle#GetFileInfo GetFileInfo}
+ * Object returned by {@link FbMetadbHandle#GetFileInfo FbMetadbHandle.GetFileInfo}
  * @hideconstructor
  * @worker
  * @cloneable
@@ -230,7 +230,7 @@ class FbFileInfo {
 
     /**
      * Note: the case of the tag name returned can be different depending on tag type,
-     * so using toLowerCase() or toUpperCase() on the result is recommended
+     * so using <b>toLowerCase</b> or <b>toUpperCase</b> on the result is recommended
      *
      * @param {number} idx
      * @return {string}
@@ -350,7 +350,7 @@ function FbMetadbHandleList(arg) {
      * @param {GdiBitmap} image (or {@link D2DBitmap} if {@link window.DrawMode} == 1). Image to attach
      * @param {AlbumArtId=} [art_id=AlbumArtId.front] See {@link module:Flags.AlbumArtId AlbumArtId}
      * @param {AttachImage2Codec=} [codec=AttachImage2Codec.Jpeg] See {@link module:Flags.AttachImage2Codec AttachImage2Codec}
-     * @param {float=} [quality=70.0] <b>NOTE</b>: For WebP quality 100 means lossless WebP; values below 100 use lossy WebP. For PNG quality is ignored because PNG codec is always lossless. 
+     * @param {float=} [quality=70.0] <b>NOTE</b>: For WebP <b>quality</b> 100 means lossless WebP; values below 100 use lossy WebP. For PNG <b>quality</b> is ignored because PNG codec is always lossless. 
      * @return {boolean} Returns false if any error occurred before the embedding started, otherwise true
      * 
      * @example
@@ -363,7 +363,7 @@ function FbMetadbHandleList(arg) {
      * }
      *
      * @example
-     * * include(`${fb.ComponentPath}docs\\Flags.js`);
+     * include(`${fb.ComponentPath}docs\\Flags.js`);
      * 
      * // since there is no handle method, do this for a single item
      * const handle_list = new FbMetadbHandleList(fb.GetFocusItem());
@@ -446,8 +446,8 @@ function FbMetadbHandleList(arg) {
 
     /**
      * Provides all the information viewable on the Details tab in the main Properties dialog. This can be technical/location info as well as database fields from 3rd party components if present.<br>
-     * This returns a JSON object in string form so you need to use JSON.parse on the result.<br>
-     * When called from a Worker, property providers that require the main thread are invoked there; thread-safe providers run in the Worker. The call is synchronous from the script's perspective.
+     * This returns a JSON object in string form so you need to use <b>JSON.parse</b> on the result.<br>
+     * When called from a {@link Worker}, property providers that require the main thread are invoked there; thread-safe providers run in the {@link Worker}. The call is synchronous from the script's perspective.
      *
      * @return {string}
      *
@@ -627,7 +627,7 @@ function FbMetadbHandleList(arg) {
     this.RemoveById = function (idx) { }; // (FbMetadbHandleList)
 
     /**
-     * Removes up to num items starting at the zero-based index from. If from is outside the list or num is zero, nothing is removed. If num exceeds the remaining item count, the range is truncated at the end of the list.
+     * Removes up to <b>num</b> items starting at the zero-based index <b>from</b>. If <b>from</b> is outside the list or <b>num</b> is zero, nothing is removed. If <b>num</b> exceeds the remaining item count, the range is truncated at the end of the list.
      *
      * @param {number} from
      * @param {number} num
@@ -936,7 +936,7 @@ function FbTitleFormat(expression) {
 
     /**
      * @param {FbMetadbHandle} handle
-     * @param {boolean} [want_full_info=false] This enables full retrieval of tags that have been blocked with [b][url=https://www.foobar2000.org/LargeFieldsConfig-v2]LargeFieldsConfig-v2[/url][/b] in the latest foobar2000 2.26 previews.
+     * @param {boolean} [want_full_info=false] This enables full retrieval of tags that have been blocked with {@link https://www.foobar2000.org/LargeFieldsConfig-v2 LargeFieldsConfig-v2} in the latest foobar2000 2.26 previews.
      * @return {string}
      *
      * @example

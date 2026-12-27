@@ -1050,7 +1050,7 @@
         </header>
         <pre class="signature"><code>on_ime_update(text, cursor)</code></pre>
         
-        <div class="description"><p>Called when the temporary text currently being composed by an Input Method Editor (IME) changes.<br> <br> The supplied text is a live preview, not committed input. It can grow, shrink, be replaced, become empty, or be cancelled entirely before <a href="module-Callbacks.html#on_ime_end">on_ime_end</a>. Do not append it permanently to your text buffer; committed characters are delivered through <a href="module-Callbacks.html#on_char">on_char</a>.</p></div>
+        <div class="description"><p>Called when the temporary text currently being composed by an Input Method Editor (IME) changes.<br> <br> The supplied <b>text</b> is a live preview, not committed input. It can grow, shrink, be replaced, become empty, or be cancelled entirely before <a href="module-Callbacks.html#on_ime_end">on_ime_end</a>. Do not append it permanently to your text buffer; committed characters are delivered through <a href="module-Callbacks.html#on_char">on_char</a>.</p></div>
         
         <section class="member-section">
             <h3>Parameters</h3>
@@ -1357,7 +1357,7 @@
         </header>
         <pre class="signature"><code>on_main_menu(index)</code></pre>
         <div class="notice notice-deprecated"><b>Deprecated.</b></div>
-        <div class="description"><p>On the main menu>File>Spider Monkey Panel, there are 10 menu items and whichever number is selected is sent as the "index" to this callback. <br> Being main menu items now means you can bind them to global keyboard shortcuts, standard toolbar buttons, panel stack splitter buttons, etc.<br> Remember to think carefully about where you use this code as you probably only want it to run once and so don't include it in common files and scripts where you might have multiple instances.<br> Important: you should avoid sharing scripts containing this code so as not to conflict with what other users may already be using.</p>
+        <div class="description"><p>On the main menu>File>Spider Monkey Panel, there are 10 menu items and whichever number is selected is sent as the <b>index</b> to this callback. <br> Being main menu items now means you can bind them to global keyboard shortcuts, standard toolbar buttons, panel stack splitter buttons, etc.<br> Remember to think carefully about where you use this code as you probably only want it to run once and so don't include it in common files and scripts where you might have multiple instances.<br> Important: you should avoid sharing scripts containing this code so as not to conflict with what other users may already be using.</p>
 <p>Deprecated: use <a href="module-Callbacks.html#on_main_menu_dynamic">on_main_menu_dynamic</a> instead.</p></div>
         
         <section class="member-section">
@@ -1836,7 +1836,7 @@
 <div class="doc-note warning">
     <b>Shared data in existing scripts</b><br>
     Do not modify <b>info</b>. It is shared between panels and is valid only during this callback.
-    To retain a value, copy it before returning. This also applies to properties such as <a href="FbMetadbHandle.html#Path">info.Path</a>.<br>
+    To retain a value, copy it before returning. This also applies to properties such as <a href="FbMetadbHandle.html#Path">FbMetadbHandle.Path</a>.<br>
     Use <b>String(info)</b> for strings, <b>JSON.parse(JSON.stringify(info))</b> for JSON data or a copy constructor for supported objects such as <a href="GdiBitmap.html#GdiBitmap">GdiBitmap</a> and <a href="FbMetadbHandleList.html#FbMetadbHandleList">FbMetadbHandleList</a>.
 </div></div>
         
@@ -2662,7 +2662,7 @@ channel.onmessage = event =&gt; console.log(event.data.title);</code></pre>
         </header>
         <pre class="signature"><code>on_size(width, height)</code></pre>
         
-        <div class="description"><p>Called when panel is resized.<br> Note: width and height arguments have the same values as <a href="window.html#Width">window.Width</a> and <a href="window.html#Height">window.Height</a>.<br> <b>IMPORTANT</b>: do NOT call <a href="window.html#Repaint">window.Repaint</a> from this callback!</p></div>
+        <div class="description"><p>Called when panel is resized.<br> Note: <b>width</b> and <b>height</b> arguments have the same values as <a href="window.html#Width">window.Width</a> and <a href="window.html#Height">window.Height</a>.<br> <b>IMPORTANT</b>: do NOT call <a href="window.html#Repaint">window.Repaint</a> from this callback!</p></div>
         
         <section class="member-section">
             <h3>Parameters</h3>

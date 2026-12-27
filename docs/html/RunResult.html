@@ -524,7 +524,7 @@
         </header>
         <pre class="signature"><code>ExitCode: number = 0</code></pre>
         
-        <div class="description"><p>Process exit code.<br> This value is meaningful when wait=true and the launched process handle was available.<br> If wait=false, this value is usually 0.<br></p></div>
+        <div class="description"><p>Process exit code.<br> This value is meaningful when <b>wait</b>=true and the launched process handle was available.<br> If <b>wait</b>=false, this value is usually 0.<br></p></div>
         
         
         
@@ -546,7 +546,7 @@
         </header>
         <pre class="signature"><code>OK: boolean = false</code></pre>
         
-        <div class="description"><p>High-level operation result.<br> If wait=false, true means that ShellExecuteEx accepted the shell request.<br> If wait=true and a process exit code is available, true means that the process exited with code 0.<br> A non-zero process exit code is reported as OK=false, while Win32Error usually remains 0.<br></p></div>
+        <div class="description"><p>High-level operation result.<br> If <b>wait</b>=false, true means that <b>ShellExecuteEx</b> accepted the shell request.<br> If <b>wait</b>=true and a process exit code is available, true means that the process exited with code 0.<br> A non-zero process exit code is reported as <a href="RunResult.html#OK">RunResult.OK</a>=false, while <a href="RunResult.html#Win32Error">RunResult.Win32Error</a> usually remains 0.<br></p></div>
         
         
         
@@ -568,7 +568,7 @@
         </header>
         <pre class="signature"><code>ShellCode: number = 0</code></pre>
         
-        <div class="description"><p>Native ShellExecuteEx result code.<br> Values greater than 32 usually indicate a successful shell-level operation.<br> Values less than or equal to 32 indicate a shell-level error, such as file not found, access denied, no association, or invalid executable format.<br> This value describes the shell operation itself, not the launched process exit code.<br></p></div>
+        <div class="description"><p>Native <b>ShellExecuteEx</b> result code.<br> Values greater than 32 usually indicate a successful shell-level operation.<br> Values less than or equal to 32 indicate a shell-level error, such as file not found, access denied, no association, or invalid executable format.<br> This value describes the shell operation itself, not the launched process exit code.<br></p></div>
         
         
         
@@ -590,7 +590,7 @@
         </header>
         <pre class="signature"><code>Win32Error: number = 0</code></pre>
         
-        <div class="description"><p>Win32 error code returned by GetLastError, or an internally assigned Win32 error code.<br> This is 0 on success.<br> If OK=false and Win32Error is 0, the process was usually started successfully but returned a non-zero ExitCode.<br></p></div>
+        <div class="description"><p>Win32 error code returned by <b>GetLastError</b>, or an internally assigned Win32 error code.<br> This is 0 on success.<br> If <a href="RunResult.html#OK">RunResult.OK</a>=false and <a href="RunResult.html#Win32Error">RunResult.Win32Error</a> is 0, the process was usually started successfully but returned a non-zero <a href="RunResult.html#ExitCode">RunResult.ExitCode</a>.<br></p></div>
         
         
         

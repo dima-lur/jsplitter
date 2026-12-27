@@ -12,7 +12,7 @@
  * @typedef {Object} ZipAddOptions
  * @property {boolean} [Overwrite=undefined] Inherits {@link ZipOptions.Overwrite ZipOptions.Overwrite} (true by default). Set to false to keep an existing entry with the same path.
  * @property {number} [Level=undefined] Inherits {@link ZipOptions.Level ZipOptions.Level} (6 by default). Use 0 to store files without compression or 1 to 9 for Deflate.
- * @property {number} [Codepage=65001] Encoding for string data in {@link ZipArchive#Add Add}.
+ * @property {number} [Codepage=65001] Encoding for string data in {@link ZipArchive#Add ZipArchive.Add}.
  * @property {boolean} [WriteBOM=false] Prefix Unicode text with a byte order mark.
  */
 
@@ -57,7 +57,7 @@
  */
 let zip = {
     /**
-     * Creates an empty archive. Choose a destination when calling {@link ZipArchive#SaveAsync SaveAsync}.
+     * Creates an empty archive. Choose a destination when calling {@link ZipArchive#SaveAsync ZipArchive.SaveAsync}.
      * @param {ZipOptions=} [options=undefined] Defaults for new entries. {@link ZipOptions.Codepage Codepage} applies only when opening an archive.
      * @return {ZipArchive}
      * @example

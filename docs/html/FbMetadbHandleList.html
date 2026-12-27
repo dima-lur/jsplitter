@@ -693,7 +693,7 @@ handle_list.AttachImage(img_path, AlbumArtId.front);</code></pre>
             <h3>Parameters</h3>
             <div class="table-wrap"><table class="params-table">
                 <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
-                <tbody><tr><td><code>image</code></td><td><code><a class="type-link" href="GdiBitmap.html#GdiBitmap">GdiBitmap</a></code></td><td><p>(or <a href="D2DBitmap.html#D2DBitmap">D2DBitmap</a> if <a href="window.html#DrawMode">window.DrawMode</a> == 1). Image to attach</p></td></tr><tr><td><code>art_id = AlbumArtId.front</code><span class="mini-flag">optional</span></td><td><code><a class="type-link" href="module-Flags.html#AlbumArtId">AlbumArtId</a></code></td><td><p>See <a href="module-Flags.html#AlbumArtId">AlbumArtId</a></p></td></tr><tr><td><code>codec = AttachImage2Codec.Jpeg</code><span class="mini-flag">optional</span></td><td><code><a class="type-link" href="module-Flags.html#AttachImage2Codec">AttachImage2Codec</a></code></td><td><p>See <a href="module-Flags.html#AttachImage2Codec">AttachImage2Codec</a></p></td></tr><tr><td><code>quality = 70.0</code><span class="mini-flag">optional</span></td><td><code><a class="type-link" href="globals.html#float">float</a></code></td><td><p><b>NOTE</b>: For WebP quality 100 means lossless WebP; values below 100 use lossy WebP. For PNG quality is ignored because PNG codec is always lossless.</p></td></tr></tbody>
+                <tbody><tr><td><code>image</code></td><td><code><a class="type-link" href="GdiBitmap.html#GdiBitmap">GdiBitmap</a></code></td><td><p>(or <a href="D2DBitmap.html#D2DBitmap">D2DBitmap</a> if <a href="window.html#DrawMode">window.DrawMode</a> == 1). Image to attach</p></td></tr><tr><td><code>art_id = AlbumArtId.front</code><span class="mini-flag">optional</span></td><td><code><a class="type-link" href="module-Flags.html#AlbumArtId">AlbumArtId</a></code></td><td><p>See <a href="module-Flags.html#AlbumArtId">AlbumArtId</a></p></td></tr><tr><td><code>codec = AttachImage2Codec.Jpeg</code><span class="mini-flag">optional</span></td><td><code><a class="type-link" href="module-Flags.html#AttachImage2Codec">AttachImage2Codec</a></code></td><td><p>See <a href="module-Flags.html#AttachImage2Codec">AttachImage2Codec</a></p></td></tr><tr><td><code>quality = 70.0</code><span class="mini-flag">optional</span></td><td><code><a class="type-link" href="globals.html#float">float</a></code></td><td><p><b>NOTE</b>: For WebP <b>quality</b> 100 means lossless WebP; values below 100 use lossy WebP. For PNG <b>quality</b> is ignored because PNG codec is always lossless.</p></td></tr></tbody>
             </table></div>
         </section>
         
@@ -714,7 +714,7 @@ handle_list.AttachImage(img_path, AlbumArtId.front);</code></pre>
 <span class="tok-keyword">if</span> (handle_list.Count &gt; <span class="tok-number">0</span>) {
    <span class="tok-keyword">const</span> img = gdi.Image(<span class="tok-string">&quot;C:\\path\\to\\image.jpg&quot;</span>);
    handle_list.AttachImage2(img, AlbumArtId.front, AttachImage2Codec.WebP, <span class="tok-number">60</span>);
-}</code></pre><pre class="example"><code>* include(<span class="tok-string">`${fb.ComponentPath}docs\\Flags.js`</span>);
+}</code></pre><pre class="example"><code>include(<span class="tok-string">`${fb.ComponentPath}docs\\Flags.js`</span>);
 
 <span class="tok-comment">// since there is no handle method, do this for a single item</span>
 <span class="tok-keyword">const</span> handle_list = <span class="tok-keyword">new</span> FbMetadbHandleList(fb.GetFocusItem());
@@ -948,7 +948,7 @@ handle_list.OrderByRelativePath();
         </header>
         <pre class="signature"><code>GetOtherInfo()</code></pre>
         
-        <div class="description"><p>Provides all the information viewable on the Details tab in the main Properties dialog. This can be technical/location info as well as database fields from 3rd party components if present.<br> This returns a JSON object in string form so you need to use JSON.parse on the result.<br> When called from a Worker, property providers that require the main thread are invoked there; thread-safe providers run in the Worker. The call is synchronous from the script's perspective.</p></div>
+        <div class="description"><p>Provides all the information viewable on the Details tab in the main Properties dialog. This can be technical/location info as well as database fields from 3rd party components if present.<br> This returns a JSON object in string form so you need to use <b>JSON.parse</b> on the result.<br> When called from a <a href="Worker.html#Worker">Worker</a>, property providers that require the main thread are invoked there; thread-safe providers run in the <a href="Worker.html#Worker">Worker</a>. The call is synchronous from the script's perspective.</p></div>
         
         
         
@@ -1459,7 +1459,7 @@ handle_list.OrderByFormat(tfo, <span class="tok-number">1</span>);</code></pre>
         </header>
         <pre class="signature"><code>RemoveRange(from, num)</code></pre>
         
-        <div class="description"><p>Removes up to num items starting at the zero-based index from. If from is outside the list or num is zero, nothing is removed. If num exceeds the remaining item count, the range is truncated at the end of the list.</p></div>
+        <div class="description"><p>Removes up to <b>num</b> items starting at the zero-based index <b>from</b>. If <b>from</b> is outside the list or <b>num</b> is zero, nothing is removed. If <b>num</b> exceeds the remaining item count, the range is truncated at the end of the list.</p></div>
         
         <section class="member-section">
             <h3>Parameters</h3>

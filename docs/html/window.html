@@ -602,7 +602,7 @@
         </header>
         <pre class="signature"><code>DrawMode: number = 0</code></pre>
         
-        <div class="description"><p>Current graphics rendering mode.<br> 0 (default) - GDI+<br> 1 - Direct2D<br> <b>IMPORTANT</b>: After switching the rendering mode, all drawing objects created for the other mode will be unavailable for use in the current mode.<br> Therefore, the developer should create all drawing objects only after changing the mode.<br> Ideally, the mode change should be made in the VERY first line of the main script to avoid accidentally creating objects of the wrong type.<br> Also, calling any of d2d.* methods for creating objects like fonts, bitmaps or effects, will cause a script crash until the <a href="window.html#DrawMode">DrawMode</a> is set to 1 at least once (in this case, the resources required for D2D operation are initialized). D2D rendering may differ from GDI and methods for both backends can not be expected to be 100% pixel equivalent.</p></div>
+        <div class="description"><p>Current graphics rendering mode.<br> 0 (default) - GDI+<br> 1 - Direct2D<br> <b>IMPORTANT</b>: After switching the rendering mode, all drawing objects created for the other mode will be unavailable for use in the current mode.<br> Therefore, the developer should create all drawing objects only after changing the mode.<br> Ideally, the mode change should be made in the VERY first line of the main script to avoid accidentally creating objects of the wrong type.<br> Also, calling any of the <a href="d2d.html#d2d">d2d</a> methods for creating objects like fonts, bitmaps or effects, will cause a script crash until the <a href="window.html#DrawMode">DrawMode</a> is set to 1 at least once (in this case, the resources required for D2D operation are initialized). D2D rendering may differ from GDI and methods for both backends can not be expected to be 100% pixel equivalent.</p></div>
         
         
         
@@ -777,7 +777,7 @@ window.SetInterval(() =&gt; { window.Repaint(); }, <span class="tok-number">50</
         </header>
         <pre class="signature"><code>InstanceType: number</code></pre>
         
-        <div class="description"><p>You need this to determine which GetFontXXX and GetColourXXX methods to use, assuming you want to support both interfaces.<br> See <a href="module-Flags.html#UIInstanceType">UIInstanceType</a><br> 0 - if using Columns UI<br> 1 - if using default UI.</p></div>
+        <div class="description"><p>You need this to determine whether to use <a href="window.html#GetFontDUI">window.GetFontDUI</a> and <a href="window.html#GetColourDUI">window.GetColourDUI</a> or <a href="window.html#GetFontCUI">window.GetFontCUI</a> and <a href="window.html#GetColourCUI">window.GetColourCUI</a>, assuming you want to support both interfaces.<br> See <a href="module-Flags.html#UIInstanceType">UIInstanceType</a><br> 0 - if using Columns UI<br> 1 - if using default UI.</p></div>
         
         
         
@@ -1312,7 +1312,7 @@ window.SetInterval(() =&gt; { window.Repaint(); }, <span class="tok-number">50</
         </header>
         <pre class="signature"><code>CreateButton(x, y, images, hover_images)</code></pre>
         
-        <div class="description"><p>Creates a button in the splitter. The button will be created in the root of the window and will be placed at the coordinates (x, y). The function is also passed images to set the appearance of the button. The number of states the button can take will depend on the number of images passed to the function. hover_images - button images displayed when the mouse cursor hovers over the button. The function is flexible enough to create different types of buttons</p></div>
+        <div class="description"><p>Creates a button in the splitter. The button will be created in the root of the window and will be placed at the coordinates (<b>x</b>, <b>y</b>). The function is also passed <b>images</b> to set the appearance of the button. The number of states the button can take will depend on the number of images passed to the function. <b>hover_images</b> - button images displayed when the mouse cursor hovers over the button. The function is flexible enough to create different types of buttons</p></div>
         
         <section class="member-section">
             <h3>Parameters</h3>
@@ -1426,7 +1426,7 @@ window.SetInterval(() =&gt; { window.Repaint(); }, <span class="tok-number">50</
         </header>
         <pre class="signature"><code>CreateTooltip(font_name, font_size_px, font_style)</code></pre>
         <div class="notice notice-deprecated"><b>Deprecated.</b></div>
-        <div class="description"><p>Note: a single panel can have only a single tooltip object. Creating a new tooltip will replace the previous one.<br> <br> Deprecated: use <a href="window.html#Tooltip">Tooltip</a> and <a href="FbTooltip.html#SetFont">SetFont</a> instead.</p></div>
+        <div class="description"><p>Note: a single panel can have only a single tooltip object. Creating a new tooltip will replace the previous one.<br> <br> Deprecated: use <a href="window.html#Tooltip">Tooltip</a> and <a href="FbTooltip.html#SetFont">FbTooltip.SetFont</a> instead.</p></div>
         
         <section class="member-section">
             <h3>Parameters</h3>
@@ -1465,7 +1465,7 @@ window.SetInterval(() =&gt; { window.Repaint(); }, <span class="tok-number">50</
             <h3>Parameters</h3>
             <div class="table-wrap"><table class="params-table">
                 <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
-                <tbody><tr><td><code>name</code></td><td><code>string</code></td><td><p>Script name and panel name</p></td></tr><tr><td><code>options = {}</code><span class="mini-flag">optional</span></td><td><code>object</code></td><td></td></tr><tr><td><code>options.author = &#39;&#39;</code><span class="mini-flag">optional</span></td><td><code>string</code></td><td><p>Script author</p></td></tr><tr><td><code>options.version = &#39;&#39;</code><span class="mini-flag">optional</span></td><td><code>string</code></td><td><p>Script version</p></td></tr><tr><td><code>options.features = undefined</code><span class="mini-flag">optional</span></td><td><code>object</code></td><td><p>Additional script features</p></td></tr><tr><td><code>options.features.drag_n_drop = false</code><span class="mini-flag">optional</span></td><td><code>boolean</code></td><td><p>Indicates if drag_n_drop functionality should be enabled</p></td></tr></tbody>
+                <tbody><tr><td><code>name</code></td><td><code>string</code></td><td><p>Script name and panel name</p></td></tr><tr><td><code>options = {}</code><span class="mini-flag">optional</span></td><td><code>object</code></td><td></td></tr><tr><td><code>options.author = &#39;&#39;</code><span class="mini-flag">optional</span></td><td><code>string</code></td><td><p>Script author</p></td></tr><tr><td><code>options.version = &#39;&#39;</code><span class="mini-flag">optional</span></td><td><code>string</code></td><td><p>Script version</p></td></tr><tr><td><code>options.features = undefined</code><span class="mini-flag">optional</span></td><td><code>object</code></td><td><p>Additional script features</p></td></tr><tr><td><code>options.features.drag_n_drop = false</code><span class="mini-flag">optional</span></td><td><code>boolean</code></td><td><p>Indicates if <b>drag_n_drop</b> functionality should be enabled</p></td></tr></tbody>
             </table></div>
         </section>
         
@@ -1498,7 +1498,7 @@ window.SetInterval(() =&gt; { window.Repaint(); }, <span class="tok-number">50</
             <h3>Parameters</h3>
             <div class="table-wrap"><table class="params-table">
                 <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
-                <tbody><tr><td><code>name</code></td><td><code>string</code></td><td><p>Script name</p></td></tr><tr><td><code>options = {}</code><span class="mini-flag">optional</span></td><td><code>object</code></td><td></td></tr><tr><td><code>options.author = &#39;&#39;</code><span class="mini-flag">optional</span></td><td><code>string</code></td><td><p>Script author</p></td></tr><tr><td><code>options.version = &#39;&#39;</code><span class="mini-flag">optional</span></td><td><code>string</code></td><td><p>Script version</p></td></tr><tr><td><code>options.features = undefined</code><span class="mini-flag">optional</span></td><td><code>object</code></td><td><p>Additional script features</p></td></tr><tr><td><code>options.features.drag_n_drop = false</code><span class="mini-flag">optional</span></td><td><code>boolean</code></td><td><p>Indicates if drag_n_drop functionality should be enabled</p></td></tr><tr><td><code>options.features.grab_focus = true</code><span class="mini-flag">optional</span></td><td><code>boolean</code></td><td><p>Indicates if panel should grab mouse focus</p></td></tr></tbody>
+                <tbody><tr><td><code>name</code></td><td><code>string</code></td><td><p>Script name</p></td></tr><tr><td><code>options = {}</code><span class="mini-flag">optional</span></td><td><code>object</code></td><td></td></tr><tr><td><code>options.author = &#39;&#39;</code><span class="mini-flag">optional</span></td><td><code>string</code></td><td><p>Script author</p></td></tr><tr><td><code>options.version = &#39;&#39;</code><span class="mini-flag">optional</span></td><td><code>string</code></td><td><p>Script version</p></td></tr><tr><td><code>options.features = undefined</code><span class="mini-flag">optional</span></td><td><code>object</code></td><td><p>Additional script features</p></td></tr><tr><td><code>options.features.drag_n_drop = false</code><span class="mini-flag">optional</span></td><td><code>boolean</code></td><td><p>Indicates if <b>drag_n_drop</b> functionality should be enabled</p></td></tr><tr><td><code>options.features.grab_focus = true</code><span class="mini-flag">optional</span></td><td><code>boolean</code></td><td><p>Indicates if panel should grab mouse focus</p></td></tr></tbody>
             </table></div>
         </section>
         
@@ -1581,7 +1581,7 @@ window.SetInterval(() =&gt; { window.Repaint(); }, <span class="tok-number">50</
         </header>
         <pre class="signature"><code>GetButton(id)</code></pre>
         
-        <div class="description"><p>Get a button by its <a href="ButtonObject.html#ID">ID</a></p></div>
+        <div class="description"><p>Get a button by its <a href="ButtonObject.html#ID">ButtonObject.ID</a></p></div>
         
         <section class="member-section">
             <h3>Parameters</h3>
@@ -1945,7 +1945,7 @@ window.SetInterval(() =&gt; { window.Repaint(); }, <span class="tok-number">50</
         </header>
         <pre class="signature"><code>GetProperty(name, default_val)</code></pre>
         
-        <div class="description"><p>Get value of property.<br> If property does not exist and default_val is not undefined and not null, it will be created with the value of default_val.<br> <br> Note: leading and trailing whitespace are removed from property name.</p></div>
+        <div class="description"><p>Get value of property.<br> If property does not exist and <b>default_val</b> is not undefined and not null, it will be created with the value of <b>default_val</b>.<br> <br> Note: leading and trailing whitespace are removed from property name.</p></div>
         
         <section class="member-section">
             <h3>Parameters</h3>
@@ -2011,12 +2011,12 @@ window.SetInterval(() =&gt; { window.Repaint(); }, <span class="tok-number">50</
             <div class="source-location">jsdoc/window.js:566</div>
         </header>
         <pre class="signature"><code>NotifyOthers(name, info)</code></pre>
-        <div class="notice notice-deprecated"><b>Deprecated.</b> <p>A future release of JSplitter will remove <b>window.NotifyOthers</b>, <a href="module-Callbacks.html#on_notify_data">on_notify_data</a> and the underlying synchronous notification mechanism. Do not use this API in new scripts. Migrate existing scripts to <a href="BroadcastChannel.html#BroadcastChannel">BroadcastChannel</a>.</p></div>
-        <div class="description"><p>Calls <a href="module-Callbacks.html#on_notify_data">on_notify_data</a> <b>synchronously</b> in other panels. Each callback runs before <b>NotifyOthers</b> returns.</p>
+        <div class="notice notice-deprecated"><b>Deprecated.</b> <p>A future release of JSplitter will remove <a href="window.html#NotifyOthers">window.NotifyOthers</a>, <a href="module-Callbacks.html#on_notify_data">on_notify_data</a> and the underlying synchronous notification mechanism. Do not use this API in new scripts. Migrate existing scripts to <a href="BroadcastChannel.html#BroadcastChannel">BroadcastChannel</a>.</p></div>
+        <div class="description"><p>Calls <a href="module-Callbacks.html#on_notify_data">on_notify_data</a> <b>synchronously</b> in other panels. Each callback runs before <a href="window.html#NotifyOthers">NotifyOthers</a> returns.</p>
 <div class="doc-note warning">
     <b>Migration required</b><br>
     Update both senders and receivers. <a href="BroadcastChannel.html#BroadcastChannel">BroadcastChannel</a> delivers messages asynchronously and gives each receiver its own copy of the data.
-    Code that relies on a reply before <b>NotifyOthers</b> returns must handle the reply asynchronously.<br>
+    Code that relies on a reply before <a href="window.html#NotifyOthers">NotifyOthers</a> returns must handle the reply asynchronously.<br>
     <b>Shared data in existing scripts</b><br>
     All receivers share the same <b>info</b> value. Do not modify it in a receiving panel or reuse it in the sending panel after the call.
     If a receiver needs the data later, copy it before <a href="module-Callbacks.html#on_notify_data">on_notify_data</a> returns.
@@ -2345,7 +2345,7 @@ window.SetProperties(values);</code></pre>
         </header>
         <pre class="signature"><code>SetProperty(name, val)</code></pre>
         
-        <div class="description"><p>Set property value.<br> Property will be removed, if val is undefined or null.<br> <br> Property values are saved per panel instance and are remembered between foobar2000 restarts.<br> Exception: properties in a <a href="ScriptDialog.html#ScriptDialog">ScriptDialog</a> belong to its temporary panel configuration. They survive development reloads but are discarded when the dialog closes and are not saved automatically between sessions.<br> <br> Note: leading and trailing whitespace are removed from property name.</p></div>
+        <div class="description"><p>Set property value.<br> Property will be removed, if <b>val</b> is undefined or null.<br> <br> Property values are saved per panel instance and are remembered between foobar2000 restarts.<br> Exception: properties in a <a href="ScriptDialog.html#ScriptDialog">ScriptDialog</a> belong to its temporary panel configuration. They survive development reloads but are discarded when the dialog closes and are not saved automatically between sessions.<br> <br> Note: leading and trailing whitespace are removed from property name.</p></div>
         
         <section class="member-section">
             <h3>Parameters</h3>
@@ -2380,7 +2380,7 @@ window.SetProperties(values);</code></pre>
             <h3>Parameters</h3>
             <div class="table-wrap"><table class="params-table">
                 <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
-                <tbody><tr><td><code>enabled = true</code><span class="mini-flag">optional</span></td><td><code>boolean</code></td><td><p>If true filter is enabled. Suppresses player shortcuts depending on the following two parameters</p></td></tr><tr><td><code>type_only = true</code><span class="mini-flag">optional</span></td><td><code>boolean</code></td><td><p>If true suppresses only shortcuts that identified as user input (keyboard_shortcut_manager::is_typing_message from SDK used). If false ALL shortcuts are disabled for panel</p></td></tr><tr><td><code>suppress_children = false</code><span class="mini-flag">optional</span></td><td><code>boolean</code></td><td><p>If true suppresses also shortcuts for all JSplitter's children. Takes into account the parameter type_only only for DUI. For CUI alwas disables ALL shortcuts</p></td></tr></tbody>
+                <tbody><tr><td><code>enabled = true</code><span class="mini-flag">optional</span></td><td><code>boolean</code></td><td><p>If true filter is enabled. Suppresses player shortcuts depending on the following two parameters</p></td></tr><tr><td><code>type_only = true</code><span class="mini-flag">optional</span></td><td><code>boolean</code></td><td><p>If true suppresses only shortcuts that identified as user input (<b>keyboard_shortcut_manager</b>::<b>is_typing_message</b> from SDK used). If false ALL shortcuts are disabled for panel</p></td></tr><tr><td><code>suppress_children = false</code><span class="mini-flag">optional</span></td><td><code>boolean</code></td><td><p>If true suppresses also shortcuts for all JSplitter's children. Takes into account the parameter <b>type_only</b> only for DUI. For CUI alwas disables ALL shortcuts</p></td></tr></tbody>
             </table></div>
         </section>
         

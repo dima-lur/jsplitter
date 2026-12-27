@@ -515,7 +515,7 @@
 <p>For CPU-intensive tasks, consider running <a href="module-WebAssembly.html#WebAssembly">WebAssembly</a> in a <a href="Worker.html#Worker">Worker</a> to keep the panel responsive.</p>
 <h2 id="ready-to-run-example-album-art-filters">Ready-to-run example: album-art filters <a class="section-permalink" href="#ready-to-run-example-album-art-filters" title="Copy section link" aria-label="Copy link to Ready-to-run example: album-art filters"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
 <p>The <b>samples/wasm</b> folder contains a practical example of Sobel edge detection, implemented in C and compiled to a standalone WASM module. It loads the playing or focused track's cover using <a href="utils.html#GetAlbumArtV2">utils.GetAlbumArtV2</a>. When no artwork is available, it displays a generated test image instead. GDI shows the original and filtered artwork side by side.</p>
-<p><b>To run:</b> select <b>Script → File</b> in a JSplitter panel and choose <b>samples/wasm/WebAssembly Image Filters.js</b>. Do not move this file separately from its Worker or WASM dependencies. The script is ready to run from the distributed samples directory; no build step or additional runtime is necessary. A panel of roughly <b>650 × 350</b> pixels works well.</p>
+<p><b>To run:</b> select <b>Script → File</b> in a JSplitter panel and choose <b>samples/wasm/WebAssembly Image Filters.js</b>. Do not move this file separately from its <a href="Worker.html#Worker">Worker</a> or WASM dependencies. The script is ready to run from the distributed samples directory; no build step or additional runtime is necessary. A panel of roughly <b>650 × 350</b> pixels works well.</p>
 <ul>
 <li><b>Left click:</b> switch between Pencil, Neon and Ink modes.</li>
 <li><b>Mouse wheel:</b> adjust edge-detection threshold.</li>
@@ -526,19 +526,19 @@
 <li>The panel obtains an image and extracts RGBA pixels using
 <a href="GdiBitmap.html#GetPixelData">GdiBitmap.GetPixelData</a>, then transfers their buffer to a
 file-backed <a href="Worker.html#Worker">Worker</a> via <a href="Worker.html#postMessage">Worker.postMessage</a>.</li>
-<li>The Worker reads <b>album_art_filters.wasm</b> with
+<li>The <a href="Worker.html#Worker">Worker</a> reads <b>album_art_filters.wasm</b> with
 <a href="utils.html#ReadBinaryFile">utils.ReadBinaryFile</a>, then constructs its <b>WebAssembly.Module</b>
 and <b>WebAssembly.Instance</b> once.</li>
-<li>The Worker copies image pixels into the module's exported
+<li>The <a href="Worker.html#Worker">Worker</a> copies image pixels into the module's exported
 <b>WebAssembly.Memory</b>. The native <b>filter</b> function reads that
 region and writes processed RGBA pixels into another region.</li>
 <li>The output is copied out of WASM memory and sent back to the panel,
 which creates an image via <a href="gdi.html#CreateImageFromPixelData">gdi.CreateImageFromPixelData</a>.</li>
 <li>Changing the mode or threshold reuses the existing instance and source
-pixels in the Worker. Only small parameters need to be sent again.</li>
+pixels in the <a href="Worker.html#Worker">Worker</a>. Only small parameters need to be sent again.</li>
 </ol>
 <h2 id="memory-and-data-exchange">Memory and data exchange <a class="section-permalink" href="#memory-and-data-exchange" title="Copy section link" aria-label="Copy link to Memory and data exchange"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
-<p>Compiled code uses offsets into linear <b>WebAssembly.Memory</b>, not direct pointers to arbitrary JavaScript objects. This example obtains the beginning of usable memory from the exported <b>__heap_base</b> global and reserves two aligned RGBA buffers. It grows the memory when required and recreates typed-array views after growth. To transfer the result back, it first copies the output into a separate JavaScript <b>Uint8Array</b>, leaving WASM memory owned by the Worker.</p>
+<p>Compiled code uses offsets into linear <b>WebAssembly.Memory</b>, not direct pointers to arbitrary JavaScript objects. This example obtains the beginning of usable memory from the exported <b>__heap_base</b> global and reserves two aligned RGBA buffers. It grows the memory when required and recreates typed-array views after growth. To transfer the result back, it first copies the output into a separate JavaScript <b>Uint8Array</b>, leaving WASM memory owned by the <a href="Worker.html#Worker">Worker</a>.</p>
 <h2 id="included-files">Included files <a class="section-permalink" href="#included-files" title="Copy section link" aria-label="Copy link to Included files"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
 <ul>
 <li><b>WebAssembly Image Filters.js</b> — GDI panel and controls.</li>
@@ -556,7 +556,7 @@ pixels in the Worker. Only small parameters need to be sent again.</li>
   -Wl,--no-entry -Wl,--export=filter -Wl,--export-memory \
   -Wl,--export=__heap_base -Wl,--initial-memory=131072 \
   -o album_art_filters.wasm source/album_art_filters.c</code></pre>
-<p>On Windows, enter the command on a single line, removing the backslashes used for line continuation. The command writes <b>album_art_filters.wasm</b> next to the Worker script. The <b>-nostdlib</b> and <b>--no-entry</b> options avoid a C runtime entry point; the linker exports the <b>filter</b> function, linear memory and <b>__heap_base</b> needed by the Worker. This is a build-time step outside JSplitter. The panel and Worker simply load the already-built module.</p></div>
+<p>On Windows, enter the command on a single line, removing the backslashes used for line continuation. The command writes <b>album_art_filters.wasm</b> next to the <a href="Worker.html#Worker">Worker</a> script. The <b>-nostdlib</b> and <b>--no-entry</b> options avoid a C runtime entry point; the linker exports the <b>filter</b> function, linear memory and <b>__heap_base</b> needed by the <a href="Worker.html#Worker">Worker</a>. This is a build-time step outside JSplitter. The panel and <a href="Worker.html#Worker">Worker</a> simply load the already-built module.</p></div>
         
         
         

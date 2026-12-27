@@ -185,8 +185,7 @@ function formatTime(ms) {
     return ms < 1000 ? ms.toFixed(1) : ms.toFixed(0);
 }
 
-// The native HLSL -> DXBC LRU is process-wide, not local to this panel.
-// Its defaults are 128 entries and 16 MiB; inspect without overriding them.
+// All panels share the native shader cache. Display its current limits without changing them.
 function cacheStats() {
     const now = Date.now();
     if (!shaderCacheSnapshot || now - shaderCacheSampleTime >= 400) {

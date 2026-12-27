@@ -552,11 +552,11 @@
                 <div class="eyebrow"><span class="kind kind-property">property</span></div>
                 <h2><a class="anchor" href="#ShaderCacheMaxBytes">ShaderCacheMaxBytes</a></h2>
             </div>
-            <div class="source-location">jsdoc/vis.js:226</div>
+            <div class="source-location">jsdoc/vis.js:228</div>
         </header>
         <pre class="signature"><code>ShaderCacheMaxBytes: number = 16777216</code></pre>
         
-        <div class="description"><p>Approximate CPU-memory limit for retained HLSL source/profile strings and compiled DXBC in the shared native LRU cache, in <b>bytes</b>. Default: <b>16777216</b> (16 MiB); allowed range: <b>0–1073741824</b> (1 GiB). Both the byte limit and <a href="vis.html#ShaderCacheMaxEntries">ShaderCacheMaxEntries</a> must be satisfied; zero in either property disables caching. Changes take effect immediately and are not persisted across restarts. Does not include GPU memory.</p></div>
+        <div class="description"><p>Approximate CPU-memory limit for retained HLSL keys and compiled or supplied DXBC in the shared native LRU cache, in <b>bytes</b>. Default: <b>16777216</b> (16 MiB); allowed range: <b>0–1073741824</b> (1 GiB). Both the byte limit and <a href="vis.html#ShaderCacheMaxEntries">ShaderCacheMaxEntries</a> must be satisfied; zero in either property disables caching. Changes take effect immediately and are not persisted across restarts. Does not include GPU memory.</p></div>
         
         
         
@@ -580,9 +580,9 @@
             </div>
             <div class="source-location">jsdoc/vis.js:213</div>
         </header>
-        <pre class="signature"><code>ShaderCacheMaxEntries: number = 128</code></pre>
+        <pre class="signature"><code>ShaderCacheMaxEntries: number = 1024</code></pre>
         
-        <div class="description"><p>Maximum number of HLSL-to-DXBC programs retained in the shared native LRU cache. Default: <b>128</b>; allowed range: <b>0–4096</b>. The limit applies across all JSplitter panels and takes effect immediately. Set to zero to disable this cache. Changing the value can evict entries, but does not interrupt shader visualizations that are already running. This setting is not persisted across foobar2000 restarts.</p></div>
+        <div class="description"><p>Maximum number of distinct DXBC programs retained in the shared native LRU cache. The default is <b>1024</b>. Accepts integers from <b>0</b> to <b>4294967295</b>. Raising the limit does not preallocate entries or change the byte limit. The limit applies across all JSplitter panels and takes effect immediately. Set to zero to disable this cache. Changing the value can evict entries, but does not interrupt shader visualizations that are already running. This setting is not persisted across foobar2000 restarts.</p></div>
         
         
         
@@ -604,11 +604,11 @@
                 <div class="eyebrow"><span class="kind kind-property">property</span><span class="flag">readonly</span></div>
                 <h2><a class="anchor" href="#ShaderCacheStats">ShaderCacheStats</a></h2>
             </div>
-            <div class="source-location">jsdoc/vis.js:239</div>
+            <div class="source-location">jsdoc/vis.js:241</div>
         </header>
         <pre class="signature"><code>ShaderCacheStats: <a class="type-link" href="globals.html#ShaderCacheStats">ShaderCacheStats</a></code></pre>
         
-        <div class="description"><p>Snapshot of five statistics from the process-wide HLSL compilation cache. Each read creates a new object; the numbers are not live-updating properties. See <a href="globals.html#ShaderCacheStats">ShaderCacheStats</a> for its five fields. Read the limits separately via <a href="vis.html#ShaderCacheMaxEntries">ShaderCacheMaxEntries</a> and <a href="vis.html#ShaderCacheMaxBytes">ShaderCacheMaxBytes</a>. <a href="d2d.html#Compile">d2d.Compile</a> and <a href="d2d.html#CompileAsync">d2d.CompileAsync</a> do not populate this cache; shader HLSL compiled by <a href="vis.html#CreateAsync">CreateAsync</a> does. <p><b>Example:</b></p></p>
+        <div class="description"><p>Snapshot of the process-wide shader cache shared by HLSL and DXBC stages. Each read creates a new object; the numbers are not live-updating properties. See <a href="globals.html#ShaderCacheStats">ShaderCacheStats</a> for its five fields. Read the limits separately via <a href="vis.html#ShaderCacheMaxEntries">ShaderCacheMaxEntries</a> and <a href="vis.html#ShaderCacheMaxBytes">ShaderCacheMaxBytes</a>. <a href="d2d.html#Compile">d2d.Compile</a> and <a href="d2d.html#CompileAsync">d2d.CompileAsync</a> do not populate this cache. Passing their result to <a href="vis.html#CreateAsync">CreateAsync</a> does. <p><b>Example:</b></p></p>
 <pre class="description-code language-js"><code><span class="tok-keyword">const</span> s = vis.ShaderCacheStats;
 console.log(<span class="tok-string">`${s.Entries}/${vis.ShaderCacheMaxEntries} shaders, `</span> +
     <span class="tok-string">`${(s.Bytes / 1048576).toFixed(2)} MiB; `</span> +
@@ -660,7 +660,7 @@ console.log(<span class="tok-string">`${s.Entries}/${vis.ShaderCacheMaxEntries} 
         </header>
         <pre class="signature"><code>ShaderTarget: string = &quot;ps_4_0&quot;</code></pre>
         
-        <div class="description"><p>HLSL compiler profile used by subsequent <a href="vis.html#CreateAsync">CreateAsync</a> calls in this panel. Default: <b>"ps_4_0"</b>. Allowed: <b>"ps_4_0"</b>, <b>"ps_4_1"</b>, <b>"ps_5_0"</b>. Geometry vertex programs use the matching vs_4_0, vs_4_1 or vs_5_0 profile. With compute, source and geometry HLSL use shader model 5.0. Feedback also uses ps_5_0 when compute reads saved history. Other feedback shaders, offscreen passes and post use the captured pixel profile. Changing it does not alter pending compilations, existing visualizations or supplied DXBC. The chosen profile must be supported by the GPU. This property does not change the defaults of <a href="d2d.html#Compile">d2d.Compile</a> or <a href="d2d.html#CompileAsync">d2d.CompileAsync</a>.</p></div>
+        <div class="description"><p>HLSL compiler profile used by subsequent <a href="vis.html#CreateAsync">CreateAsync</a> calls in this panel. Default: <b>"ps_4_0"</b>. Allowed: <b>"ps_4_0"</b>, <b>"ps_4_1"</b>, <b>"ps_5_0"</b>. Geometry vertex programs use the matching vs_4_0, vs_4_1 or vs_5_0 profile. With compute, source and geometry HLSL use shader model 5.0. Feedback also uses <b>ps_5_0</b> when compute reads saved history. Other feedback shaders, offscreen passes and post use the captured pixel profile. Changing it does not alter pending compilations, existing visualizations or supplied DXBC. The chosen profile must be supported by the GPU. This property does not change the defaults of <a href="d2d.html#Compile">d2d.Compile</a> or <a href="d2d.html#CompileAsync">d2d.CompileAsync</a>.</p></div>
         
         
         
@@ -686,7 +686,7 @@ console.log(<span class="tok-string">`${s.Entries}/${vis.ShaderCacheMaxEntries} 
         </header>
         <pre class="signature"><code>UpdateIntervalMs: number = 16</code></pre>
         
-        <div class="description"><p>Shared native audio engine update interval, in milliseconds.<br> Default: <b>16</b>. Accepts unsigned integer milliseconds from 1 to 4,294,967,295. This controls the requested cadence of PCM acquisition and source updates during playback, not the panel repaint interval or shader feedback cadence. Spectrum can request FFT analysis less often using its fftRateDivisor setting (runtime property FftRateDivisor), while level smoothing and peak dynamics continue on every engine tick. Spectrogram requests FFT analysis at its columnIntervalMs cadence (runtime property ColumnIntervalMs), limited by the engine update cadence. Neither setting changes the shared engine interval.</p></div>
+        <div class="description"><p>Shared native audio engine update interval, in milliseconds.<br> Default: <b>16</b>. Accepts unsigned integer milliseconds from 1 to 4,294,967,295. This controls the requested cadence of PCM acquisition and source updates during playback, not the panel repaint interval or shader feedback cadence. Spectrum can request FFT analysis less often using its <b>fftRateDivisor</b> setting (runtime property <b>FftRateDivisor</b>), while level smoothing and peak dynamics continue on every engine tick. Spectrogram requests FFT analysis at its <b>columnIntervalMs</b> cadence (runtime property <b>ColumnIntervalMs</b>), limited by the engine update cadence. Neither setting changes the shared engine interval.</p></div>
         
         
         
@@ -704,11 +704,11 @@ console.log(<span class="tok-string">`${s.Entries}/${vis.ShaderCacheMaxEntries} 
                 <div class="eyebrow"><span class="kind kind-method">method</span></div>
                 <h2><a class="anchor" href="#Create">Create</a></h2>
             </div>
-            <div class="source-location">jsdoc/vis.js:259</div>
+            <div class="source-location">jsdoc/vis.js:261</div>
         </header>
         <pre class="signature"><code>Create(source_id, source_params, renderer)</code></pre>
         
-        <div class="description"><p>Creates a visualization with a built-in renderer or JavaScript drawing callback synchronously.<br> <b>source_id</b> selects one of six native audio sources. Use a numeric source ID (0–5) or a named constant from <a href="module-Flags.html#VisSourceType">VisSourceType</a> after loading <b>docs/Flags.js</b> with <a href="globals.html#include">include</a>. Omitted, null or undefined <b>source_params</b> and <b>renderer</b> use the defaults. When a source snapshot is available, a callback receives <b>(gr, x, y, width, height, data)</b> when <a href="Visualization.html#Draw">Draw</a> is called; native analysis still prepares its data. See <a href="module-Visualizations.html#Visualizations">Visualization API</a> for source settings, built-in renderer settings and callback data. Use <a href="vis.html#CreateAsync">CreateAsync</a> for HLSL/DXBC renderers. <p><b>Example:</b></p></p>
+        <div class="description"><p>Creates a visualization with a built-in renderer or JavaScript drawing callback synchronously.<br> <b>source_id</b> selects one of six native audio sources. Use a numeric source ID (0–5) or a named constant from <a href="module-Flags.html#VisSourceType">VisSourceType</a> after loading <b>docs/Flags.js</b> with <a href="globals.html#include">include</a>. Omitted, null or undefined <b>source_params</b> and <b>renderer</b> use the defaults. When a source snapshot is available, a callback receives <b>(gr, x, y, width, height, data)</b> when <a href="Visualization.html#Draw">Visualization.Draw</a> is called; native analysis still prepares its data. See <a href="module-Visualizations.html#Visualizations">Visualization API</a> for source settings, built-in renderer settings and callback data. Use <a href="vis.html#CreateAsync">CreateAsync</a> for HLSL/DXBC renderers. <p><b>Example:</b></p></p>
 <pre class="description-code language-js"><code>include(<span class="tok-string">&#39;docs/Flags.js&#39;</span>);
 <span class="tok-keyword">const</span> waveform = vis.Create(VisSourceType.Waveform);
 <span class="tok-keyword">const</span> envelope = vis.Create(VisSourceType.Waveform, { points: <span class="tok-number">256</span> }, { style: <span class="tok-string">&quot;envelope&quot;</span> });</code></pre></div>
@@ -717,7 +717,7 @@ console.log(<span class="tok-string">`${s.Entries}/${vis.ShaderCacheMaxEntries} 
             <h3>Parameters</h3>
             <div class="table-wrap"><table class="params-table">
                 <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
-                <tbody><tr><td><code>source_id</code></td><td><code>number</code></td><td><p>Numeric audio source ID (0-5). See <a href="module-Flags.html#VisSourceType">VisSourceType</a></p></td></tr><tr><td><code>source_params</code><span class="mini-flag">optional</span></td><td><code>Object</code></td><td><p>Initial native source analysis settings or null. Set <b>active</b> to <b>false</b> to defer analysis until <a href="Visualization.html#Active">Active</a> is enabled.</p></td></tr><tr><td><code>renderer</code><span class="mini-flag">optional</span></td><td><code>Object|<wbr>function</code></td><td><p>Built-in display settings or JS drawing callback.</p></td></tr></tbody>
+                <tbody><tr><td><code>source_id</code></td><td><code>number</code></td><td><p>Numeric audio source ID (0-5). See <a href="module-Flags.html#VisSourceType">VisSourceType</a></p></td></tr><tr><td><code>source_params</code><span class="mini-flag">optional</span></td><td><code>Object</code></td><td><p>Initial native source analysis settings or null. Set <b>active</b> to <b>false</b> to defer analysis until <a href="Visualization.html#Active">Visualization.Active</a> is enabled.</p></td></tr><tr><td><code>renderer</code><span class="mini-flag">optional</span></td><td><code>Object|<wbr>function</code></td><td><p>Built-in display settings or JS drawing callback.</p></td></tr></tbody>
             </table></div>
         </section>
         
@@ -744,11 +744,11 @@ console.log(<span class="tok-string">`${s.Entries}/${vis.ShaderCacheMaxEntries} 
                 <div class="eyebrow"><span class="kind kind-method">method</span></div>
                 <h2><a class="anchor" href="#CreateAsync">CreateAsync</a></h2>
             </div>
-            <div class="source-location">jsdoc/vis.js:295</div>
+            <div class="source-location">jsdoc/vis.js:297</div>
         </header>
         <pre class="signature"><code>CreateAsync(source_id, source_params, renderer)</code></pre>
         
-        <div class="description"><p>Creates a shader visualization and returns a Promise resolving to it. Requires a <a href="globals.html#VisualizationShaderRenderer">VisualizationShaderRenderer</a>; built-in settings and JavaScript drawing callbacks use <a href="vis.html#Create">Create</a> instead. <p>HLSL stages are compiled off the UI thread using the current <a href="vis.html#ShaderTarget">ShaderTarget</a> and <a href="vis.html#ShaderFlags">ShaderFlags</a> and can be reused through the shared shader cache. Precompiled DXBC bypasses HLSL compilation. Configuration, compilation and creation failures reject the Promise.</p> <p>Draw only after the Promise resolves, with <a href="window.html#DrawMode">window.DrawMode</a> set to 1 (Direct2D). Creation does not schedule repaints. Source runtime properties remain available; shader programs and pipeline structure are fixed at creation time, while <a href="Visualization.html#FeedbackIntervalMs">FeedbackIntervalMs</a> remains adjustable.</p> <p><b>Example:</b></p></p>
+        <div class="description"><p>Creates a shader visualization and returns a Promise resolving to it. Requires a <a href="globals.html#VisualizationShaderRenderer">VisualizationShaderRenderer</a>; built-in settings and JavaScript drawing callbacks use <a href="vis.html#Create">Create</a> instead. <p>HLSL stages are compiled off the UI thread using the current <a href="vis.html#ShaderTarget">ShaderTarget</a> and <a href="vis.html#ShaderFlags">ShaderFlags</a> and can be reused through the shared shader cache. Precompiled DXBC bypasses HLSL compilation. Configuration, compilation and creation failures reject the Promise.</p> <p>Draw only after the Promise resolves, with <a href="window.html#DrawMode">window.DrawMode</a> set to 1 (Direct2D). Creation does not schedule repaints. Source runtime properties remain available; shader programs and pipeline structure are fixed at creation time, while <a href="Visualization.html#FeedbackIntervalMs">Visualization.FeedbackIntervalMs</a> remains adjustable.</p> <p><b>Example:</b></p></p>
 <pre class="description-code language-js"><code>include(<span class="tok-string">&#39;docs/Flags.js&#39;</span>);
 window.DrawMode = <span class="tok-number">1</span>;
 <span class="tok-keyword">let</span> visual = <span class="tok-literal">null</span>;
@@ -761,7 +761,7 @@ vis.CreateAsync(VisSourceType.Waveform, <span class="tok-literal">null</span>, {
             <h3>Parameters</h3>
             <div class="table-wrap"><table class="params-table">
                 <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
-                <tbody><tr><td><code>source_id</code></td><td><code>number</code></td><td><p>Numeric audio source ID (0–5). See <a href="module-Flags.html#VisSourceType">VisSourceType</a></p></td></tr><tr><td><code>source_params</code></td><td><code>Object</code></td><td><p>Initial native source analysis settings, or null/undefined to use defaults. Set <b>active</b> to <b>false</b> to defer analysis until <a href="Visualization.html#Active">Active</a> is enabled.</p></td></tr><tr><td><code>renderer</code></td><td><code><a class="type-link" href="globals.html#VisualizationShaderRenderer">VisualizationShaderRenderer</a></code></td><td><p>Shader pipeline configuration.</p></td></tr></tbody>
+                <tbody><tr><td><code>source_id</code></td><td><code>number</code></td><td><p>Numeric audio source ID (0–5). See <a href="module-Flags.html#VisSourceType">VisSourceType</a></p></td></tr><tr><td><code>source_params</code></td><td><code>Object</code></td><td><p>Initial native source analysis settings, or null/undefined to use defaults. Set <b>active</b> to <b>false</b> to defer analysis until <a href="Visualization.html#Active">Visualization.Active</a> is enabled.</p></td></tr><tr><td><code>renderer</code></td><td><code><a class="type-link" href="globals.html#VisualizationShaderRenderer">VisualizationShaderRenderer</a></code></td><td><p>Shader pipeline configuration.</p></td></tr></tbody>
             </table></div>
         </section>
         

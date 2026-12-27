@@ -727,7 +727,7 @@
         
         <section class="member-section compact-section">
             <h3>Throws</h3>
-            <div><code><a class="type-link" href="globals.html#Error">Error</a></code> — <p>If <b>startTime</b> is not a finite non-negative number.</p></div>
+            <div><code><a class="type-link" href="globals.html#Error">Error</a></code> — <p>If <a href="globals.html#PerformanceMarkOptions.startTime">startTime</a> is not a finite non-negative number.</p></div>
         </section>
         
         
@@ -768,7 +768,7 @@ performance.measure(name, startMark, endMark); <span class="tok-comment">// Betw
 performance.measure(name, options);            <span class="tok-comment">// Explicit start/end/duration options.</span>
 performance.measure(name, {}, endMark);        <span class="tok-comment">// Timestamp 0 to the named end mark.</span></code></pre>
 <p>See <a href="globals.html#PerformanceMeasureOptions">PerformanceMeasureOptions</a> for the options object.</p>
-<p>In <b>options</b>, <b>start</b> and <b>end</b> may be either mark names or finite non-negative timestamps. <b>duration</b> may be supplied with exactly one of <b>start</b> or <b>end</b>. If an explicitly named mark does not exist, an error is thrown.<br> Multiple measures may use the same name. Named mark lookup always uses the most recently created matching mark.<br></p>
+<p>In <b>options</b>, <a href="globals.html#start">start</a> and <a href="globals.html#end">end</a> may be either mark names or finite non-negative timestamps. <a href="globals.html#PerformanceMeasureOptions.duration">duration</a> may be supplied with exactly one of <a href="globals.html#start">start</a> or <a href="globals.html#end">end</a>. If an explicitly named mark does not exist, an error is thrown.<br> Multiple measures may use the same name. Named mark lookup always uses the most recently created matching mark.<br></p>
 <p><b>Compatibility note:</b> for historical JSplitter compatibility, a fourth <b>legacyMeasureOptions</b> argument is also accepted. This form preserves the previous JSplitter precedence rules: existing explicit <b>startMark</b>/<b>endMark</b> values take precedence, while numeric <b>start</b>, <b>end</b>, or <b>duration</b> options fill missing values. New code should prefer the standard forms above.<br> For backward compatibility, an empty positional mark name (<b>""</b>) is treated as omitted rather than as a mark named with an empty string.</p></div>
         
         <section class="member-section">
@@ -818,7 +818,7 @@ console.log(byTimestamp.duration);</code></pre>
         </header>
         <pre class="signature"><code>now()</code></pre>
         
-        <div class="description"><p>Returns a monotonically increasing high-resolution timestamp in milliseconds relative to <a href="performance.html#timeOrigin">timeOrigin</a>. The value may contain a fractional part; actual resolution depends on the underlying system clock.<br> Unlike <b>Date.now()</b>, this timestamp is intended for measuring elapsed time and is not affected by wall-clock adjustments.</p></div>
+        <div class="description"><p>Returns a monotonically increasing high-resolution timestamp in milliseconds relative to <a href="performance.html#timeOrigin">timeOrigin</a>. The value may contain a fractional part; actual resolution depends on the underlying system clock.<br> Unlike <b>Date.now</b>, this timestamp is intended for measuring elapsed time and is not affected by wall-clock adjustments.</p></div>
         
         
         

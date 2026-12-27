@@ -108,7 +108,7 @@ function GdiBitmap(arg) {
     this.Clone = function (x, y, w, h) { }; // (GdiBitmap)
 
     /**
-     * Create a DDB bitmap from {@link GdiBitmap GdiBitmap}, which is used in {@link GdiGraphics#GdiDrawBitmap GdiDrawBitmap}
+     * Create a DDB bitmap from {@link GdiBitmap GdiBitmap}, which is used in {@link GdiGraphics#GdiDrawBitmap GdiGraphics.GdiDrawBitmap}
      *
      * @return {GdiRawBitmap}
      * @throws {Error} If the raw bitmap cannot be created.
@@ -141,7 +141,7 @@ function GdiBitmap(arg) {
     this.CreateShapeMask = function (colour) { }; // (GdiBitmap) [, colour]
 
     /**
-     * Returns up to max_count representative colours found in the image.<br>
+     * Returns up to <b>max_count</b> representative colours found in the image.<br>
      * This is a legacy colour extraction method. For colour frequency information and
      * more advanced clustering, use {@link GdiBitmap#GetColourSchemeJSON GetColourSchemeJSON}
      * or {@link GdiBitmap#GetColourSchemeJSONV2 GetColourSchemeJSONV2}.
@@ -182,7 +182,7 @@ function GdiBitmap(arg) {
      * Each entry contains a colour and its relative frequency in the clustered image.<br>
      * K-means++ initialization improves the distribution of the initial cluster centres, while Oklab
      * provides a perceptually more uniform distance metric than RGB.<br>
-     * The optional min_chroma parameter limits the initial cluster centre selection to pixels with at
+     * The optional <b>min_chroma</b> parameter limits the initial cluster centre selection to pixels with at
      * least the specified Oklab chroma. It does not filter pixels or colours from the clustering result.
      *
      * @param {number} max_count maximum number of colours to return
@@ -326,7 +326,7 @@ function GdiBitmap(arg) {
      * Ends the drawing session. To draw again, request a new graphics object with {@link GdiBitmap#GetGraphics GetGraphics}.
      *
      * @param {GdiGraphics} gr The graphics object returned by {@link GdiBitmap#GetGraphics GetGraphics} on this bitmap.
-     * @return {number} HRESULT. S_OK (0) on success; E_POINTER or E_INVALIDARG for invalid graphics objects.
+     * @return {number} HRESULT. <b>S_OK</b> (0) on success; <b>E_POINTER</b> or <b>E_INVALIDARG</b> for invalid graphics objects.
      * @throws {Error} If a JavaScript exception occurs while handling the graphics object.
      * @worker
      */
@@ -408,8 +408,8 @@ function GdiBitmap(arg) {
 
     /**
      * Blurs a copy.
-     * @see {@link GdiBitmap#StackBlur StackBlur}
      * If GDI+ cannot lock the pixels, the image stays unblurred.
+     * @see {@link GdiBitmap#StackBlur StackBlur}
      * @param {number} radius Valid values 2-254.
      * @return {GdiBitmap} A new bitmap. The original stays unchanged.
      * @throws {Error} If the bitmap is detached or another exception is raised.
@@ -545,7 +545,7 @@ function GdiBrush(arg) {
      * For more information see {@link https://learn.microsoft.com/en-us/windows/win32/api/d2d1helper/nf-d2d1helper-matrix3x2f-scale(d2d1_size_f_d2d1_point_2f)}
      *
      * @param {float} sx The x-axis scale factor
-     * @param {float=} [sy=0] The y-axis scale factor. If zero sx will be used as sy
+     * @param {float=} [sy=0] The y-axis scale factor. If zero <b>sx</b> will be used as <b>sy</b>
      * @param {number=} [cx=0] Scale center point x coord
      * @param {number=} [cy=0] Scale center point y coord
      * @return {GdiBrush} The same instance for method chaining.
@@ -587,7 +587,7 @@ function GdiBrush(arg) {
 
     /**
      * Gets {@link GdiBrush GdiBrush} current transformation matrix of 3x2 size (Float32Array(6))<br>
-     * Matrix3x2 helper class from the component/docs/Matrix.js will be useful
+     * {@link module:Matrix.Matrix3x2 Matrix3x2} helper class from the {@link module:Matrix component/docs/Matrix.js} will be useful
      * @return {Float32Array}
      * 
      * @sourceFile ../../component/docs/Matrix.js
@@ -597,7 +597,7 @@ function GdiBrush(arg) {
 
     /**
      * Replaces the current {@link GdiBrush GdiBrush} matrix with specified transformation matrix of 3x2 size.<br>
-     * Matrix3x2 helper class from the component/docs/Matrix.js will be useful
+     * {@link module:Matrix.Matrix3x2 Matrix3x2} helper class from the {@link module:Matrix component/docs/Matrix.js} will be useful
      * @param {Float32Array} matrix Array that presents 3x2 matrix for transformation (length = 6)
      * @return {GdiBrush} The same instance for method chaining.
      * @sourceFile ../../component/docs/Matrix.js
@@ -616,7 +616,7 @@ function GdiBrush(arg) {
 
     /**
      * Applies specified transformation matrix of 3x2 size to the current {@link GdiBrush GdiBrush} matrix.<br>
-     * Matrix3x2 helper class from the component/docs/Matrix.js will be useful
+     * {@link module:Matrix.Matrix3x2 Matrix3x2} helper class from the {@link module:Matrix component/docs/Matrix.js} will be useful
      * @param {Float32Array} matrix Array that presents 3x2 matrix for transformation (length = 6)
      * @return {GdiBrush} The same instance for method chaining.
      * @sourceFile ../../component/docs/Matrix.js
@@ -633,7 +633,7 @@ function GdiBrush(arg) {
  *
  * Note: there are many different ways to get colours:
  * {@link window.GetColourDUI window.GetColourDUI}/{@link window.GetColourCUI window.GetColourCUI},
- * RGB function from Helpers.js, {@link utils.ColourPicker utils.ColourPicker} and
+ * {@link module:Helpers.RGB RGB} function from {@link module:Helpers Helpers.js}, {@link utils.ColourPicker utils.ColourPicker} and
  * etc.
  *
  * @constructor
@@ -655,9 +655,9 @@ function GdiGraphics() {
     /**
      * Calculates text width for {@link GdiGraphics#GdiDrawText GdiDrawText}.
      * 
-     * Note: When the str contains a kerning pair that is found in the specified 
+     * Note: When the <b>str</b> contains a kerning pair that is found in the specified 
      * font, the return value will be larger than the actual drawn width of the
-     * text. If accurate values are required, set use_exact to true.
+     * text. If accurate values are required, set <b>use_exact</b> to true.
      *
      * @param {string} str
      * @param {GdiFont} font
@@ -666,6 +666,30 @@ function GdiGraphics() {
      * @worker
      */
     this.CalcTextWidth = function (str, font, use_exact) { }; // (uint)
+
+    /**
+     * Replaces the pixels in the current drawing area with a single colour.
+     * On a bitmap with an alpha channel, {@link GdiGraphics#Clear Clear} erases previous drawing to transparent black.
+     * A transparent {@link GdiGraphics#FillSolidRect FillSolidRect} leaves the existing pixels unchanged.
+     *
+     * @param {number=} [colour=0x00000000] ARGB colour.
+     * @worker
+     * @example
+     * // Redraw a reusable transparent layer.
+     * function redraw(layer, x) {
+     *     const gr = layer.GetGraphics();
+     *     try {
+     *         gr.Clear();
+     *         gr.FillSolidRect(x, 0, 16, 16, 0x80ff8000);
+     *     } finally {
+     *         layer.ReleaseGraphics(gr);
+     *     }
+     * }
+     * const layer = gdi.CreateImage(64, 16);
+     * redraw(layer, 0);
+     * redraw(layer, 32);
+     */
+    this.Clear = function (colour) { }; // (void)
 
     /**
      * @param {number} x
@@ -1003,7 +1027,7 @@ function GdiGraphics() {
      * For more information see {@link https://learn.microsoft.com/en-us/windows/win32/api/d2d1helper/nf-d2d1helper-matrix3x2f-scale(d2d1_size_f_d2d1_point_2f)}
      *
      * @param {float} sx The x-axis scale factor
-     * @param {float=} [sy=0] The y-axis scale factor. If zero sx will be used as sy
+     * @param {float=} [sy=0] The y-axis scale factor. If zero <b>sx</b> will be used as <b>sy</b>
      * @param {number=} [cx=0] Scale center point x coord
      * @param {number=} [cy=0] Scale center point y coord
      * @worker
@@ -1036,7 +1060,7 @@ function GdiGraphics() {
 
     /**
      * Gets {@link GdiGraphics GdiGraphics} current transformation matrix of 3x2 size (Float32Array(6))
-     * Matrix helpers from the component/docs/Matrix.js will be useful
+     * Matrix helpers from the {@link module:Matrix component/docs/Matrix.js} will be useful
      * @return {Float32Array}
      * 
      * @sourceFile ../../component/docs/Matrix.js
@@ -1046,7 +1070,7 @@ function GdiGraphics() {
 
     /**
      * Replaces the current {@link GdiGraphics GdiGraphics} matrix with specified transformation matrix of 3x2 size.<br>
-     * Matrix helpers from the component/docs/Matrix.js will be useful
+     * Matrix helpers from the {@link module:Matrix component/docs/Matrix.js} will be useful
      * @param {Float32Array} matrix Array that presents 3x2 matrix for transformation (length = 6)
      * 
      * @sourceFile ../../component/docs/Matrix.js
@@ -1062,7 +1086,7 @@ function GdiGraphics() {
 
     /**
      * Applies specified transformation matrix of 3x2 size to the current {@link GdiGraphics GdiGraphics} matrix.<br>
-     * Matrix helpers from the component/docs/Matrix.js will be useful
+     * Matrix helpers from the {@link module:Matrix component/docs/Matrix.js} will be useful
      * @param {Float32Array} matrix Array that presents 3x2 matrix for transformation (length = 6)
      * 
      * @sourceFile ../../component/docs/Matrix.js

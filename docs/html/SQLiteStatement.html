@@ -502,7 +502,7 @@
         </header>
         
         
-        <div class="description"><p>Prepared SQLite statement returned by <a href="SQLiteDatabase.html#Prepare">Prepare</a>.<br> A prepared statement is usable immediately after <a href="SQLiteDatabase.html#Prepare">Prepare</a> succeeds. Its native SQLite handle is finalized automatically when the JavaScript object is destroyed, so explicit cleanup is not required for normal use. <a href="SQLiteStatement.html#Close">Close</a> is provided only for releasing the native statement immediately when it is no longer needed.<br> <a href="SQLiteStatement.html#Run">Run</a> and <a href="SQLiteStatement.html#Query">Query</a> automatically reset the statement and clear all parameter bindings before returning, including when execution throws, so the same active statement can be reused immediately with a new parameter array.<br> Statement operations report parameter, binding, execution, result-conversion, and closed-handle errors as JavaScript exceptions. <a href="SQLiteStatement.html#Close">Close</a> is idempotent and does not throw.</p></div>
+        <div class="description"><p>Prepared SQLite statement returned by <a href="SQLiteDatabase.html#Prepare">SQLiteDatabase.Prepare</a>.<br> A prepared statement is usable immediately after <a href="SQLiteDatabase.html#Prepare">SQLiteDatabase.Prepare</a> succeeds. Its native SQLite handle is finalized automatically when the JavaScript object is destroyed, so explicit cleanup is not required for normal use. <a href="SQLiteStatement.html#Close">Close</a> is provided only for releasing the native statement immediately when it is no longer needed.<br> <a href="SQLiteStatement.html#Run">Run</a> and <a href="SQLiteStatement.html#Query">Query</a> automatically reset the statement and clear all parameter bindings before returning, including when execution throws, so the same active statement can be reused immediately with a new parameter array.<br> Statement operations report parameter, binding, execution, result-conversion, and closed-handle errors as JavaScript exceptions. <a href="SQLiteStatement.html#Close">Close</a> is idempotent and does not throw.</p></div>
         
         
         
@@ -524,7 +524,7 @@
         </header>
         <pre class="signature"><code>IsOpen: boolean = false</code></pre>
         
-        <div class="description"><p>Indicates whether the prepared statement still owns an active native SQLite handle.<br> This is <b>true</b> immediately after <a href="SQLiteDatabase.html#Prepare">Prepare</a> succeeds and becomes <b>false</b> after <a href="SQLiteStatement.html#Close">Close</a> is called. Normally there is no need to check this property unless the statement is being closed explicitly.</p></div>
+        <div class="description"><p>Indicates whether the prepared statement still owns an active native SQLite handle.<br> This is <b>true</b> immediately after <a href="SQLiteDatabase.html#Prepare">SQLiteDatabase.Prepare</a> succeeds and becomes <b>false</b> after <a href="SQLiteStatement.html#Close">Close</a> is called. Normally there is no need to check this property unless the statement is being closed explicitly.</p></div>
         
         
         

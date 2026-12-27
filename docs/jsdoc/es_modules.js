@@ -94,7 +94,7 @@
  * Module loading, parsing and evaluation errors are reported through the normal JSplitter script error path. This includes a missing imported file, a syntax error in a dependency, or an exception thrown while a dependency is being evaluated.
  *
  * <h2>Current documented scope</h2>
- * The documented ES-module feature covers <b>.mjs</b> panel File scripts and local static imports. Dynamic <b>import()</b>, import maps, network modules and bare/package module specifiers are not part of the documented public contract.
+ * The documented ES-module feature covers <b>.mjs</b> panel File scripts and local static imports. Dynamic <b>import</b>, import maps, network modules and bare/package module specifiers are not part of the documented public contract.
  *
  * @module ESModules
  * @sourceFile ../../component/samples/basic/ES Modules.mjs

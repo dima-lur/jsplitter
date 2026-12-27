@@ -634,7 +634,7 @@
         </header>
         <pre class="signature"><code>CopyDataTo(destination)</code></pre>
         
-        <div class="description"><p>Copies the chunk's interleaved PCM samples into an existing <b>Float32Array</b> without allocating a new JavaScript sample array. The destination must have room for at least <b>SampleCount * ChannelCount</b> values. This is useful for real-time visualizations that reuse the same buffer on every update; the legacy <a href="FbAudioChunk.html#Data">Data</a> property remains unchanged for compatibility.</p></div>
+        <div class="description"><p>Copies the chunk's interleaved PCM samples into an existing <b>Float32Array</b> without allocating a new JavaScript sample array. The <b>destination</b> must have room for at least <a href="FbAudioChunk.html#SampleCount">SampleCount</a> × <a href="FbAudioChunk.html#ChannelCount">ChannelCount</a> values. This is useful for real-time visualizations that reuse the same buffer on every update; the legacy <a href="FbAudioChunk.html#Data">Data</a> property remains unchanged for compatibility.</p></div>
         
         <section class="member-section">
             <h3>Parameters</h3>

@@ -375,7 +375,7 @@ float4 main(PSInput input) : SV_Target {
 }`;
 
     return {
-        name: "0177", sourceId: 5, source, updateIntervalMs: 17,
+        name: "0177", seedFeedback: false, sourceId: 5, source, updateIntervalMs: 17,
         renderer: {
             geometry: [
                 { vertex: vertex0, pixel: pixel0, topology: 'triangle-list', vertexCount: 3, instanceCount: 30 },

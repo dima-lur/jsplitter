@@ -162,7 +162,7 @@ function D2DBitmap(arg) {
     this.CreateShapeMask = function (colour) { }; // (D2DBitmap) [, colour]
 
     /**
-     * Returns up to max_count representative colours found in the image.<br>
+     * Returns up to <b>max_count</b> representative colours found in the image.<br>
      * This is a legacy colour extraction method. For colour frequency information and
      * more advanced clustering, use {@link D2DBitmap#GetColourSchemeJSON GetColourSchemeJSON}
      * or {@link D2DBitmap#GetColourSchemeJSONV2 GetColourSchemeJSONV2}.
@@ -352,7 +352,7 @@ function D2DBitmap(arg) {
      * Ends the drawing session by calling <b>EndDraw</b>. To draw again, request a new graphics object with {@link D2DBitmap#GetGraphics GetGraphics}.
      *
      * @param {D2DGraphics} gr The graphics object returned by {@link D2DBitmap#GetGraphics GetGraphics} on this bitmap.
-     * @return {number} HRESULT. S_OK (0) on success; E_POINTER or E_INVALIDARG for invalid graphics objects.
+     * @return {number} HRESULT. <b>S_OK</b> (0) on success; <b>E_POINTER</b> or <b>E_INVALIDARG</b> for invalid graphics objects.
      * @throws {Error} If finalizing the Direct2D drawing operation fails, or another exception is raised.
      * @worker
      */
@@ -478,7 +478,7 @@ function D2DBitmap(arg) {
  * hit testing; do not create a layout inside {@link module:Callbacks.on_paint on_paint}.
  * Changing {@link D2DTextLayout#MaxWidth MaxWidth}, {@link D2DTextLayout#MaxHeight MaxHeight},
  * {@link D2DTextLayout#WordWrapping WordWrapping}, {@link D2DTextLayout#TextAlignment TextAlignment} or {@link D2DTextLayout#SetLineSpacing SetLineSpacing} recomputes geometry as needed.
- * Coordinates from hit testing are relative to the layout origin; {@link D2DGraphics#DrawTextLayout DrawTextLayout} adds its own drawing origin.
+ * Coordinates from hit testing are relative to the layout origin; {@link D2DGraphics#DrawTextLayout D2DGraphics.DrawTextLayout} adds its own drawing origin.
  *
  * Positions and {@link D2DTextLayout#Length Length} count UTF-16 code units (JavaScript string indices).
  * This object cannot be constructed with <b>new</b>, and is neither cloneable nor transferable.
@@ -525,19 +525,19 @@ function D2DTextLayout() {
     this.WordWrapping = undefined;
 
     /**
-     * Overall DirectWrite text metrics. Width and Height measure laid-out text;
-     * LayoutWidth and LayoutHeight are the limits of the layout box.
-     * @return {Object} Left, Top, Width, WidthIncludingTrailingWhitespace, Height, LayoutWidth, LayoutHeight, MaxBidiReorderingDepth and LineCount.
+     * Overall DirectWrite text metrics. <b>Width</b> and <b>Height</b> measure laid-out text;
+     * <b>LayoutWidth</b> and <b>LayoutHeight</b> are the limits of the layout box.
+     * @return {Object} <b>Left</b>, <b>Top</b>, <b>Width</b>, <b>WidthIncludingTrailingWhitespace</b>, <b>Height</b>, <b>LayoutWidth</b>, <b>LayoutHeight</b>, <b>MaxBidiReorderingDepth</b> and <b>LineCount</b>.
      * @throws {Error} If DirectWrite cannot measure the text.
      * @worker
      */
     this.GetMetrics = function () { };
 
     /**
-     * Per-line geometry and text ranges. Newline characters are included in Length.
-     * TextPosition is the first UTF-16 code unit of that line.
+     * Per-line geometry and text ranges. Newline characters are included in <b>Length</b>.
+     * <b>TextPosition</b> is the first UTF-16 code unit of that line.
      * Avoid calling this on every paint for very long documents.
-     * @return {Array<Object>} Each entry contains TextPosition, Length, TrailingWhitespaceLength, NewlineLength, Height, Baseline and IsTrimmed.
+     * @return {Array<Object>} Each entry contains <b>TextPosition</b>, <b>Length</b>, <b>TrailingWhitespaceLength</b>, <b>NewlineLength</b>, <b>Height</b>, <b>Baseline</b> and <b>IsTrimmed</b>.
      * @throws {Error} If DirectWrite cannot retrieve the line metrics.
      * @worker
      */
@@ -566,7 +566,7 @@ function D2DTextLayout() {
      * the point lies inside the text and whether the trailing edge of the cluster was hit.
      * @param {number} x X relative to the layout's drawing origin.
      * @param {number} y Y relative to the layout's drawing origin.
-     * @return {Object} TextPosition, Length, Left, Top, Width, Height, BidiLevel, IsText, IsTrimmed, IsTrailingHit and IsInside.
+     * @return {Object} <b>TextPosition</b>, <b>Length</b>, <b>Left</b>, <b>Top</b>, <b>Width</b>, <b>Height</b>, <b>BidiLevel</b>, <b>IsText</b>, <b>IsTrimmed</b>, <b>IsTrailingHit</b> and <b>IsInside</b>.
      * @throws {Error} If coordinates are invalid or the hit test fails.
      * @worker
      */
@@ -577,7 +577,7 @@ function D2DTextLayout() {
      * Position may equal {@link D2DTextLayout#Length Length} to address the end of the text.
      * @param {number} position UTF-16 code-unit offset from 0 through {@link D2DTextLayout#Length Length}.
      * @param {boolean} trailing True to use the trailing edge of the cluster.
-     * @return {Object} X, Y, TextPosition, Length, Left, Top, Width, Height, BidiLevel, IsText and IsTrimmed.
+     * @return {Object} <b>X</b>, <b>Y</b>, <b>TextPosition</b>, <b>Length</b>, <b>Left</b>, <b>Top</b>, <b>Width</b>, <b>Height</b>, <b>BidiLevel</b>, <b>IsText</b> and <b>IsTrimmed</b>.
      * @throws {Error} If the offset is invalid or DirectWrite rejects the request.
      * @worker
      */
@@ -588,7 +588,7 @@ function D2DTextLayout() {
      * wrapped lines can return multiple rectangles. An empty range returns [].
      * @param {number} position Range start from 0 through {@link D2DTextLayout#Length Length}.
      * @param {number} length Number of UTF-16 code units; <b>position</b> + <b>length</b> must not exceed {@link D2DTextLayout#Length Length}.
-     * @return {Array<Object>} Each entry has TextPosition, Length, Left, Top, Width, Height, BidiLevel, IsText and IsTrimmed.
+     * @return {Array<Object>} Each entry has <b>TextPosition</b>, <b>Length</b>, <b>Left</b>, <b>Top</b>, <b>Width</b>, <b>Height</b>, <b>BidiLevel</b>, <b>IsText</b> and <b>IsTrimmed</b>.
      * @throws {Error} If the range is invalid or DirectWrite cannot calculate its geometry.
      * @worker
      */
@@ -779,7 +779,7 @@ function D2DEffect(CLSID) {
      * Renders the current effect graph into a new bitmap without changing any input connections.
      * The bitmap starts at (0, 0) in effect coordinates. The output is clipped to the bitmap
      * without scaling, and uncovered pixels remain transparent.
-     * Use {@link D2DGraphics#DrawEffect DrawEffect} to draw directly onto an existing surface.
+     * Use {@link D2DGraphics#DrawEffect D2DGraphics.DrawEffect} to draw directly onto an existing surface.
      * @param {number} w Output width in pixels.
      * @param {number} h Output height in pixels.
      * @return {D2DBitmap} An independent snapshot of the rendered graph.
@@ -901,7 +901,7 @@ function D2DBrush(arg) {
      * For more information see {@link https://learn.microsoft.com/en-us/windows/win32/api/d2d1helper/nf-d2d1helper-matrix3x2f-scale(d2d1_size_f_d2d1_point_2f)}
      *
      * @param {float} sx The x-axis scale factor
-     * @param {float=} [sy=0] The y-axis scale factor. If zero sx will be used as sy
+     * @param {float=} [sy=0] The y-axis scale factor. If zero <b>sx</b> will be used as <b>sy</b>
      * @param {number=} [cx=0] Scale center point x coord
      * @param {number=} [cy=0] Scale center point y coord
      * @return {D2DBrush} The same instance for method chaining.
@@ -943,7 +943,7 @@ function D2DBrush(arg) {
 
     /**
      * Gets {@link D2DBrush D2DBrush} current transformation matrix of 3x2 size (Float32Array(6))<br>
-     * Matrix3x2 helper class from the component/docs/Matrix.js will be useful
+     * {@link module:Matrix.Matrix3x2 Matrix3x2} helper class from the {@link module:Matrix component/docs/Matrix.js} will be useful
      * @return {Float32Array}
      * 
      * @sourceFile ../../component/docs/Matrix.js
@@ -953,7 +953,7 @@ function D2DBrush(arg) {
 
     /**
      * Replaces the current {@link D2DBrush D2DBrush} matrix with specified transformation matrix of 3x2 size.<br>
-     * Matrix3x2 helper class from the component/docs/Matrix.js will be useful
+     * {@link module:Matrix.Matrix3x2 Matrix3x2} helper class from the {@link module:Matrix component/docs/Matrix.js} will be useful
      * @param {Float32Array} matrix Array that presents 3x2 matrix for transformation (length = 6)
      * @return {D2DBrush} The same instance for method chaining.
      * @sourceFile ../../component/docs/Matrix.js
@@ -972,7 +972,7 @@ function D2DBrush(arg) {
 
     /**
      * Applies specified transformation matrix of 3x2 size to the current {@link D2DBrush D2DBrush} matrix.<br>
-     * Matrix3x2 helper class from the component/docs/Matrix.js will be useful
+     * {@link module:Matrix.Matrix3x2 Matrix3x2} helper class from the {@link module:Matrix component/docs/Matrix.js} will be useful
      * @param {Float32Array} matrix Array that presents 3x2 matrix for transformation (length = 6)
      * @return {D2DBrush} The same instance for method chaining.
      * @sourceFile ../../component/docs/Matrix.js
@@ -987,10 +987,10 @@ function D2DBrush(arg) {
  * @typedef {Object} D2DStrokeStyleOptions
  * @property {CapStyle} [startCap=CapStyle.Flat] Cap at the start of an open stroke.
  * @property {CapStyle} [endCap=CapStyle.Flat] Cap at the end of an open stroke.
- * @property {CapStyle} [dashCap] Cap applied to each dash segment. If omitted, JSplitter uses {@link CapStyle.Round CapStyle.Round} for {@link DashStyle.Dot DashStyle.Dot}, {@link DashStyle.DashDot DashStyle.DashDot} and {@link DashStyle.DashDotDot DashStyle.DashDotDot} so their zero-length dot segments are visible; other dash styles use {@link CapStyle.Flat CapStyle.Flat}. An explicitly supplied dashCap is always used as-is.
+ * @property {CapStyle} [dashCap] Cap applied to each dash segment. If omitted, JSplitter uses {@link CapStyle.Round CapStyle.Round} for {@link DashStyle.Dot DashStyle.Dot}, {@link DashStyle.DashDot DashStyle.DashDot} and {@link DashStyle.DashDotDot DashStyle.DashDotDot} so their zero-length dot segments are visible; other dash styles use {@link CapStyle.Flat CapStyle.Flat}. An explicitly supplied {@link D2DStrokeStyleOptions.dashCap dashCap} is always used as-is.
  * @property {LineJoin} [lineJoin=LineJoin.Miter] Join used where consecutive line segments meet.
  * @property {number} [miterLimit=10] Positive miter limit used by miter-based joins.
- * @property {DashStyle} [dashStyle=DashStyle.Solid] Dash pattern. {@link DashStyle.Custom DashStyle.Custom} requires a non-empty dashes array.
+ * @property {DashStyle} [dashStyle=DashStyle.Solid] Dash pattern. {@link DashStyle.Custom DashStyle.Custom} requires a non-empty {@link D2DStrokeStyleOptions.dashes dashes} array.
  * @property {number} [dashOffset=0] Offset into the dash sequence.
  * @property {Array<number>} [dashes] Custom dash lengths expressed as multiples of the stroke width. Supplying this array selects {@link DashStyle.Custom DashStyle.Custom} automatically.
  * @worker
@@ -998,7 +998,7 @@ function D2DBrush(arg) {
 
 /**
  * Reusable Direct2D stroke style describing line caps, joins and dash behaviour.<br>
- * Create with {@link d2d.StrokeStyle d2d.StrokeStyle} and reuse it across drawing calls instead of rebuilding the same stroke configuration every frame.<br><div class="doc-note"><b>Dotted strokes:</b> Direct2D defines the dot portions of {@link DashStyle.Dot DashStyle.Dot}, {@link DashStyle.DashDot DashStyle.DashDot} and {@link DashStyle.DashDotDot DashStyle.DashDotDot} as zero-length dash segments. When <b>dashCap</b> is omitted, JSplitter automatically uses {@link CapStyle.Round CapStyle.Round} for those predefined styles, matching the numeric {@link module:Flags.DashStyle DashStyle} shorthand used by D2D drawing methods. Specify <b>dashCap</b> explicitly to override this behaviour. See Microsoft documentation for {@link https://learn.microsoft.com/en-us/windows/win32/api/d2d1/ne-d2d1-d2d1_dash_style D2D1_DASH_STYLE} and {@link https://learn.microsoft.com/en-us/windows/win32/api/d2d1/ne-d2d1-d2d1_cap_style D2D1_CAP_STYLE}.</div>
+ * Create with {@link d2d.StrokeStyle d2d.StrokeStyle} and reuse it across drawing calls instead of rebuilding the same stroke configuration every frame.<br><div class="doc-note"><b>Dotted strokes:</b> Direct2D defines the dot portions of {@link DashStyle.Dot DashStyle.Dot}, {@link DashStyle.DashDot DashStyle.DashDot} and {@link DashStyle.DashDotDot DashStyle.DashDotDot} as zero-length dash segments. When {@link D2DStrokeStyleOptions.dashCap dashCap} is omitted, JSplitter automatically uses {@link CapStyle.Round CapStyle.Round} for those predefined styles, matching the numeric {@link module:Flags.DashStyle DashStyle} shorthand used by D2D drawing methods. Specify {@link D2DStrokeStyleOptions.dashCap dashCap} explicitly to override this behaviour. See Microsoft documentation for {@link https://learn.microsoft.com/en-us/windows/win32/api/d2d1/ne-d2d1-d2d1_dash_style D2D1_DASH_STYLE} and {@link https://learn.microsoft.com/en-us/windows/win32/api/d2d1/ne-d2d1-d2d1_cap_style D2D1_CAP_STYLE}.</div>
  * @cloneable
  * @constructor
  * @hideconstructor
@@ -1065,12 +1065,12 @@ function D2DStrokeStyle() {
 
 /**
  * Typically used inside {@link module:Callbacks.on_paint on_paint}.<br>
- * Use on_paint(dgr) for {@link D2DGraphics D2DGraphics} members hints in auto-completion list.<br>
+ * Name the graphics parameter <b>dgr</b> in {@link module:Callbacks.on_paint on_paint} to see {@link D2DGraphics} members in the autocomplete list.<br>
  * <div class="doc-note warning"><b>Direct2D 1.1 or later is required.</b><br>
  * Minimum OS requirements: Windows 8+ or Windows 7 Service Pack 1 with the Platform Update for Windows 7 installed.<br></div>
  * Note: there are many different ways to get colours:
  * {@link window.GetColourDUI window.GetColourDUI}/{@link window.GetColourCUI window.GetColourCUI},
- * RGB function from Helpers.js, {@link utils.ColourPicker utils.ColourPicker} and
+ * {@link module:Helpers.RGB RGB} function from {@link module:Helpers Helpers.js}, {@link utils.ColourPicker utils.ColourPicker} and
  * etc.
  *
  * @constructor
@@ -1092,9 +1092,9 @@ function D2DGraphics() {
     /**
      * Calculates text width for {@link D2DGraphics#DrawText DrawText}.
      * 
-     * Note: When the str contains a kerning pair that is found in the specified 
+     * Note: When the <b>str</b> contains a kerning pair that is found in the specified 
      * font, the return value will be larger than the actual drawn width of the
-     * text. If accurate values are required, set use_exact to true.
+     * text. If accurate values are required, set <b>use_exact</b> to true.
      *
      * @param {string} str
      * @param {D2DFont} font
@@ -1103,6 +1103,30 @@ function D2DGraphics() {
      * @worker
      */
     this.CalcTextWidth = function (str, font, use_exact) { }; // (uint)
+
+    /**
+     * Replaces the pixels in the current drawing area with a single colour.
+     * On a bitmap with an alpha channel, {@link D2DGraphics#Clear Clear} erases previous drawing to transparent black.
+     * A transparent {@link D2DGraphics#FillSolidRect FillSolidRect} leaves the existing pixels unchanged.
+     *
+     * @param {number=} [colour=0x00000000] ARGB colour.
+     * @worker
+     * @example
+     * // Redraw a reusable transparent layer.
+     * function redraw(layer, x) {
+     *     const gr = layer.GetGraphics();
+     *     try {
+     *         gr.Clear();
+     *         gr.FillSolidRect(x, 0, 16, 16, 0x80ff8000);
+     *     } finally {
+     *         layer.ReleaseGraphics(gr);
+     *     }
+     * }
+     * const layer = d2d.CreateImage(64, 16);
+     * redraw(layer, 0);
+     * redraw(layer, 32);
+     */
+    this.Clear = function (colour) { }; // (void)
 
     /**
      * @param {D2DEffect} img
@@ -1170,8 +1194,8 @@ function D2DGraphics() {
      * @param {number} line_width
      * @param {*} colour_or_brush colour ARGB or {@link D2DBrush} object
      * @param {(DashStyle|D2DStrokeStyle)=} [strokeStyle=DashStyle.Solid] {@link module:Flags.DashStyle DashStyle} shorthand or reusable {@link D2DStrokeStyle}
-     * @param {CapStyle=} [startCap=CapStyle.Flat] Legacy start cap used only when strokeStyle is a {@link module:Flags.DashStyle DashStyle} value. A {@link D2DStrokeStyle D2DStrokeStyle} carries its own caps.
-     * @param {CapStyle=} [endCap=CapStyle.Flat] Legacy end cap used only when strokeStyle is a {@link module:Flags.DashStyle DashStyle} value. A {@link D2DStrokeStyle D2DStrokeStyle} carries its own caps.
+     * @param {CapStyle=} [startCap=CapStyle.Flat] Legacy start cap used only when <b>strokeStyle</b> is a {@link module:Flags.DashStyle DashStyle} value. A {@link D2DStrokeStyle D2DStrokeStyle} carries its own caps.
+     * @param {CapStyle=} [endCap=CapStyle.Flat] Legacy end cap used only when <b>strokeStyle</b> is a {@link module:Flags.DashStyle DashStyle} value. A {@link D2DStrokeStyle D2DStrokeStyle} carries its own caps.
      * @sourceFile ../../component/samples/d2d/StrokeStyle.js
      * @worker
      */
@@ -1202,9 +1226,9 @@ function D2DGraphics() {
     this.DrawPolygon = function (colour_or_brush, line_width, points, strokeStyle) { }; // (void)
 
     /**
-     * Draws a persistent {@link D2DTextLayout} at the specified origin (x, y) using
+     * Draws a persistent {@link D2DTextLayout} at the specified origin (<b>x</b>, <b>y</b>) using
      * the supplied ARGB colour or {@link D2DBrush}. The same layout can be drawn many
-     * times or after {@link D2DTextLayout#MaxWidth MaxWidth} changes without rebuilding its source text.
+     * times or after {@link D2DTextLayout#MaxWidth D2DTextLayout.MaxWidth} changes without rebuilding its source text.
      * Hit-test coordinates are relative to this drawing origin.
      *
      * @param {D2DTextLayout} layout Previously created DirectWrite layout.
@@ -1481,7 +1505,7 @@ function D2DGraphics() {
      * For more information see {@link https://learn.microsoft.com/en-us/windows/win32/api/d2d1helper/nf-d2d1helper-matrix3x2f-scale(d2d1_size_f_d2d1_point_2f)}
      *
      * @param {float} sx The x-axis scale factor
-     * @param {float=} [sy=0] The y-axis scale factor. If zero sx will be used as sy
+     * @param {float=} [sy=0] The y-axis scale factor. If zero <b>sx</b> will be used as <b>sy</b>
      * @param {number=} [cx=0] Scale center point x coord
      * @param {number=} [cy=0] Scale center point y coord
      * @worker
@@ -1514,7 +1538,7 @@ function D2DGraphics() {
 
     /**
      * Gets {@link D2DGraphics D2DGraphics} current transformation matrix of 3x2 size (Float32Array(6))<br>
-     * Matrix3x2 helper class from the component/docs/Matrix.js will be useful
+     * {@link module:Matrix.Matrix3x2 Matrix3x2} helper class from the {@link module:Matrix component/docs/Matrix.js} will be useful
      * @return {Float32Array}
      * 
      * @sourceFile ../../component/docs/Matrix.js
@@ -1524,7 +1548,7 @@ function D2DGraphics() {
 
     /**
      * Replaces the current {@link D2DGraphics D2DGraphics} matrix with specified transformation matrix of 3x2 size.<br>
-     * Matrix3x2 helper class from the component/docs/Matrix.js will be useful
+     * {@link module:Matrix.Matrix3x2 Matrix3x2} helper class from the {@link module:Matrix component/docs/Matrix.js} will be useful
      * @param {Float32Array} matrix Array that presents 3x2 matrix for transformation (length = 6)
      * 
      * @sourceFile ../../component/docs/Matrix.js
@@ -1540,7 +1564,7 @@ function D2DGraphics() {
 
     /**
      * Applies specified transformation matrix of 3x2 size to the current {@link D2DGraphics D2DGraphics} matrix.<br>
-     * Matrix3x2 helper class from the component/docs/Matrix.js will be useful
+     * {@link module:Matrix.Matrix3x2 Matrix3x2} helper class from the {@link module:Matrix component/docs/Matrix.js} will be useful
      * @param {Float32Array} matrix Array that presents 3x2 matrix for transformation (length = 6)
      * 
      * @sourceFile ../../component/docs/Matrix.js

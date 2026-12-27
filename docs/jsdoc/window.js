@@ -111,7 +111,7 @@ let window = {
      * <b>IMPORTANT</b>: After switching the rendering mode, all drawing objects created for the other mode will be unavailable for use in the current mode.<br>
      * Therefore, the developer should create all drawing objects only after changing the mode.<br>
      * Ideally, the mode change should be made in the VERY first line of the main script to avoid accidentally creating objects of the wrong type.<br>
-     * Also, calling any of d2d.* methods for creating objects like fonts, bitmaps or effects, will cause a script crash until the {@link window.DrawMode DrawMode} is set to 1 at least once (in this case, the resources required for D2D operation are initialized).
+     * Also, calling any of the {@link d2d} methods for creating objects like fonts, bitmaps or effects, will cause a script crash until the {@link window.DrawMode DrawMode} is set to 1 at least once (in this case, the resources required for D2D operation are initialized).
      * D2D rendering may differ from GDI and methods for both backends can not be expected to be 100% pixel equivalent.
      * @type {number}
      */
@@ -126,7 +126,7 @@ let window = {
     ID: undefined, // (read) (uintptr_t)
 
     /**
-     * You need this to determine which GetFontXXX and GetColourXXX methods to use, assuming you want to support both interfaces.<br>
+     * You need this to determine whether to use {@link window.GetFontDUI} and {@link window.GetColourDUI} or {@link window.GetFontCUI} and {@link window.GetColourCUI}, assuming you want to support both interfaces.<br>
      * See {@link module:Flags.UIInstanceType UIInstanceType}<br>
      * 0 - if using Columns UI<br>
      * 1 - if using default UI.
@@ -194,19 +194,19 @@ let window = {
     IsVisible: undefined, // (boolean) (read)
 
     /**
-    * Memory statistics for one Worker created by the current panel.
+    * Memory statistics for one {@link Worker} created by the current panel.
     *
     * Related GC settings are under <b>Advanced &gt; JSplitter &gt; Performance: restart is required &gt; GC</b>.
     *
     * @typedef {Object} JsWorkerMemoryStats
     * @property {string} Name
-    *    The Worker's immutable constructor name, identical to Worker-global <b>self.name</b>. The value is an empty string if no name was supplied. The same identity is used by unhandled Worker exception diagnostics, where an empty name is displayed as <b>&lt;unnamed&gt;</b>.
+    *    The {@link Worker}'s immutable constructor name, identical to {@link WorkerGlobalScope#name WorkerGlobalScope.name}. The value is an empty string if no name was supplied. The same identity is used by unhandled {@link Worker} exception diagnostics, where an empty name is displayed as <b>&lt;unnamed&gt;</b>.
     * @property {number} HeapUsage
-    *    SpiderMonkey heap usage of this Worker (in bytes). The per-Worker heap limit is configured by
+    *    SpiderMonkey heap usage of this {@link Worker} (in bytes). The per-{@link Worker} heap limit is configured by
     *    <b>Worker maximum heap size (in MB, per Worker)</b>; see {@link JsMemoryStats.WorkerHeapLimit JsMemoryStats.WorkerHeapLimit}.
     *    Automatic GC based on heap growth is controlled by <b>Heap growth before GC (in MB)</b>.
     * @property {number} ExternalUsage
-    *    Tracked native/external memory retained by this Worker (in bytes). This is an accounting estimate,
+    *    Tracked native/external memory retained by this {@link Worker} (in bytes). This is an accounting estimate,
     *    not process working set or physical RAM/VRAM residency. Automatic GC based on external-memory growth is
     *    controlled by <b>External memory growth before GC (in MB)</b>.
     */
@@ -215,7 +215,7 @@ let window = {
     * Return value of {@link window.JsMemoryStats}.<br>
     * <br>
     * Panel scripts run on the main thread and share one SpiderMonkey heap. Per-panel heap usage is therefore
-    * not available. Native/external memory is tracked separately for the current panel. Each Worker has its own
+    * not available. Native/external memory is tracked separately for the current panel. Each {@link Worker} has its own
     * SpiderMonkey context and is reported separately in {@link JsMemoryStats.Workers Workers}.<br>
     * <br>
     * Related GC settings are under <b>Advanced &gt; JSplitter &gt; Performance: restart is required &gt; GC</b>.
@@ -230,15 +230,15 @@ let window = {
     *    toward this limit. This value reflects <b>Main thread maximum heap size (in MB)</b>.
     * @property {number} WorkerHeapLimit
     *    <span id="JsMemoryStats-WorkerHeapLimit"></span>Maximum SpiderMonkey heap size for each Worker (in bytes).
-    *    The limit is shared as one setting value by all Workers, but applies independently to each Worker.
+    *    The limit is shared as one setting value by all Workers, but applies independently to each {@link Worker}.
     *    This value reflects <b>Worker maximum heap size (in MB, per Worker)</b>.
     * @property {number} CurrentPanelExternalUsage
     *    Tracked native/external memory retained by the current panel (in bytes). This is an accounting estimate,
     *    not process working set or physical RAM/VRAM residency. Automatic GC based on external-memory growth is
     *    controlled by <b>External memory growth before GC (in MB)</b>.
     * @property {JsWorkerMemoryStats[]} Workers
-    *    <span id="JsMemoryStats-Workers"></span>Memory snapshots for Workers created by the current panel. Worker snapshots are published by each Worker
-    *    thread without blocking the panel and may lag while a Worker is executing a long-running task.
+    *    <span id="JsMemoryStats-Workers"></span>Memory snapshots for Workers created by the current panel. {@link Worker} snapshots are published by each {@link Worker}
+    *    thread without blocking the panel and may lag while a {@link Worker} is executing a long-running task.
     */
     /**
      * SpiderMonkey heap and native/external memory statistics.
@@ -374,7 +374,7 @@ let window = {
      * @param {string=} [options.author=''] Script author
      * @param {string=} [options.version=''] Script version
      * @param {object=} [options.features=undefined] Additional script features
-     * @param {boolean=} [options.features.drag_n_drop=false] Indicates if drag_n_drop functionality should be enabled
+     * @param {boolean=} [options.features.drag_n_drop=false] Indicates if <b>drag_n_drop</b> functionality should be enabled
      */
     DefinePanel: function (name, options) { }, // (void)
 
@@ -387,7 +387,7 @@ let window = {
      * @param {string=} [options.author=''] Script author
      * @param {string=} [options.version=''] Script version
      * @param {object=} [options.features=undefined] Additional script features
-     * @param {boolean=} [options.features.drag_n_drop=false] Indicates if drag_n_drop functionality should be enabled
+     * @param {boolean=} [options.features.drag_n_drop=false] Indicates if <b>drag_n_drop</b> functionality should be enabled
      * @param {boolean=} [options.features.grab_focus=true] Indicates if panel should grab mouse focus
      * @throws {Error} If called for a package script, called more than once, or <b>options</b> / <b>options.features</b> is not an object.
      */
@@ -429,7 +429,7 @@ let window = {
      * Note: a single panel can have only a single tooltip object.
      * Creating a new tooltip will replace the previous one.<br>
      * <br>
-     * Deprecated: use {@link window.Tooltip Tooltip} and {@link FbTooltip#SetFont SetFont} instead.
+     * Deprecated: use {@link window.Tooltip Tooltip} and {@link FbTooltip#SetFont FbTooltip.SetFont} instead.
      *
      * @deprecated
      * 
@@ -540,8 +540,8 @@ let window = {
 
     /**
      * Get value of property.<br>
-     * If property does not exist and default_val is not undefined and not null,
-     * it will be created with the value of default_val.<br>
+     * If property does not exist and <b>default_val</b> is not undefined and not null,
+     * it will be created with the value of <b>default_val</b>.<br>
      * <br>
      * Note: leading and trailing whitespace are removed from property name.
      *
@@ -565,18 +565,18 @@ let window = {
 
     /**
      * Calls {@link module:Callbacks.on_notify_data on_notify_data} <b>synchronously</b> in other panels.
-     * Each callback runs before <b>NotifyOthers</b> returns.
+     * Each callback runs before {@link window.NotifyOthers NotifyOthers} returns.
      *
      * <div class="doc-note warning">
      *     <b>Migration required</b><br>
      *     Update both senders and receivers. {@link BroadcastChannel} delivers messages asynchronously and gives each receiver its own copy of the data.
-     *     Code that relies on a reply before <b>NotifyOthers</b> returns must handle the reply asynchronously.<br>
+     *     Code that relies on a reply before {@link window.NotifyOthers NotifyOthers} returns must handle the reply asynchronously.<br>
      *     <b>Shared data in existing scripts</b><br>
      *     All receivers share the same <b>info</b> value. Do not modify it in a receiving panel or reuse it in the sending panel after the call.
      *     If a receiver needs the data later, copy it before {@link module:Callbacks.on_notify_data on_notify_data} returns.
      * </div>
      *
-     * @deprecated A future release of JSplitter will remove <b>window.NotifyOthers</b>, {@link module:Callbacks.on_notify_data on_notify_data} and the underlying synchronous notification mechanism.
+     * @deprecated A future release of JSplitter will remove {@link window.NotifyOthers window.NotifyOthers}, {@link module:Callbacks.on_notify_data on_notify_data} and the underlying synchronous notification mechanism.
      * Do not use this API in new scripts. Migrate existing scripts to {@link BroadcastChannel}.
      * @param {string} name Notification name.
      * @param {*} info Data shared with the receiving panels.
@@ -666,7 +666,7 @@ let window = {
 
     /**
      * Set property value.<br>
-     * Property will be removed, if val is undefined or null.<br>
+     * Property will be removed, if <b>val</b> is undefined or null.<br>
      * <br>
      * Property values are saved per panel instance and are remembered between foobar2000 restarts.<br>
      * Exception: properties in a {@link ScriptDialog} belong to its temporary panel configuration. They survive development reloads but are discarded when the dialog closes and are not saved automatically between sessions.<br>
@@ -682,8 +682,8 @@ let window = {
      * Sets panel shortcut filter.<br>
      *
      * @param {boolean=} [enabled=true] If true filter is enabled. Suppresses player shortcuts depending on the following two parameters
-     * @param {boolean=} [type_only=true] If true suppresses only shortcuts that identified as user input (keyboard_shortcut_manager::is_typing_message from SDK used). If false ALL shortcuts are disabled for panel
-     * @param {boolean=} [suppress_children=false] If true suppresses also shortcuts for all JSplitter's children. Takes into account the parameter type_only only for DUI. For CUI alwas disables ALL shortcuts
+     * @param {boolean=} [type_only=true] If true suppresses only shortcuts that identified as user input (<b>keyboard_shortcut_manager</b>::<b>is_typing_message</b> from SDK used). If false ALL shortcuts are disabled for panel
+     * @param {boolean=} [suppress_children=false] If true suppresses also shortcuts for all JSplitter's children. Takes into account the parameter <b>type_only</b> only for DUI. For CUI alwas disables ALL shortcuts
      */
     SetShortcutFilter: function (enabled, type_only, suppress_children) { }, // (uint)
 
@@ -753,10 +753,10 @@ let window = {
 
     /**
      * Creates a button in the splitter. 
-     * The button will be created in the root of the window and will be placed at the coordinates (x, y). 
-     * The function is also passed images to set the appearance of the button. 
+     * The button will be created in the root of the window and will be placed at the coordinates (<b>x</b>, <b>y</b>). 
+     * The function is also passed <b>images</b> to set the appearance of the button. 
      * The number of states the button can take will depend on the number of images passed to the function. 
-     * hover_images - button images displayed when the mouse cursor hovers over the button. 
+     * <b>hover_images</b> - button images displayed when the mouse cursor hovers over the button. 
      * The function is flexible enough to create different types of buttons
      * @param {string} x
      * @param {string} y
@@ -779,7 +779,7 @@ let window = {
     CreateButton: function (x, y, images, hover_images) { }, // (ButtonObject)
 
     /**
-     * Get a button by its {@link ButtonObject#ID ID}
+     * Get a button by its {@link ButtonObject#ID ButtonObject.ID}
      * @param {number} id
      * @return {ButtonObject}
      */

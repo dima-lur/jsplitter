@@ -175,7 +175,7 @@ let utils = {
      *
      * @param {number} window_id Native window handle (HWND) to use as the dialog owner. Pass 0 to use the default foobar2000 window.
      * @param {number} default_colour Color in ARGB format
-     * @return {number} Chosen color in ARGB format or default_colour if cancelled
+     * @return {number} Chosen color in ARGB format or <b>default_colour</b> if cancelled
      * @throws {Error} If no valid owner window is supplied and the panel host is not fully initialized.
      */
     ColourPicker: function (window_id, default_colour) { },
@@ -299,7 +299,7 @@ let utils = {
      * @param {number} url
      * @param {string=} [user_agent_or_headers=""] can be a string specifying the user agent, or a stringified JSON object specifying user HTTP request headers (see examples)
      * @param {string=} [post_data=""] This is ignored for GET requests and can be omitted. It is required for POST requests. It could be form data or a stringified JSON object/array.
-     * @return {number} a unique task_id which is used as the first argument in the {@link module:Callbacks.on_http_request_done on_http_request_done} callback.<br>
+     * @return {number} a unique <b>task_id</b> which is used as the first argument in the {@link module:Callbacks.on_http_request_done on_http_request_done} callback.<br>
      * When making a POST request, you should set a Content-Type header. Valid values could be application/json or application/x-www-form-urlencoded.
      * 
      * @throws {Error} If called from a panel before foobar2000 is fully initialized.
@@ -375,7 +375,7 @@ let utils = {
      *     "e" - If file path exists, returns true.<br>
      *     "s" - Retrieves file size, in bytes.<br>
      *     "d" - If path is a directory, returns true.<br>
-     *     "split" - Returns an array of [directory, filename, filename_extension].
+     *     "split" - Returns an array of [directory, filename, <b>filename_extension</b>].
      * @return {*}
      *
      * @example
@@ -405,7 +405,7 @@ let utils = {
      *
      * @param {GdiFont=} [default_font=undefined] (or {@link D2DFont D2DFont} if {@link window.DrawMode window.DrawMode}=1) If specified, it will be selected in the dialog, otherwise the default system message font will be selected
      * @param {number=} [window_id=0] Native window handle (HWND) to use as the dialog owner. Pass 0 to use the default foobar2000 window.
-     * @return {?GdiFont} (or {@link D2DFont D2DFont} if {@link window.DrawMode window.DrawMode}=1) Chosen font or default_font if cancelled (if default_font is undefined returns null)
+     * @return {?GdiFont} (or {@link D2DFont D2DFont} if {@link window.DrawMode window.DrawMode}=1) Chosen font or <b>default_font</b> if cancelled (if <b>default_font</b> is undefined returns null)
      *
      * @throws {Error} If no valid owner window is supplied and the panel host is not fully initialized, or <b>default_font</b> is not compatible with the current draw mode.
      * @sourceFile ../../component/samples/basic/FontPicker.js
@@ -466,7 +466,7 @@ let utils = {
      * @param {boolean=} [no_load=false] If true, then no art loading will be performed and only path to art will be returned in {@link ArtPromiseResult}.
      * @return {Promise.<ArtPromiseResult>}
      *
-     * @throws {Error} If <b>handle</b> is null, the panel host is not fully initialized, or Worker promise setup fails.
+     * @throws {Error} If <b>handle</b> is null, the panel host is not fully initialized, or {@link Worker} promise setup fails.
      * @sourceFile ../../component/samples/basic/GetAlbumArtAsyncV2.js
      * @worker
      */
@@ -528,7 +528,7 @@ let utils = {
     /**
      * Returns information about a logical drive or volume containing the supplied path.<br>
      * The method also works with drive roots returned by {@link utils.GetDrives GetDrives}.<br>
-     * Unready removable/CD drives still return an object with <b>IsReady == false</b> when the drive itself exists.
+     * Unready removable/CD drives still return an object with {@link DriveInfo#IsReady DriveInfo.IsReady} set to <b>false</b> when the drive itself exists.
      *
      * Relative filesystem paths are resolved as described in {@link utils.ReadTextFile ReadTextFile}.
      *
@@ -691,7 +691,7 @@ let utils = {
      * Return <b>false</b> from <b>on_progress</b> to cancel the native decode. This is recommended when a progressive request becomes obsolete, for example after the focused or playing track changes. Cancellation rejects the returned Promise. Any other return value continues decoding.<br>
      * The Promise still resolves with the complete <b>Float32Array</b> when decoding finishes normally, whether or not a progress callback is used.<br>
      * <br>
-     * If <b>duration</b> is 0, the requested range extends from <b>start</b> to the end of the track. If the track length cannot be determined, a non-zero duration must be specified.<br>
+     * If <b>duration</b> is 0, the requested range extends from <b>start</b> to the end of the track. If the track length cannot be determined, a non-zero <b>duration</b> must be specified.<br>
      * A range that extends past a known track end is clipped. If <b>start</b> is at or beyond the known track end, a zero-filled array is returned.<br>
      * Decoder or input-opening failures reject the returned Promise.
      *
@@ -885,7 +885,7 @@ let utils = {
      *
      * <div class="doc-note">
      * In GDI mode, fonts with family names longer than 31 characters can be rendered with
-     * {@link GdiGraphics#DrawString DrawString}, but not with {@link GdiGraphics#GdiDrawText GdiDrawText}.
+     * {@link GdiGraphics#DrawString GdiGraphics.DrawString}, but not with {@link GdiGraphics#GdiDrawText GdiGraphics.GdiDrawText}.
      * Direct2D does not have this limitation.
      * </div>
      *
@@ -970,7 +970,7 @@ let utils = {
      * - The input must be HTML text, not a file path.<br>
      * - The returned API is DOM-like, but it is not a full browser DOM.<br>
      * - CSS, layout, visibility, scripts, network loading, and browser events are not processed.<br>
-     * - {@link HtmlDocument#innerText innerText} is currently an alias of {@link HtmlDocument#textContent textContent}.<br>
+     * - {@link HtmlDocument#innerText HtmlDocument.innerText} is currently an alias of {@link HtmlDocument#textContent HtmlDocument.textContent}.<br>
      * - The method returns null if the document could not be created.<br>
      *
      * @param {string} html HTML source text.
@@ -1001,7 +1001,7 @@ let utils = {
      * The buffer is reused by the caller, so repeated reads do not allocate a new typed array for every chunk.
      * This is intended for large files or other cases where whole-file {@link utils.ReadBinaryFile ReadBinaryFile} would be inefficient.<br>
      * Reading is synchronous. For one-shot large-file processing, use the reader inside {@link Worker.RunAsync}; for persistent pipelines, use it from a {@link Worker}. Both approaches keep blocking file I/O off the panel UI thread.<br>
-     * Ordinary read failures are reported through {@link BinaryReader#Read Read} and {@link BinaryReader#EOF EOF}>; they are not thrown as exceptions.
+     * Ordinary read failures are reported through {@link BinaryReader#Read BinaryReader.Read} and {@link BinaryReader#EOF BinaryReader.EOF}>; they are not thrown as exceptions.
      *
      * Relative filesystem paths are resolved as described in {@link utils.ReadTextFile ReadTextFile}.
      *
@@ -1092,16 +1092,16 @@ let utils = {
     /**
      * Opens a text file for incremental, line-by-line reading.<br>
      * Unlike {@link utils.ReadTextFile ReadTextFile}, the whole file is not materialized as one JavaScript string. This makes it suitable for processing large text files incrementally, one line at a time, without requiring the entire file contents to fit in the JavaScript heap.<br>
-     * {@link TextReader#ReadLine ReadLine} removes the line terminator. A return value of <b>null</b> means that no next line could be returned; in that case, {@link TextReader#EOF EOF} is <b>true</b> for a clean end of file and <b>false</b> for a read or decoding failure.
+     * {@link TextReader#ReadLine TextReader.ReadLine} removes the line terminator. A return value of <b>null</b> means that no next line could be returned; in that case, {@link TextReader#EOF TextReader.EOF} is <b>true</b> for a clean end of file and <b>false</b> for a read or decoding failure.
      * UTF-16LE/BE and UTF-32LE/BE are supported with codepages 1200/1201 and 12000/12001 respectively.<br>
-     * Pass codepage 0 to use automatic charset detection, matching {@link utils.ReadTextFile ReadTextFile}.<br>
+     * Pass <b>codepage</b> 0 to use automatic charset detection, matching {@link utils.ReadTextFile ReadTextFile}.<br>
      * Reading is synchronous. For long-running processing, use the reader from a {@link Worker} to avoid blocking the panel UI.<br>
-     * Ordinary read and decoding failures are reported through {@link TextReader#ReadLine ReadLine} and {@link TextReader#EOF EOF}; they are not thrown as exceptions.
+     * Ordinary read and decoding failures are reported through {@link TextReader#ReadLine TextReader.ReadLine} and {@link TextReader#EOF TextReader.EOF}; they are not thrown as exceptions.
      *
      * Relative filesystem paths are resolved as described in {@link utils.ReadTextFile ReadTextFile}.
      *
      * @param {string} filename File to open.
-     * @param {number=} [codepage=65001] Windows codepage used to decode each line. UTF-16LE/BE use 1200/1201, UTF-32LE/BE use 12000/12001, and 0 enables automatic detection. See Codepages.js.
+     * @param {number=} [codepage=65001] Windows codepage used to decode each line. UTF-16LE/BE use 1200/1201, UTF-32LE/BE use 12000/12001, and 0 enables automatic detection. See {@link module:Codepages Codepages.js}.
      * @return {?TextReader} Open streaming reader, or <b>null</b> if the reader could not be created.
      * This includes invalid or unsupported codepages, an empty filename, and ordinary file open failures.
      *
@@ -1128,16 +1128,16 @@ let utils = {
     OpenTextReader: function (filename, codepage) { },
 
     /**
-     * Performance note: supply codepage argument if it is known, since codepage detection might take some time.<br>
+     * Performance note: supply <b>codepage</b> argument if it is known, since codepage detection might take some time.<br>
      * UTF-8, UTF-16LE/BE, UTF-32LE/BE, and supported Windows codepages use the same decoding rules as {@link utils.OpenTextReader OpenTextReader}. A matching BOM is removed for UTF encodings.<br>
      * For large line-oriented files, consider {@link utils.OpenTextReader OpenTextReader}; it avoids creating one JavaScript string containing the entire file.
      *
      * <div class="doc-note warning">
-     * <b>Filesystem path resolution:</b> absolute paths are used as-is. Relative paths are resolved against the file containing the current call. For the main script this is the main script directory; for an included script or a file-backed Worker it is that script's own directory. If there is no file-backed caller, the existing host fallback is used (the Worker's relative-path root, or the component directory for an in-memory panel script).
+     * <b>Filesystem path resolution:</b> absolute paths are used as-is. Relative paths are resolved against the file containing the current call. For the main script this is the main script directory; for an included script or a file-backed {@link Worker} it is that script's own directory. If there is no file-backed caller, the existing host fallback is used (the {@link Worker}'s relative-path root, or the component directory for an in-memory panel script).
      * </div>
      *
      * @param {string} filename
-     * @param {number=} [codepage=65001] See Codepages.js. UTF-16LE/BE use 1200/1201, UTF-32LE/BE use 12000/12001. If codepage is 0, automatic detection is performed.
+     * @param {number=} [codepage=65001] See {@link module:Codepages Codepages.js}. UTF-16LE/BE use 1200/1201, UTF-32LE/BE use 12000/12001. If <b>codepage</b> is 0, automatic detection is performed.
      * @return {string} Decoded file contents, or an empty string if the file could not be read or decoded.
      *
      * @example
@@ -1240,14 +1240,14 @@ let utils = {
     
     /**
      * Runs a file, executable, URL, or document through the Windows shell.<br>
-     * This method uses ShellExecuteEx, so it supports shell verbs, file associations, URLs, and elevation through "runas".<br>
+     * This method uses <b>ShellExecuteEx</b>, so it supports shell verbs, file associations, URLs, and elevation through "runas".<br>
      * Unlike {@link utils.RunCmdAsync RunCmdAsync}, this method does not capture stdout or stderr and does not provide timeout handling.<br>
-     * If wait is true, the call blocks until the launched process exits, when a process handle is available.<br>
+     * If <b>wait</b> is true, the call blocks until the launched process exits, when a process handle is available.<br>
      * Relative filesystem paths are resolved as described in {@link utils.ReadTextFile ReadTextFile}. This applies only to <b>working_dir</b>; <b>target</b> is not path-resolved.<br>
      *
      * @param {string} target
      * File, executable, URL, or document to run/open.<br>
-     * If this value is empty, the method returns a {@link RunResult RunResult} with OK=false and Win32Error=ERROR_INVALID_PARAMETER.<br>
+     * If this value is empty, the method returns a {@link RunResult RunResult} with {@link RunResult#OK RunResult.OK}=false and {@link RunResult#Win32Error RunResult.Win32Error}=<b>ERROR_INVALID_PARAMETER</b>.<br>
      *
      * @param {string|string[]} [args]
      * Command line arguments.<br>
@@ -1272,13 +1272,13 @@ let utils = {
      * The target application or shell handler may ignore this value.<br>
      *
      * @param {boolean} [wait=false]
-     * Whether to wait for the launched process to exit.<br>
-     * If false, OK means that ShellExecuteEx accepted the request.<br>
-     * If true, the method waits for the launched process to exit when a process handle is available, and then fills ExitCode.<br>
-     * When wait=true and a process exit code is available, OK is true only if the process exits with code 0.<br>
-     * A non-zero process exit code is reported as OK=false, with Win32Error usually remaining 0.<br>
-     * If wait=true but no process handle is available, OK=false and Win32Error=ERROR_INVALID_HANDLE.<br>
-     * Be careful: wait=true blocks the current script until the process exits and has no timeout.<br>
+     * Whether to <b>wait</b> for the launched process to exit.<br>
+     * If false, {@link RunResult#OK RunResult.OK} means that <b>ShellExecuteEx</b> accepted the request.<br>
+     * If true, the method waits for the launched process to exit when a process handle is available, and then fills {@link RunResult#ExitCode RunResult.ExitCode}.<br>
+     * When <b>wait</b>=true and a process exit code is available, {@link RunResult#OK RunResult.OK} is true only if the process exits with code 0.<br>
+     * A non-zero process exit code is reported as {@link RunResult#OK RunResult.OK}=false, with {@link RunResult#Win32Error RunResult.Win32Error} usually remaining 0.<br>
+     * If <b>wait</b>=true but no process handle is available, {@link RunResult#OK RunResult.OK}=false and {@link RunResult#Win32Error RunResult.Win32Error}=<b>ERROR_INVALID_HANDLE</b>.<br>
+     * Be careful: <b>wait</b>=true blocks the current script until the process exits and has no timeout.<br>
      * Use {@link utils.RunCmdAsync RunCmdAsync} if you need asynchronous completion, stdout/stderr capture, or timeout handling.<br>
      *
      * @returns {RunResult}
@@ -1325,11 +1325,11 @@ let utils = {
      /**
      * Runs an external process asynchronously.<br>
      * Standard output and standard error are captured separately.<br>
-     * The method returns a task id immediately, and the result is delivered later to on_run_cmd_async_done.<br>
+     * The method returns a task id immediately, and the result is delivered later to {@link module:Callbacks.on_run_cmd_async_done on_run_cmd_async_done}.<br>
      * Completion callbacks may arrive in a different order than the {@link utils.RunCmdAsync RunCmdAsync} calls were made.<br>
      * Use the returned task id to match the result with the original {@link utils.RunCmdAsync RunCmdAsync} call.<br>
-     * If the process does not finish before timeout_ms, the whole process tree is terminated.<br>
-     * Pass 0 as timeout_ms to wait indefinitely.<br>
+     * If the process does not finish before <b>timeout_ms</b>, the whole process tree is terminated.<br>
+     * Pass 0 as <b>timeout_ms</b> to wait indefinitely.<br>
      * Relative filesystem paths are resolved as described in {@link utils.ReadTextFile ReadTextFile}. This applies only to <b>working_dir</b>; <b>app</b> is not path-resolved.<br>
      *
      * @param {string} app
@@ -1350,7 +1350,7 @@ let utils = {
      * @param {number} [timeout_ms=0]
      * Maximum time to wait for the process, in milliseconds.<br>
      * Pass 0 to wait indefinitely.<br>
-     * On timeout, the callback receives success=false, exit_code=0xFFFFFFFF, and stderr contains a timeout message.<br>
+     * On timeout, the callback receives success=false, <b>exit_code</b>=0xFFFFFFFF, and stderr contains a timeout message.<br>
      *
      * @returns {number}
      * Task id of the asynchronous operation.<br>
@@ -1400,7 +1400,7 @@ let utils = {
      * <ul>
      *   <li>Basic types: number, string, boolean, null, undefined</li>
      *   <li>
-     *     Arrays: call <b>window.external.dialogArguments.toArray()</b> inside html to obtain
+     *     Arrays: call <b>window.external.dialogArguments.toArray</b> inside html to obtain
      *     a JavaScript array. Each element has the same type limitations as <b>options.data</b>.
      *   </li>
      *   <li>
@@ -1408,8 +1408,8 @@ let utils = {
      *     maximum of 7 arguments, and each argument has the same type limitations as <b>options.data</b>.
      *   </li>
      *   <li>
-     *     Objects are not transferred directly. Serialize them with <b>JSON.stringify()</b> before
-     *     passing them and restore them with <b>JSON.parse()</b> inside html.
+     *     Objects are not transferred directly. Serialize them with <b>JSON.stringify</b> before
+     *     passing them and restore them with <b>JSON.parse</b> inside html.
      *   </li>
      * </ul>
      * JSplitter objects such as {@link FbMetadbHandle FbMetadbHandle}, {@link GdiBitmap GdiBitmap} and {@link D2DBitmap}
@@ -1441,12 +1441,12 @@ let utils = {
      * @param {number=} [options.height=100] Window height
      * @param {number=} [options.x=0] Window horizontal position relative to desktop
      * @param {number=} [options.y=0] Window vertical position relative to desktop
-     * @param {boolean=} [options.center=true] If true and if options.x and options.y are not set, will center window relative to fb2k position.
+     * @param {boolean=} [options.center=true] If true and if <b>options.x</b> and <b>options.y</b> are not set, will center window relative to fb2k position.
      * @param {boolean=} [options.context_menu=false] If true, will enable right-click context menu.
      * @param {boolean=} [options.resizable=false] If true, will allow to resize the window.
      * @param {boolean=} [options.selection=false] If true, will allow to select everything (label texts, buttons and etc).
      * @param {boolean=} [options.scroll=false] If true, will display scrollbars.
-     * @param {*=} [options.data=undefined] Read-only data exposed through <b>window.external.dialogArguments</b>. For multiple values, pass an array and call <b>.toArray()</b> inside html. Has type limitations described above.
+     * @param {*=} [options.data=undefined] Read-only data exposed through <b>window.external.dialogArguments</b>. For multiple values, pass an array and call <b>.toArray</b> inside html. Has type limitations described above.
      *
      * @throws {Error} If no valid owner window is supplied and the panel host is not fully initialized, or the dialog cannot be created.
      * @sourceFile ../../component/samples/basic/HtmlDialogWithCheckBox.js
@@ -1458,7 +1458,7 @@ let utils = {
 
     /**
      * @param {string} path
-     * @return {Array<string>} An array of [directory, filename, filename_extension]
+     * @return {Array<string>} An array of [directory, filename, <b>filename_extension</b>]
      *
      * @example
      * let arr = utils.SplitFilePath('D:\\Somedir\\Somefile.txt');
@@ -1516,14 +1516,14 @@ let utils = {
      * The file is created or truncated when opened. The parent folder must already exist.<br>
      * UTF-8 is used by default. UTF-16LE (1200), UTF-16BE (1201), UTF-32LE (12000), UTF-32BE (12001), and other valid Windows codepages are also supported.<br>
      * If <b>write_bom</b> is true, the matching BOM is written for UTF-8, UTF-16, and UTF-32. Other Windows codepages do not have a BOM and ignore this option.<br>
-     * Use {@link TextWriter#Write Write} to append text without a line terminator or {@link TextWriter#WriteLine WriteLine} to append text followed by CRLF. Encoding and I/O failures are reported through boolean return values. This avoids building one large JavaScript string before writing a large file.<br>
+     * Use {@link TextWriter#Write TextWriter.Write} to append text without a line terminator or {@link TextWriter#WriteLine TextWriter.WriteLine} to append text followed by CRLF. Encoding and I/O failures are reported through boolean return values. This avoids building one large JavaScript string before writing a large file.<br>
      * Writing is synchronous. For one-shot large-file generation, use the writer inside {@link Worker.RunAsync}; for persistent pipelines, use it from a {@link Worker}. Both approaches keep blocking file I/O off the panel UI thread.
      *
      * Relative filesystem paths are resolved as described in {@link utils.ReadTextFile ReadTextFile}.
      *
      * @param {string} filename File to create or overwrite.
      * @param {boolean=} [write_bom=true] If true, writes a BOM for UTF-8/UTF-16/UTF-32.
-     * @param {number=} [codepage=65001] Output Windows codepage. Codepage 0 is not valid for writing. See Codepages.js.
+     * @param {number=} [codepage=65001] Output Windows codepage. Codepage 0 is not valid for writing. See {@link module:Codepages Codepages.js}.
      * @return {?TextWriter} Open streaming writer, or <b>null</b> if the writer could not be created.
      * This includes an empty filename, an invalid codepage, and ordinary file creation/open failures.
      *
@@ -1558,7 +1558,7 @@ let utils = {
      * @param {string} filename
      * @param {string} content
      * @param {boolean=} [write_bom=true]
-     * @param {number=} [codepage=65001] Output Windows codepage. Codepage 0 is not valid for writing. See Codepages.js.
+     * @param {number=} [codepage=65001] Output Windows codepage. Codepage 0 is not valid for writing. See {@link module:Codepages Codepages.js}.
      * @return {boolean} true on success, false otherwise.
      *
      * @example <caption>Default UTF-8 with BOM</caption>

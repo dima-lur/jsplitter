@@ -68,7 +68,7 @@ function FbTooltip() {
     this.SetMaxWidth = function (width) { }; // (void)
 
     /**
-     * Note: check that x, y positions have changed from the last invocation, otherwise it will flicker.<br>
+     * Note: check that <b>x</b>, <b>y</b> positions have changed from the last invocation, otherwise it will flicker.<br>
      * Note 2: ensure that the tooltip does not overlap the mouse pointer, otherwise it will glitch out.
      *
      * @param {number} x
@@ -122,12 +122,12 @@ function FbUiSelectionHolder() {
      * 
      * @param {number} [type=0] Selection type. Possible values:<br>
      *     0 - default, undefined<br>
-     *     1 - active_playlist_selection<br>
-     *     2 - caller_active_playlist<br>
-     *     3 - playlist_manager<br>
-     *     4 - now_playing<br>
-     *     5 - keyboard_shortcut_list<br>
-     *     6 - media_library_viewer
+     *     1 - <b>active_playlist_selection</b><br>
+     *     2 - <b>caller_active_playlist</b><br>
+     *     3 - <b>playlist_manager</b><br>
+     *     4 - <b>now_playing</b><br>
+     *     5 - <b>keyboard_shortcut_list</b><br>
+     *     6 - <b>media_library_viewer</b>
      * 
      * @worker
      * @mainthread
@@ -137,8 +137,8 @@ function FbUiSelectionHolder() {
     /**
      * Sets selected items to playlist selection and enables tracking.<br>
      * When the playlist selection changes, the stored selection is automatically
-     * updated. Tracking ends when a set method is called on any ui_selection_holder
-     * or when the last reference to this ui_selection_holder is released.
+     * updated. Tracking ends when a set method is called on any {@link FbUiSelectionHolder}
+     * or when the last reference to this {@link FbUiSelectionHolder} is released.
      * @worker
      * @mainthread
      */
@@ -147,8 +147,8 @@ function FbUiSelectionHolder() {
     /**
      * Sets selected items to playlist contents and enables tracking.<br>
      * When the playlist selection changes, the stored selection is automatically
-     * updated. Tracking ends when a set method is called on any ui_selection_holder
-     * or when the last reference to this ui_selection_holder is released.
+     * updated. Tracking ends when a set method is called on any {@link FbUiSelectionHolder}
+     * or when the last reference to this {@link FbUiSelectionHolder} is released.
      * @worker
      * @mainthread
      */

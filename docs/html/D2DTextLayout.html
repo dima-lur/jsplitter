@@ -502,7 +502,7 @@
         </header>
         <pre class="signature"><code>D2DTextLayout()</code></pre>
         
-        <div class="description"><p>Reusable DirectWrite text layout created by <a href="d2d.html#TextLayout">d2d.TextLayout</a>. Stores the text, its line wrapping and measured geometry natively. Reuse it for painting and hit testing; do not create a layout inside <a href="module-Callbacks.html#on_paint">on_paint</a>. Changing <a href="D2DTextLayout.html#MaxWidth">MaxWidth</a>, <a href="D2DTextLayout.html#MaxHeight">MaxHeight</a>, <a href="D2DTextLayout.html#WordWrapping">WordWrapping</a>, <a href="D2DTextLayout.html#TextAlignment">TextAlignment</a> or <a href="D2DTextLayout.html#SetLineSpacing">SetLineSpacing</a> recomputes geometry as needed. Coordinates from hit testing are relative to the layout origin; <a href="D2DGraphics.html#DrawTextLayout">DrawTextLayout</a> adds its own drawing origin.</p>
+        <div class="description"><p>Reusable DirectWrite text layout created by <a href="d2d.html#TextLayout">d2d.TextLayout</a>. Stores the text, its line wrapping and measured geometry natively. Reuse it for painting and hit testing; do not create a layout inside <a href="module-Callbacks.html#on_paint">on_paint</a>. Changing <a href="D2DTextLayout.html#MaxWidth">MaxWidth</a>, <a href="D2DTextLayout.html#MaxHeight">MaxHeight</a>, <a href="D2DTextLayout.html#WordWrapping">WordWrapping</a>, <a href="D2DTextLayout.html#TextAlignment">TextAlignment</a> or <a href="D2DTextLayout.html#SetLineSpacing">SetLineSpacing</a> recomputes geometry as needed. Coordinates from hit testing are relative to the layout origin; <a href="D2DGraphics.html#DrawTextLayout">D2DGraphics.DrawTextLayout</a> adds its own drawing origin.</p>
 <p>Positions and <a href="D2DTextLayout.html#Length">Length</a> count UTF-16 code units (JavaScript string indices). This object cannot be constructed with <b>new</b>, and is neither cloneable nor transferable.</p></div>
         
         
@@ -639,14 +639,14 @@
         </header>
         <pre class="signature"><code>GetLineMetrics()</code></pre>
         
-        <div class="description"><p>Per-line geometry and text ranges. Newline characters are included in Length. TextPosition is the first UTF-16 code unit of that line. Avoid calling this on every paint for very long documents.</p></div>
+        <div class="description"><p>Per-line geometry and text ranges. Newline characters are included in <b>Length</b>. <b>TextPosition</b> is the first UTF-16 code unit of that line. Avoid calling this on every paint for very long documents.</p></div>
         
         
         
         
         <section class="member-section compact-section">
             <h3>Returns</h3>
-            <div><code>Array&lt;Object&gt;</code> — <p>Each entry contains TextPosition, Length, TrailingWhitespaceLength, NewlineLength, Height, Baseline and IsTrimmed.</p></div>
+            <div><code>Array&lt;Object&gt;</code> — <p>Each entry contains <b>TextPosition</b>, <b>Length</b>, <b>TrailingWhitespaceLength</b>, <b>NewlineLength</b>, <b>Height</b>, <b>Baseline</b> and <b>IsTrimmed</b>.</p></div>
         </section>
         
         <section class="member-section compact-section">
@@ -695,14 +695,14 @@
         </header>
         <pre class="signature"><code>GetMetrics()</code></pre>
         
-        <div class="description"><p>Overall DirectWrite text metrics. Width and Height measure laid-out text; LayoutWidth and LayoutHeight are the limits of the layout box.</p></div>
+        <div class="description"><p>Overall DirectWrite text metrics. <b>Width</b> and <b>Height</b> measure laid-out text; <b>LayoutWidth</b> and <b>LayoutHeight</b> are the limits of the layout box.</p></div>
         
         
         
         
         <section class="member-section compact-section">
             <h3>Returns</h3>
-            <div><code>Object</code> — <p>Left, Top, Width, WidthIncludingTrailingWhitespace, Height, LayoutWidth, LayoutHeight, MaxBidiReorderingDepth and LineCount.</p></div>
+            <div><code>Object</code> — <p><b>Left</b>, <b>Top</b>, <b>Width</b>, <b>WidthIncludingTrailingWhitespace</b>, <b>Height</b>, <b>LayoutWidth</b>, <b>LayoutHeight</b>, <b>MaxBidiReorderingDepth</b> and <b>LineCount</b>.</p></div>
         </section>
         
         <section class="member-section compact-section">
@@ -739,7 +739,7 @@
         
         <section class="member-section compact-section">
             <h3>Returns</h3>
-            <div><code>Object</code> — <p>TextPosition, Length, Left, Top, Width, Height, BidiLevel, IsText, IsTrimmed, IsTrailingHit and IsInside.</p></div>
+            <div><code>Object</code> — <p><b>TextPosition</b>, <b>Length</b>, <b>Left</b>, <b>Top</b>, <b>Width</b>, <b>Height</b>, <b>BidiLevel</b>, <b>IsText</b>, <b>IsTrimmed</b>, <b>IsTrailingHit</b> and <b>IsInside</b>.</p></div>
         </section>
         
         <section class="member-section compact-section">
@@ -776,7 +776,7 @@
         
         <section class="member-section compact-section">
             <h3>Returns</h3>
-            <div><code>Object</code> — <p>X, Y, TextPosition, Length, Left, Top, Width, Height, BidiLevel, IsText and IsTrimmed.</p></div>
+            <div><code>Object</code> — <p><b>X</b>, <b>Y</b>, <b>TextPosition</b>, <b>Length</b>, <b>Left</b>, <b>Top</b>, <b>Width</b>, <b>Height</b>, <b>BidiLevel</b>, <b>IsText</b> and <b>IsTrimmed</b>.</p></div>
         </section>
         
         <section class="member-section compact-section">
@@ -813,7 +813,7 @@
         
         <section class="member-section compact-section">
             <h3>Returns</h3>
-            <div><code>Array&lt;Object&gt;</code> — <p>Each entry has TextPosition, Length, Left, Top, Width, Height, BidiLevel, IsText and IsTrimmed.</p></div>
+            <div><code>Array&lt;Object&gt;</code> — <p>Each entry has <b>TextPosition</b>, <b>Length</b>, <b>Left</b>, <b>Top</b>, <b>Width</b>, <b>Height</b>, <b>BidiLevel</b>, <b>IsText</b> and <b>IsTrimmed</b>.</p></div>
         </section>
         
         <section class="member-section compact-section">

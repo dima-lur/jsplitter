@@ -502,7 +502,7 @@
         </header>
         <pre class="signature"><code>MessageEvent(type, options)</code></pre>
         
-        <div class="description"><p>Event carrying a structured-clone message payload. Used by direct Worker messaging and <a href="BroadcastChannel.html#BroadcastChannel">BroadcastChannel</a> in both panel and Worker realms.</p></div>
+        <div class="description"><p><a href="Event.html#Event">Event</a> carrying a structured-clone message payload. Used by direct <a href="Worker.html#Worker">Worker</a> messaging and <a href="BroadcastChannel.html#BroadcastChannel">BroadcastChannel</a> in both panel and <a href="Worker.html#Worker">Worker</a> realms.</p></div>
         
         <section class="member-section">
             <h3>Parameters</h3>
@@ -597,7 +597,7 @@
         </header>
         <pre class="signature"><code>lastEventId: string = &quot;&quot;</code></pre>
         
-        <div class="description"><p>Last event identifier. JSplitter Worker messages do not use event-stream IDs, so this is an empty string.</p></div>
+        <div class="description"><p>Last event identifier. JSplitter <a href="Worker.html#Worker">Worker</a> messages do not use event-stream IDs, so this is an empty string.</p></div>
         
         
         
@@ -619,7 +619,7 @@
         </header>
         <pre class="signature"><code>origin: string = &quot;&quot;</code></pre>
         
-        <div class="description"><p>Message origin. JSplitter Worker and <a href="BroadcastChannel.html#BroadcastChannel">BroadcastChannel</a> messages use an empty string because they are not URL-origin messages.</p></div>
+        <div class="description"><p>Message origin. JSplitter <a href="Worker.html#Worker">Worker</a> and <a href="BroadcastChannel.html#BroadcastChannel">BroadcastChannel</a> messages use an empty string because they are not URL-origin messages.</p></div>
         
         
         
@@ -641,7 +641,7 @@
         </header>
         <pre class="signature"><code>ports: Array = []</code></pre>
         
-        <div class="description"><p>Transferred message ports. JSplitter does not expose MessagePort objects, so this array is empty. Trusted JSplitter messaging events expose it as an empty frozen array.</p></div>
+        <div class="description"><p>Transferred message ports. JSplitter does not expose <b>MessagePort</b> objects, so this array is empty. Trusted JSplitter messaging events expose it as an empty frozen array.</p></div>
         
         
         
@@ -663,7 +663,7 @@
         </header>
         <pre class="signature"><code>source: * = null</code></pre>
         
-        <div class="description"><p>Message source endpoint. JSplitter Worker and <a href="BroadcastChannel.html#BroadcastChannel">BroadcastChannel</a> messages do not expose a MessagePort-style source, so this is <b>null</b>.</p></div>
+        <div class="description"><p>Message source endpoint. JSplitter <a href="Worker.html#Worker">Worker</a> and <a href="BroadcastChannel.html#BroadcastChannel">BroadcastChannel</a> messages do not expose a <b>MessagePort</b>-style source, so this is <b>null</b>.</p></div>
         
         
         

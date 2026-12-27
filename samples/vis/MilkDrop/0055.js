@@ -334,7 +334,7 @@ float4 main(float4 pos : SV_POSITION) : SV_Target {
 }`;
 
     return {
-        name: "0055", sourceId: 5, source, updateIntervalMs,
+        name: "0055", seedFeedback: false, sourceId: 5, source, updateIntervalMs,
         renderer: {
             geometry: [{ vertex, pixel, topology: 'triangle-strip', vertexCount: 4 }],
             feedback: warpShader, directFeedback: true,

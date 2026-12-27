@@ -502,7 +502,7 @@
         </header>
         
         
-        <div class="description"><p>Global object available inside every JSplitter Worker.</p></div>
+        <div class="description"><p>Global object available inside every JSplitter <a href="Worker.html#Worker">Worker</a>.</p></div>
         
         
         
@@ -524,7 +524,7 @@
         </header>
         <pre class="signature"><code>name: string = &quot;&quot;</code></pre>
         
-        <div class="description"><p>Immutable Worker identity supplied through the Worker constructor. The value is fixed for the Worker's lifetime. JSplitter reports the same name in <a href="window.html#JsMemoryStats">window.JsMemoryStats</a> and in unhandled Worker exception diagnostics. If no name was supplied this value is an empty string; diagnostics display it as <b>&lt;unnamed&gt;</b>.</p></div>
+        <div class="description"><p>Immutable <a href="Worker.html#Worker">Worker</a> identity supplied through the <a href="Worker.html#Worker">Worker</a> constructor. The value is fixed for the <a href="Worker.html#Worker">Worker</a>'s lifetime. JSplitter reports the same name in <a href="window.html#JsMemoryStats">window.JsMemoryStats</a> and in unhandled <a href="Worker.html#Worker">Worker</a> exception diagnostics. If no name was supplied this value is an empty string; diagnostics display it as <b>&lt;unnamed&gt;</b>.</p></div>
         
         
         
@@ -546,7 +546,7 @@
         </header>
         <pre class="signature"><code>onerror: ?<a class="type-link" href="globals.html#WorkerErrorCallback">WorkerErrorCallback</a> = null</code></pre>
         
-        <div class="description"><p>Global error handler for uncaught Worker task exceptions. The callback receives an <a href="ErrorEvent.html#ErrorEvent">ErrorEvent</a> with the error text and Worker source location. When this handler or a Worker-global <b>error</b> listener is installed, the error is handled locally and is not forwarded to the parent Worker.</p></div>
+        <div class="description"><p>Global error handler for uncaught <a href="Worker.html#Worker">Worker</a> task exceptions. The callback receives an <a href="ErrorEvent.html#ErrorEvent">ErrorEvent</a> with the error text and <a href="Worker.html#Worker">Worker</a> source location. When this handler or a <a href="Worker.html#Worker">Worker</a>-global <b>error</b> listener is installed, the error is handled locally and is not forwarded to the parent <a href="Worker.html#Worker">Worker</a>.</p></div>
         
         
         
@@ -590,7 +590,7 @@
         </header>
         <pre class="signature"><code>onmessageerror: ?<a class="type-link" href="globals.html#WorkerMessageCallback">WorkerMessageCallback</a> = null</code></pre>
         
-        <div class="description"><p>Receives a <a href="MessageEvent.html#MessageEvent">MessageEvent</a> when a serialized parent message cannot be reconstructed by the Worker. <a href="MessageEvent.html#errorMessage">errorMessage</a> contains the reconstruction failure and <a href="MessageEvent.html#direction">direction</a> is <b>panel-to-worker</b>.</p></div>
+        <div class="description"><p>Receives a <a href="MessageEvent.html#MessageEvent">MessageEvent</a> when a serialized parent message cannot be reconstructed by the <a href="Worker.html#Worker">Worker</a>. <a href="MessageEvent.html#errorMessage">MessageEvent.errorMessage</a> contains the reconstruction failure and <a href="MessageEvent.html#direction">MessageEvent.direction</a> is <b>panel-to-worker</b>.</p></div>
         
         
         
@@ -656,7 +656,7 @@
         </header>
         <pre class="signature"><code>performance: Object</code></pre>
         
-        <div class="description"><p>Worker-local performance timeline.</p></div>
+        <div class="description"><p><a href="Worker.html#Worker">Worker</a>-local performance timeline.</p></div>
         
         
         
@@ -678,7 +678,7 @@
         </header>
         <pre class="signature"><code>self: <a class="type-link" href="WorkerGlobalScope.html#WorkerGlobalScope">WorkerGlobalScope</a></code></pre>
         
-        <div class="description"><p>The Worker global object itself.</p></div>
+        <div class="description"><p>The <a href="Worker.html#Worker">Worker</a> global object itself.</p></div>
         
         
         
@@ -700,7 +700,7 @@
         </header>
         <pre class="signature"><code>close()</code></pre>
         
-        <div class="description"><p>Requests Worker shutdown from inside the Worker after the current task completes. Use this when Worker code itself knows that no more event-loop work is needed.</p></div>
+        <div class="description"><p>Requests <a href="Worker.html#Worker">Worker</a> shutdown from inside the <a href="Worker.html#Worker">Worker</a> after the current task completes. Use this when <a href="Worker.html#Worker">Worker</a> code itself knows that no more event-loop work is needed.</p></div>
         
         
         
@@ -722,7 +722,7 @@
         </header>
         <pre class="signature"><code>postMessage(data, transfer)</code></pre>
         
-        <div class="description"><p>Serializes and sends a value from the Worker to its parent. Sender-side serialization and transfer-list validation are synchronous; successful delivery to the parent is asynchronous.</p></div>
+        <div class="description"><p>Serializes and sends a value from the <a href="Worker.html#Worker">Worker</a> to its parent. Sender-side serialization and transfer-list validation are synchronous; successful delivery to the parent is asynchronous.</p></div>
         
         <section class="member-section">
             <h3>Parameters</h3>
@@ -737,7 +737,7 @@
         
         <section class="member-section compact-section">
             <h3>Throws</h3>
-            <div><code><a class="type-link" href="globals.html#Error">Error</a></code> — <p>If the required data argument is omitted, the value cannot be structured-cloned, or the transfer list is invalid or cannot be committed. No message is queued and transferable source objects remain usable when this happens.</p></div>
+            <div><code><a class="type-link" href="globals.html#Error">Error</a></code> — <p>If the required <b>data</b> argument is omitted, the value cannot be structured-cloned, or the transfer list is invalid or cannot be committed. No message is queued and transferable source objects remain usable when this happens.</p></div>
         </section>
         
         

@@ -694,7 +694,7 @@
             <h3>Parameters</h3>
             <div class="table-wrap"><table class="params-table">
                 <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
-                <tbody><tr><td><code>playlistIndex</code></td><td><code>number</code></td><td></td></tr><tr><td><code>paths</code></td><td><code>Array&lt;string&gt;</code></td><td><p>An array of files/URLs</p></td></tr><tr><td><code>select = false</code><span class="mini-flag">optional</span></td><td><code>boolean</code></td><td><p>If true, the active playlist will be set to the playlistIndex, the items will be selected and focus will be set to the first new item.</p></td></tr></tbody>
+                <tbody><tr><td><code>playlistIndex</code></td><td><code>number</code></td><td></td></tr><tr><td><code>paths</code></td><td><code>Array&lt;string&gt;</code></td><td><p>An array of files/URLs</p></td></tr><tr><td><code>select = false</code><span class="mini-flag">optional</span></td><td><code>boolean</code></td><td><p>If true, the active playlist will be set to the <b>playlistIndex</b>, the items will be selected and focus will be set to the first new item.</p></td></tr></tbody>
             </table></div>
         </section>
         
@@ -903,8 +903,8 @@ plman.CreatePlaylist(plman.PlaylistCount, <span class="tok-string">&#39;my favou
         </header>
         <pre class="signature"><code>CreateTreeAutoPlaylist(playlistIndex, name, view, paths, query, sort, flags, separator)</code></pre>
         
-        <div class="description"><p>Creates an autoplaylist from selected branches of the Media Library. A track is included if its path, evaluated using the view pattern, starts with any selected path (complete labels, case-insensitive comparison).</p>
-<p>The view and paths are saved with the autoplaylist. Its contents update automatically as the Media Library changes, independently of the creating script or panel. JSplitter must remain installed.</p>
+        <div class="description"><p>Creates an autoplaylist from selected branches of the Media Library. A track is included if its path, evaluated using the <b>view</b> pattern, starts with any selected path (complete labels, case-insensitive comparison).</p>
+<p>The <b>view</b> and <b>paths</b> are saved with the autoplaylist. Its contents update automatically as the Media Library changes, independently of the creating script or panel. JSplitter must remain installed.</p>
 <p><b>Multivalue branching (View pattern only)</b><br>Supports the branching syntax of <a href="https://wiki.hydrogenaudio.org/index.php?title=Foobar2000%3ATitleformat_Album_List">Album List</a> and <a href="https://wiki.hydrogenaudio.org/index.php?title=Foobar2000%3AComponents%2FFacets_%28foo_facets%29#Multivalue_fields">Facets</a>, based on Columns UI Album List Panel. These extensions are not available in <a href="fb.html#TitleFormat">fb.TitleFormat</a>, the query or the sort pattern. The script must use equivalent branching rules and preprocess its own extensions.</p>
 <div class="table-wrap">
 <table>
@@ -922,8 +922,8 @@ plman.CreatePlaylist(plman.PlaylistCount, <span class="tok-string">&#39;my favou
 <p>Prefix variants default to <b>The</b> and <b>A</b>. Matching is case-insensitive and requires a following space; the first matching prefix is used. Custom prefixes can be supplied, e.g. <b>$meta_branch_swapprefix(artist,The,A,An,Les)</b>.</p>
 <p>For ARTIST values The Beatles and The Rolling Stones, <b>%&lt;artist&gt;%</b> matches either artist; the swap variant matches Beatles, The or Rolling Stones, The. Pass the resulting labels in <b>paths</b>. Tracks matching multiple paths are included only once.</p>
 <p>Multiple branching fields match combinations of their values. String functions such as $strcmp, $left and $cut may not work as expected with branching expressions (see Facets limitations). Missing <b>%&lt;FIELD&gt;%</b> produces the usual missing-field placeholder; branch functions report a missing field as not found.</p>
-<p><b>Hierarchy separator</b><br>The separator must match the view pattern and the script’s hierarchy. With the default <b>|</b>, pipes in metadata are protected (U+EFA0 is reserved). Custom separators must not occur in generated labels.</p>
-<p>The created playlist is not activated. Its query and sorting options can be edited via <a href="plman.html#ShowAutoPlaylistUI">plman.ShowAutoPlaylistUI</a>; the view and paths are read-only. For a query-only autoplaylist, see <a href="plman.html#CreateAutoPlaylist">plman.CreateAutoPlaylist</a>.</p></div>
+<p><b>Hierarchy separator</b><br>The <b>separator</b> must match the view pattern and the script’s hierarchy. With the default <b>|</b>, pipes in metadata are protected (U+EFA0 is reserved). Custom separators must not occur in generated labels.</p>
+<p>The created playlist is not activated. Its query and sorting options can be edited via <a href="plman.html#ShowAutoPlaylistUI">plman.ShowAutoPlaylistUI</a>; the <b>view</b> and <b>paths</b> are read-only. For a query-only autoplaylist, see <a href="plman.html#CreateAutoPlaylist">plman.CreateAutoPlaylist</a>.</p></div>
         
         <section class="member-section">
             <h3>Parameters</h3>
@@ -942,7 +942,7 @@ plman.CreatePlaylist(plman.PlaylistCount, <span class="tok-string">&#39;my favou
         
         <section class="member-section compact-section">
             <h3>Throws</h3>
-            <div><code><a class="type-link" href="globals.html#Error">Error</a></code> — <p>If the path definition, separator, flags, query or sort pattern is invalid, or the native client cannot be registered.</p></div>
+            <div><code><a class="type-link" href="globals.html#Error">Error</a></code> — <p>If the path definition, <b>separator</b>, <b>flags</b>, <b>query</b> or <b>sort</b> pattern is invalid, or the native client cannot be registered.</p></div>
         </section>
         
         
@@ -972,7 +972,7 @@ plman.CreateTreeAutoPlaylist(plman.PlaylistCount, <span class="tok-string">&#39;
         </header>
         <pre class="signature"><code>DuplicatePlaylist(playlistIndex, name)</code></pre>
         
-        <div class="description"><p>Note: the duplicated playlist gets inserted directly after the source playlistIndex.<br> It only duplicates playlist content, not the properties of the playlist (e.g. Autoplaylist).</p></div>
+        <div class="description"><p>Note: the duplicated playlist gets inserted directly after the source <b>playlistIndex</b>.<br> It only duplicates playlist content, not the properties of the playlist (e.g. Autoplaylist).</p></div>
         
         <section class="member-section">
             <h3>Parameters</h3>
@@ -1114,7 +1114,7 @@ plman.CreateTreeAutoPlaylist(plman.PlaylistCount, <span class="tok-string">&#39;
             <h3>Parameters</h3>
             <div class="table-wrap"><table class="params-table">
                 <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
-                <tbody><tr><td><code>name</code></td><td><code>string</code></td><td></td></tr><tr><td><code>unlocked</code></td><td><code>boolean</code></td><td><p>If true, locked playlists are ignored when looking for existing playlists. If false, the playlistIndex of any playlist with the matching name will be returned.</p></td></tr></tbody>
+                <tbody><tr><td><code>name</code></td><td><code>string</code></td><td></td></tr><tr><td><code>unlocked</code></td><td><code>boolean</code></td><td><p>If true, locked playlists are ignored when looking for existing playlists. If false, the <b>playlistIndex</b> of any playlist with the matching name will be returned.</p></td></tr></tbody>
             </table></div>
         </section>
         
@@ -1455,7 +1455,7 @@ plman.CreateTreeAutoPlaylist(plman.PlaylistCount, <span class="tok-string">&#39;
         
         <section class="member-section compact-section">
             <h3>Returns</h3>
-            <div><code>Array&lt;string&gt;</code> — <p>May contain the following:<br> - 'AddItems'<br> - 'RemoveItems'<br> - 'ReorderItems'<br> - 'ReplaceItems'<br> - 'RenamePlaylist'<br> - 'RemovePlaylist'<br> - 'ExecuteDefaultAction'</p></div>
+            <div><code>Array&lt;string&gt;</code> — <p>May contain the following:<br> - '<b>AddItems</b>'<br> - '<b>RemoveItems</b>'<br> - '<b>ReorderItems</b>'<br> - '<b>ReplaceItems</b>'<br> - '<b>RenamePlaylist</b>'<br> - '<b>RemovePlaylist</b>'<br> - '<b>ExecuteDefaultAction</b>'</p></div>
         </section>
         
         <section class="member-section compact-section">
@@ -1669,7 +1669,7 @@ plman.InsertPlaylistItems(ap, plman.PlaylistItemCount(ap), fb.GetLibraryItems())
         </header>
         <pre class="signature"><code>InsertPlaylistItemsFilter(playlistIndex, base, handle_list, select)</code></pre>
         
-        <div class="description"><p>Same as <a href="plman.html#InsertPlaylistItems">InsertPlaylistItems</a> except any duplicates contained in handle_list are removed.</p></div>
+        <div class="description"><p>Same as <a href="plman.html#InsertPlaylistItems">InsertPlaylistItems</a> except any duplicates contained in <b>handle_list</b> are removed.</p></div>
         
         <section class="member-section">
             <h3>Parameters</h3>
@@ -2502,7 +2502,7 @@ plman.SetPlaylistFocusItemByHandle(ap, handle);</code></pre>
             <h3>Parameters</h3>
             <div class="table-wrap"><table class="params-table">
                 <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
-                <tbody><tr><td><code>playlistIndex</code></td><td><code>number</code></td><td></td></tr><tr><td><code>lockedActions</code></td><td><code>Array&lt;string&gt;</code></td><td><p>May contain the following:<br> - 'AddItems'<br> - 'RemoveItems'<br> - 'ReorderItems'<br> - 'ReplaceItems'<br> - 'RenamePlaylist'<br> - 'RemovePlaylist'<br> - 'ExecuteDefaultAction'</p></td></tr></tbody>
+                <tbody><tr><td><code>playlistIndex</code></td><td><code>number</code></td><td></td></tr><tr><td><code>lockedActions</code></td><td><code>Array&lt;string&gt;</code></td><td><p>May contain the following:<br> - '<b>AddItems</b>'<br> - '<b>RemoveItems</b>'<br> - '<b>ReorderItems</b>'<br> - '<b>ReplaceItems</b>'<br> - '<b>RenamePlaylist</b>'<br> - '<b>RemovePlaylist</b>'<br> - '<b>ExecuteDefaultAction</b>'</p></td></tr></tbody>
             </table></div>
         </section>
         

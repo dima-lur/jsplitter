@@ -271,12 +271,14 @@ float4 main(VS_OUTPUT input) : SV_Target {
     float2 warped = MeshUV(uvOriginal,size,frameStep*.5);
     float2 uv = input.texelSpacePos.xy + (warped - uvOriginal);
     float step30 = max(frameStep * 0.5, 0.0005);
-    float feather = 8.0 * length(1.0 / size) * step30;
-    float3 result = HistoryWrapped(uv);
-    result = max(result, HistoryWrapped((uv - 0.5) * (1.0 - feather) + 0.5));
+    // Sliding the two side taps apart makes their maximum pulse at 30 Hz.
+    // Move all three with the mesh and fade in the full-radius contribution.
+    float feather = 8.0 * length(1.0 / size);
+    float3 center = HistoryWrapped(uv);
+    float3 result = max(center, HistoryWrapped((uv - 0.5) * (1.0 - feather) + 0.5));
     result = max(result, HistoryWrapped((uv - 0.5) * (1.0 + feather) + 0.5));
-    result -= 0.034 * step30;
-    return float4(saturate(result), 1.0);
+    float3 target = saturate(result - 0.034);
+    return float4(lerp(target, center, 1.0 - step30), 1.0);
 }`;
 
     const post = `

@@ -683,8 +683,7 @@ window.DlgCode = <span class="tok-number">0x0004</span>;
     <span class="tok-keyword">return</span> ms &lt; <span class="tok-number">1000</span> ? ms.toFixed(<span class="tok-number">1</span>) : ms.toFixed(<span class="tok-number">0</span>);
 }
 
-<span class="tok-comment">// The native HLSL -&gt; DXBC LRU is process-wide, not local to this panel.</span>
-<span class="tok-comment">// Its defaults are 128 entries and 16 MiB; inspect without overriding them.</span>
+<span class="tok-comment">// All panels share the native shader cache. Display its current limits without changing them.</span>
 <span class="tok-keyword">function</span> cacheStats() {
     <span class="tok-keyword">const</span> now = Date.now();
     <span class="tok-keyword">if</span> (!shaderCacheSnapshot || now - shaderCacheSampleTime &gt;= <span class="tok-number">400</span>) {
