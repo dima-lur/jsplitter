@@ -10,7 +10,7 @@
 function HttpTask() {
     /**
      * Promise for the operation's result. Resolves to a {@link HttpResponse} for {@link http.RequestAsync RequestAsync} or a {@link HttpDownloadResponse} for {@link http.DownloadAsync DownloadAsync}.<br>
-     * Cancellation rejects with an Error whose <b>name</b> is <b>AbortError</b>. Other native operation failures reject with <b>NetworkError</b>. Both include a numeric <b>Status</b> property (0 when no HTTP status is available). If {@link HttpOptions.OnProgress OnProgress} throws, the Promise rejects with the thrown value instead.<br>
+     * Cancellation rejects with an {@link Error} whose {@link Error.name name} is <b>AbortError</b>. Other native operation failures reject with <b>NetworkError</b>. Both include a numeric <b>Status</b> property (0 when no HTTP status is available). If {@link HttpOptions.OnProgress OnProgress} throws, the Promise rejects with the thrown value instead.<br>
      * A final native {@link HttpTask#State State} can be visible before this Promise settles. Use {@link HttpTask#Result Result} as the authoritative completion notification in JavaScript; {@link HttpTask#State State} describes the native operation, not the success of JavaScript progress handling.
      *
      * @type {Promise.<(HttpResponse|HttpDownloadResponse)>}

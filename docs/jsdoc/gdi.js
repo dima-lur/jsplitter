@@ -1,8 +1,8 @@
 ﻿/**
- * {@link window.DrawMode DrawMode}-aware graphics facade. With {@link window.DrawMode} set to <b>0</b> its resource factories use GDI+; with {@link window.DrawMode} set to <b>1</b> they create the corresponding Direct2D resources instead. A Worker uses the {@link window.DrawMode DrawMode} captured when that Worker is created, so the same <b>gdi.*</b> calls match the parent panel graphics backend.
+ * {@link window.DrawMode DrawMode}-aware graphics facade. With {@link window.DrawMode} set to <b>0</b> its resource factories use GDI+; with {@link window.DrawMode} set to <b>1</b> they create the corresponding Direct2D resources instead. A {@link Worker} uses the {@link window.DrawMode DrawMode} captured when that {@link Worker} is created, so the same {@link gdi} calls match the parent panel graphics backend.
  *
- * Most resource factories throw on failure; Image and LoadSVG return null for ordinary file/decode failures.
- * In Direct2D mode these methods delegate to d2d.* and return Direct2D objects, with the same creation/error semantics as the corresponding d2d method.
+ * Most resource factories throw on failure; {@link gdi.Image Image} and {@link gdi.LoadSVG LoadSVG} return null for ordinary file/decode failures.
+ * In Direct2D mode these methods delegate to {@link d2d} and follow the same rules for object creation and error handling.
  * @namespace
  * @worker
  */
@@ -10,21 +10,21 @@ let gdi = {
 
     /**
      * Creates a drawing brush of the specified type. The meaning of the brush's input parameters depends on its type.<br>
-     * For type == {@link module:Flags.BrushType BrushType.Solid}:<br>
-     * - param1: brush colour in ARGB<br>
-     * For type == {@link module:Flags.BrushType BrushType.LinearGradient}:<br>
-     * - param1: start point coords of linear gradient in form of Array(2) (for ex.: [0, 0])<br>
-     * - param2: end point coords of linear gradient in form of Array(2) (for ex.: [100, 0])<br>
-     * - param3: gradient stops specified as an array with alternating position and color values for each stop (for ex.: [0.0, 0xFF000000, 0.5, 0xFFFF0000, 1.0, 0xFFFFFFFF])<br>
-     * - param4: wrap mode responsible for how the gradient is repeated when drawing. See {@link module:Flags.BrushWrapMode BrushWrapMode}. Default is {@link module:Flags.BrushWrapMode BrushWrapMode.Tile}<br>
-     * For type == {@link module:Flags.BrushType BrushType.RadialGradient}:<br>
-     * - param1: center point coords of radial gradient in form of Array(2) (for ex.: [50, 50])<br>
-     * - param2: radius values for X and Y axes in form of Array(2) (for ex.: [50, 50])<br>
-     * - param3: gradient stops specified as an array with alternating position and color values for each stop (for ex.: [0.0, 0xFF000000, 0.5, 0xFFFF0000, 1.0, 0xFFFFFFFF])<br>
-     * - param4: wrap mode responsible for how the gradient is repeated when drawing. See {@link module:Flags.BrushWrapMode BrushWrapMode}. Default is {@link module:Flags.BrushWrapMode BrushWrapMode.Tile}<br>
-     * For type == {@link module:Flags.BrushType BrushType.Bitmap}:<br>
-     * - param1: {@link GdiBitmap GdiBitmap} object used for drawing by brush<br>
-     * - param2: wrap mode responsible for how the image is repeated when drawing. See {@link module:Flags.BrushWrapMode BrushWrapMode}
+     * For <b>type</b> == {@link module:Flags.BrushType BrushType.Solid}:<br>
+     * - <b>param1</b>: brush colour in ARGB<br>
+     * For <b>type</b> == {@link module:Flags.BrushType BrushType.LinearGradient}:<br>
+     * - <b>param1</b>: start point coords of linear gradient in form of Array(2) (for ex.: [0, 0])<br>
+     * - <b>param2</b>: end point coords of linear gradient in form of Array(2) (for ex.: [100, 0])<br>
+     * - <b>param3</b>: gradient stops specified as an array with alternating position and color values for each stop (for ex.: [0.0, 0xFF000000, 0.5, 0xFFFF0000, 1.0, 0xFFFFFFFF])<br>
+     * - <b>param4</b>: wrap mode responsible for how the gradient is repeated when drawing. See {@link module:Flags.BrushWrapMode BrushWrapMode}. Default is {@link module:Flags.BrushWrapMode BrushWrapMode.Tile}<br>
+     * For <b>type</b> == {@link module:Flags.BrushType BrushType.RadialGradient}:<br>
+     * - <b>param1</b>: center point coords of radial gradient in form of Array(2) (for ex.: [50, 50])<br>
+     * - <b>param2</b>: radius values for X and Y axes in form of Array(2) (for ex.: [50, 50])<br>
+     * - <b>param3</b>: gradient stops specified as an array with alternating position and color values for each stop (for ex.: [0.0, 0xFF000000, 0.5, 0xFFFF0000, 1.0, 0xFFFFFFFF])<br>
+     * - <b>param4</b>: wrap mode responsible for how the gradient is repeated when drawing. See {@link module:Flags.BrushWrapMode BrushWrapMode}. Default is {@link module:Flags.BrushWrapMode BrushWrapMode.Tile}<br>
+     * For <b>type</b> == {@link module:Flags.BrushType BrushType.Bitmap}:<br>
+     * - <b>param1</b>: {@link GdiBitmap GdiBitmap} object used for drawing by brush<br>
+     * - <b>param2</b>: wrap mode responsible for how the image is repeated when drawing. See {@link module:Flags.BrushWrapMode BrushWrapMode}
      * 
      * @param {BrushType} type
      * @param {*} param1
@@ -62,7 +62,7 @@ let gdi = {
      *   "rgb24"   24bpp RGB<br>
      * @returns {GdiBitmap|D2DBitmap} The created bitmap for the active backend; not null on creation failure.
      * 
-     * @throws {Error} If pixelData is not a non-empty Uint8Array, the pixel data/format is invalid, or bitmap creation fails (including Direct2D initialization failures when using that backend).
+     * @throws {Error} If <b>pixelData</b> is not a non-empty Uint8Array, the pixel data/format is invalid, or bitmap creation fails (including Direct2D initialization failures when using that backend).
      * @sourceFile ../../component/samples/basic/CreateImageFromPixelData.js
      * @worker
      */
@@ -137,7 +137,7 @@ let gdi = {
      * Relative filesystem paths are resolved as described in {@link utils.ReadTextFile}. Raw SVG/XML strings are used as-is.
      *
      * @param {string} path_or_xml string containing SVG file path or raw XML
-     * @param {number=} [max_width=0] If specified rasterizes with width = max_width and height according to the proportions, otherwise uses "width" and "height" attributes in SVG header if exist
+     * @param {number=} [max_width=0] If specified rasterizes with width = <b>max_width</b> and height according to the proportions, otherwise uses "width" and "height" attributes in SVG header if exist
      * @return {?(GdiBitmap|D2DBitmap)} Rasterized bitmap for the active backend, or null on an ordinary SVG load/decode failure.
      * 
      * @example
