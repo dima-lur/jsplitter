@@ -549,7 +549,7 @@
                 <div class="eyebrow"><span class="kind kind-function">function</span></div>
                 <h2><a class="anchor" href="#on_button_click">on_button_click</a></h2>
             </div>
-            <div class="source-location">Callbacks.js:682</div>
+            <div class="source-location">Callbacks.js:687</div>
         </header>
         <pre class="signature"><code>on_button_click(id)</code></pre>
         
@@ -680,7 +680,7 @@
                 <div class="eyebrow"><span class="kind kind-function">function</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
                 <h2><a class="anchor" href="#on_download_file_done">on_download_file_done</a></h2>
             </div>
-            <div class="source-location">Callbacks.js:715</div>
+            <div class="source-location">Callbacks.js:720</div>
         </header>
         <pre class="signature"><code>on_download_file_done(path, success, error_text)</code></pre>
         
@@ -936,7 +936,7 @@
                 <div class="eyebrow"><span class="kind kind-function">function</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
                 <h2><a class="anchor" href="#on_get_folder_size_done">on_get_folder_size_done</a></h2>
             </div>
-            <div class="source-location">Callbacks.js:790</div>
+            <div class="source-location">Callbacks.js:795</div>
         </header>
         <pre class="signature"><code>on_get_folder_size_done(task_id, success, size, error_text)</code></pre>
         
@@ -965,7 +965,7 @@
                 <div class="eyebrow"><span class="kind kind-function">function</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
                 <h2><a class="anchor" href="#on_http_request_done">on_http_request_done</a></h2>
             </div>
-            <div class="source-location">Callbacks.js:748</div>
+            <div class="source-location">Callbacks.js:753</div>
         </header>
         <pre class="signature"><code>on_http_request_done(task_id, success, response_text, status, response_headers)</code></pre>
         
@@ -1311,7 +1311,7 @@
                 <div class="eyebrow"><span class="kind kind-function">function</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
                 <h2><a class="anchor" href="#on_locations_added">on_locations_added</a></h2>
             </div>
-            <div class="source-location">Callbacks.js:726</div>
+            <div class="source-location">Callbacks.js:731</div>
         </header>
         <pre class="signature"><code>on_locations_added(task_id, handles)</code></pre>
         
@@ -1825,26 +1825,27 @@
     <article class="api-item" id="on_notify_data" data-kind="function" data-name="on_notify_data">
         <header class="api-item-header">
             <div>
-                <div class="eyebrow"><span class="kind kind-function">function</span><span class="flag deprecated">deprecated</span></div>
+                <div class="eyebrow"><span class="kind kind-function">function</span></div>
                 <h2><a class="anchor" href="#on_notify_data">on_notify_data</a></h2>
             </div>
             <div class="source-location">Callbacks.js:418</div>
         </header>
         <pre class="signature"><code>on_notify_data(name, info)</code></pre>
-        <div class="notice notice-deprecated"><b>Deprecated.</b> <p>A future release of JSplitter will remove this callback along with <a href="window.html#NotifyOthers">window.NotifyOthers</a>. Migrate receivers to <a href="BroadcastChannel.html#onmessage">BroadcastChannel.onmessage</a>.</p></div>
-        <div class="description"><p>Called synchronously when another panel invokes <a href="window.html#NotifyOthers">window.NotifyOthers</a>.</p>
+        
+        <div class="description"><p>Called <b>synchronously</b> when another panel invokes <a href="window.html#NotifyOthers">window.NotifyOthers</a>.</p>
 <div class="doc-note warning">
-    <b>Shared data in existing scripts</b><br>
-    Do not modify <b>info</b>. It is shared between panels and is valid only during this callback.
-    To retain a value, copy it before returning. This also applies to properties such as <a href="FbMetadbHandle.html#Path">FbMetadbHandle.Path</a>.<br>
-    Use <b>String(info)</b> for strings, <b>JSON.parse(JSON.stringify(info))</b> for JSON data or a copy constructor for supported objects such as <a href="GdiBitmap.html#GdiBitmap">GdiBitmap</a> and <a href="FbMetadbHandleList.html#FbMetadbHandleList">FbMetadbHandleList</a>.
-</div></div>
+    <b>Planned change to asynchronous delivery</b><br>
+    In a future release, this callback will run after the sender's call returns. Each receiver will get its own structured clone of <b>info</b>.
+    To return a result, send a separate notification. Changing a field on the received object will no longer update the sender's object.
+    See <a href="window.html#NotifyOthers">window.NotifyOthers</a> for examples of both delivery models.
+</div>
+<p><b>Current behavior.</b> Treat <b>info</b> as read-only. Object references are shared and are valid only during this callback. Copy any data you need to keep before returning, including properties such as <a href="FbMetadbHandle.html#Path">FbMetadbHandle.Path</a>. Use <b>String(info)</b> for strings, <b>JSON.parse(JSON.stringify(info))</b> for JSON data or a copy constructor for supported objects such as <a href="GdiBitmap.html#GdiBitmap">GdiBitmap</a> and <a href="FbMetadbHandleList.html#FbMetadbHandleList">FbMetadbHandleList</a>.</p></div>
         
         <section class="member-section">
             <h3>Parameters</h3>
             <div class="table-wrap"><table class="params-table">
                 <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
-                <tbody><tr><td><code>name</code></td><td><code>string</code></td><td><p>Notification name.</p></td></tr><tr><td><code>info</code></td><td><code>*</code></td><td><p>Data shared with the sending panel and other receivers.</p></td></tr></tbody>
+                <tbody><tr><td><code>name</code></td><td><code>string</code></td><td><p>Notification name.</p></td></tr><tr><td><code>info</code></td><td><code>*</code></td><td><p>Data sent by the other panel.</p></td></tr></tbody>
             </table></div>
         </section>
         
@@ -1855,9 +1856,10 @@
         
         <section class="member-section">
             <h3>Example</h3>
-            <pre class="example"><code><span class="tok-comment">// Receive notifications in another panel using the same channel name.</span>
-<span class="tok-keyword">const</span> channel = <span class="tok-keyword">new</span> BroadcastChannel(<span class="tok-string">&#39;titleChanged&#39;</span>);
-channel.onmessage = event =&gt; console.log(event.data.title);</code></pre>
+            <pre class="example"><code><span class="tok-comment">// Panel B replies to the request in the window.NotifyOthers example.</span>
+<span class="tok-keyword">function</span> on_notify_data(name, info) {
+    <span class="tok-keyword">if</span> (name === <span class="tok-string">&#39;demo.getWidth&#39;</span>) window.NotifyOthers(<span class="tok-string">&#39;demo.width&#39;</span>, window.Width);
+}</code></pre>
         </section>
         
         
@@ -1869,7 +1871,7 @@ channel.onmessage = event =&gt; console.log(event.data.title);</code></pre>
                 <div class="eyebrow"><span class="kind kind-function">function</span></div>
                 <h2><a class="anchor" href="#on_output_device_changed">on_output_device_changed</a></h2>
             </div>
-            <div class="source-location">Callbacks.js:438</div>
+            <div class="source-location">Callbacks.js:443</div>
         </header>
         <pre class="signature"><code>on_output_device_changed()</code></pre>
         
@@ -1891,7 +1893,7 @@ channel.onmessage = event =&gt; console.log(event.data.title);</code></pre>
                 <div class="eyebrow"><span class="kind kind-function">function</span></div>
                 <h2><a class="anchor" href="#on_paint">on_paint</a></h2>
             </div>
-            <div class="source-location">Callbacks.js:446</div>
+            <div class="source-location">Callbacks.js:451</div>
         </header>
         <pre class="signature"><code>on_paint(gr, x, y, width, height, rects)</code></pre>
         
@@ -1924,7 +1926,7 @@ channel.onmessage = event =&gt; console.log(event.data.title);</code></pre>
                 <div class="eyebrow"><span class="kind kind-function">function</span></div>
                 <h2><a class="anchor" href="#on_panel_mouse_enter">on_panel_mouse_enter</a></h2>
             </div>
-            <div class="source-location">Callbacks.js:688</div>
+            <div class="source-location">Callbacks.js:693</div>
         </header>
         <pre class="signature"><code>on_panel_mouse_enter(name)</code></pre>
         
@@ -1953,7 +1955,7 @@ channel.onmessage = event =&gt; console.log(event.data.title);</code></pre>
                 <div class="eyebrow"><span class="kind kind-function">function</span></div>
                 <h2><a class="anchor" href="#on_panel_mouse_leave">on_panel_mouse_leave</a></h2>
             </div>
-            <div class="source-location">Callbacks.js:707</div>
+            <div class="source-location">Callbacks.js:712</div>
         </header>
         <pre class="signature"><code>on_panel_mouse_leave(name)</code></pre>
         
@@ -1982,7 +1984,7 @@ channel.onmessage = event =&gt; console.log(event.data.title);</code></pre>
                 <div class="eyebrow"><span class="kind kind-function">function</span></div>
                 <h2><a class="anchor" href="#on_panel_mouse_move">on_panel_mouse_move</a></h2>
             </div>
-            <div class="source-location">Callbacks.js:696</div>
+            <div class="source-location">Callbacks.js:701</div>
         </header>
         <pre class="signature"><code>on_panel_mouse_move(name, x, y, mask)</code></pre>
         
@@ -2011,7 +2013,7 @@ channel.onmessage = event =&gt; console.log(event.data.title);</code></pre>
                 <div class="eyebrow"><span class="kind kind-function">function</span></div>
                 <h2><a class="anchor" href="#on_playback_dynamic_info">on_playback_dynamic_info</a></h2>
             </div>
-            <div class="source-location">Callbacks.js:477</div>
+            <div class="source-location">Callbacks.js:482</div>
         </header>
         <pre class="signature"><code>on_playback_dynamic_info()</code></pre>
         
@@ -2033,7 +2035,7 @@ channel.onmessage = event =&gt; console.log(event.data.title);</code></pre>
                 <div class="eyebrow"><span class="kind kind-function">function</span></div>
                 <h2><a class="anchor" href="#on_playback_dynamic_info_track">on_playback_dynamic_info_track</a></h2>
             </div>
-            <div class="source-location">Callbacks.js:484</div>
+            <div class="source-location">Callbacks.js:489</div>
         </header>
         <pre class="signature"><code>on_playback_dynamic_info_track()</code></pre>
         
@@ -2055,7 +2057,7 @@ channel.onmessage = event =&gt; console.log(event.data.title);</code></pre>
                 <div class="eyebrow"><span class="kind kind-function">function</span></div>
                 <h2><a class="anchor" href="#on_playback_edited">on_playback_edited</a></h2>
             </div>
-            <div class="source-location">Callbacks.js:492</div>
+            <div class="source-location">Callbacks.js:497</div>
         </header>
         <pre class="signature"><code>on_playback_edited(handle)</code></pre>
         
@@ -2084,7 +2086,7 @@ channel.onmessage = event =&gt; console.log(event.data.title);</code></pre>
                 <div class="eyebrow"><span class="kind kind-function">function</span></div>
                 <h2><a class="anchor" href="#on_playback_follow_cursor_changed">on_playback_follow_cursor_changed</a></h2>
             </div>
-            <div class="source-location">Callbacks.js:469</div>
+            <div class="source-location">Callbacks.js:474</div>
         </header>
         <pre class="signature"><code>on_playback_follow_cursor_changed(state)</code></pre>
         
@@ -2113,7 +2115,7 @@ channel.onmessage = event =&gt; console.log(event.data.title);</code></pre>
                 <div class="eyebrow"><span class="kind kind-function">function</span></div>
                 <h2><a class="anchor" href="#on_playback_new_track">on_playback_new_track</a></h2>
             </div>
-            <div class="source-location">Callbacks.js:501</div>
+            <div class="source-location">Callbacks.js:506</div>
         </header>
         <pre class="signature"><code>on_playback_new_track(handle)</code></pre>
         
@@ -2142,7 +2144,7 @@ channel.onmessage = event =&gt; console.log(event.data.title);</code></pre>
                 <div class="eyebrow"><span class="kind kind-function">function</span></div>
                 <h2><a class="anchor" href="#on_playback_order_changed">on_playback_order_changed</a></h2>
             </div>
-            <div class="source-location">Callbacks.js:509</div>
+            <div class="source-location">Callbacks.js:514</div>
         </header>
         <pre class="signature"><code>on_playback_order_changed(new_order_index)</code></pre>
         
@@ -2171,7 +2173,7 @@ channel.onmessage = event =&gt; console.log(event.data.title);</code></pre>
                 <div class="eyebrow"><span class="kind kind-function">function</span></div>
                 <h2><a class="anchor" href="#on_playback_pause">on_playback_pause</a></h2>
             </div>
-            <div class="source-location">Callbacks.js:517</div>
+            <div class="source-location">Callbacks.js:522</div>
         </header>
         <pre class="signature"><code>on_playback_pause(state)</code></pre>
         
@@ -2200,7 +2202,7 @@ channel.onmessage = event =&gt; console.log(event.data.title);</code></pre>
                 <div class="eyebrow"><span class="kind kind-function">function</span></div>
                 <h2><a class="anchor" href="#on_playback_queue_changed">on_playback_queue_changed</a></h2>
             </div>
-            <div class="source-location">Callbacks.js:523</div>
+            <div class="source-location">Callbacks.js:528</div>
         </header>
         <pre class="signature"><code>on_playback_queue_changed(origin)</code></pre>
         
@@ -2229,7 +2231,7 @@ channel.onmessage = event =&gt; console.log(event.data.title);</code></pre>
                 <div class="eyebrow"><span class="kind kind-function">function</span></div>
                 <h2><a class="anchor" href="#on_playback_seek">on_playback_seek</a></h2>
             </div>
-            <div class="source-location">Callbacks.js:529</div>
+            <div class="source-location">Callbacks.js:534</div>
         </header>
         <pre class="signature"><code>on_playback_seek(time)</code></pre>
         
@@ -2258,7 +2260,7 @@ channel.onmessage = event =&gt; console.log(event.data.title);</code></pre>
                 <div class="eyebrow"><span class="kind kind-function">function</span></div>
                 <h2><a class="anchor" href="#on_playback_starting">on_playback_starting</a></h2>
             </div>
-            <div class="source-location">Callbacks.js:535</div>
+            <div class="source-location">Callbacks.js:540</div>
         </header>
         <pre class="signature"><code>on_playback_starting(cmd, is_paused)</code></pre>
         
@@ -2287,7 +2289,7 @@ channel.onmessage = event =&gt; console.log(event.data.title);</code></pre>
                 <div class="eyebrow"><span class="kind kind-function">function</span></div>
                 <h2><a class="anchor" href="#on_playback_stop">on_playback_stop</a></h2>
             </div>
-            <div class="source-location">Callbacks.js:553</div>
+            <div class="source-location">Callbacks.js:558</div>
         </header>
         <pre class="signature"><code>on_playback_stop(reason)</code></pre>
         
@@ -2316,7 +2318,7 @@ channel.onmessage = event =&gt; console.log(event.data.title);</code></pre>
                 <div class="eyebrow"><span class="kind kind-function">function</span></div>
                 <h2><a class="anchor" href="#on_playback_time">on_playback_time</a></h2>
             </div>
-            <div class="source-location">Callbacks.js:559</div>
+            <div class="source-location">Callbacks.js:564</div>
         </header>
         <pre class="signature"><code>on_playback_time(time)</code></pre>
         
@@ -2345,7 +2347,7 @@ channel.onmessage = event =&gt; console.log(event.data.title);</code></pre>
                 <div class="eyebrow"><span class="kind kind-function">function</span></div>
                 <h2><a class="anchor" href="#on_playlist_item_ensure_visible">on_playlist_item_ensure_visible</a></h2>
             </div>
-            <div class="source-location">Callbacks.js:567</div>
+            <div class="source-location">Callbacks.js:572</div>
         </header>
         <pre class="signature"><code>on_playlist_item_ensure_visible(playlistIndex, playlistItemIndex)</code></pre>
         
@@ -2374,7 +2376,7 @@ channel.onmessage = event =&gt; console.log(event.data.title);</code></pre>
                 <div class="eyebrow"><span class="kind kind-function">function</span></div>
                 <h2><a class="anchor" href="#on_playlist_items_added">on_playlist_items_added</a></h2>
             </div>
-            <div class="source-location">Callbacks.js:574</div>
+            <div class="source-location">Callbacks.js:579</div>
         </header>
         <pre class="signature"><code>on_playlist_items_added(playlistIndex)</code></pre>
         
@@ -2403,7 +2405,7 @@ channel.onmessage = event =&gt; console.log(event.data.title);</code></pre>
                 <div class="eyebrow"><span class="kind kind-function">function</span></div>
                 <h2><a class="anchor" href="#on_playlist_items_removed">on_playlist_items_removed</a></h2>
             </div>
-            <div class="source-location">Callbacks.js:580</div>
+            <div class="source-location">Callbacks.js:585</div>
         </header>
         <pre class="signature"><code>on_playlist_items_removed(playlistIndex, new_count)</code></pre>
         
@@ -2432,7 +2434,7 @@ channel.onmessage = event =&gt; console.log(event.data.title);</code></pre>
                 <div class="eyebrow"><span class="kind kind-function">function</span></div>
                 <h2><a class="anchor" href="#on_playlist_items_reordered">on_playlist_items_reordered</a></h2>
             </div>
-            <div class="source-location">Callbacks.js:587</div>
+            <div class="source-location">Callbacks.js:592</div>
         </header>
         <pre class="signature"><code>on_playlist_items_reordered(playlistIndex)</code></pre>
         
@@ -2461,7 +2463,7 @@ channel.onmessage = event =&gt; console.log(event.data.title);</code></pre>
                 <div class="eyebrow"><span class="kind kind-function">function</span></div>
                 <h2><a class="anchor" href="#on_playlist_items_selection_change">on_playlist_items_selection_change</a></h2>
             </div>
-            <div class="source-location">Callbacks.js:595</div>
+            <div class="source-location">Callbacks.js:600</div>
         </header>
         <pre class="signature"><code>on_playlist_items_selection_change()</code></pre>
         
@@ -2483,7 +2485,7 @@ channel.onmessage = event =&gt; console.log(event.data.title);</code></pre>
                 <div class="eyebrow"><span class="kind kind-function">function</span></div>
                 <h2><a class="anchor" href="#on_playlist_stop_after_current_changed">on_playlist_stop_after_current_changed</a></h2>
             </div>
-            <div class="source-location">Callbacks.js:602</div>
+            <div class="source-location">Callbacks.js:607</div>
         </header>
         <pre class="signature"><code>on_playlist_stop_after_current_changed(state)</code></pre>
         
@@ -2512,7 +2514,7 @@ channel.onmessage = event =&gt; console.log(event.data.title);</code></pre>
                 <div class="eyebrow"><span class="kind kind-function">function</span></div>
                 <h2><a class="anchor" href="#on_playlist_switch">on_playlist_switch</a></h2>
             </div>
-            <div class="source-location">Callbacks.js:610</div>
+            <div class="source-location">Callbacks.js:615</div>
         </header>
         <pre class="signature"><code>on_playlist_switch()</code></pre>
         
@@ -2534,7 +2536,7 @@ channel.onmessage = event =&gt; console.log(event.data.title);</code></pre>
                 <div class="eyebrow"><span class="kind kind-function">function</span></div>
                 <h2><a class="anchor" href="#on_playlists_changed">on_playlists_changed</a></h2>
             </div>
-            <div class="source-location">Callbacks.js:615</div>
+            <div class="source-location">Callbacks.js:620</div>
         </header>
         <pre class="signature"><code>on_playlists_changed()</code></pre>
         
@@ -2556,7 +2558,7 @@ channel.onmessage = event =&gt; console.log(event.data.title);</code></pre>
                 <div class="eyebrow"><span class="kind kind-function">function</span></div>
                 <h2><a class="anchor" href="#on_replaygain_mode_changed">on_replaygain_mode_changed</a></h2>
             </div>
-            <div class="source-location">Callbacks.js:625</div>
+            <div class="source-location">Callbacks.js:630</div>
         </header>
         <pre class="signature"><code>on_replaygain_mode_changed(new_mode)</code></pre>
         
@@ -2585,7 +2587,7 @@ channel.onmessage = event =&gt; console.log(event.data.title);</code></pre>
                 <div class="eyebrow"><span class="kind kind-function">function</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
                 <h2><a class="anchor" href="#on_run_cmd_async_done">on_run_cmd_async_done</a></h2>
             </div>
-            <div class="source-location">Callbacks.js:769</div>
+            <div class="source-location">Callbacks.js:774</div>
         </header>
         <pre class="signature"><code>on_run_cmd_async_done(task_id, success, exit_code, stdout, stderr)</code></pre>
         
@@ -2614,7 +2616,7 @@ channel.onmessage = event =&gt; console.log(event.data.title);</code></pre>
                 <div class="eyebrow"><span class="kind kind-function">function</span></div>
                 <h2><a class="anchor" href="#on_script_unload">on_script_unload</a></h2>
             </div>
-            <div class="source-location">Callbacks.js:633</div>
+            <div class="source-location">Callbacks.js:638</div>
         </header>
         <pre class="signature"><code>on_script_unload()</code></pre>
         
@@ -2636,7 +2638,7 @@ channel.onmessage = event =&gt; console.log(event.data.title);</code></pre>
                 <div class="eyebrow"><span class="kind kind-function">function</span></div>
                 <h2><a class="anchor" href="#on_selection_changed">on_selection_changed</a></h2>
             </div>
-            <div class="source-location">Callbacks.js:647</div>
+            <div class="source-location">Callbacks.js:652</div>
         </header>
         <pre class="signature"><code>on_selection_changed()</code></pre>
         
@@ -2658,7 +2660,7 @@ channel.onmessage = event =&gt; console.log(event.data.title);</code></pre>
                 <div class="eyebrow"><span class="kind kind-function">function</span></div>
                 <h2><a class="anchor" href="#on_size">on_size</a></h2>
             </div>
-            <div class="source-location">Callbacks.js:654</div>
+            <div class="source-location">Callbacks.js:659</div>
         </header>
         <pre class="signature"><code>on_size(width, height)</code></pre>
         
@@ -2687,7 +2689,7 @@ channel.onmessage = event =&gt; console.log(event.data.title);</code></pre>
                 <div class="eyebrow"><span class="kind kind-function">function</span></div>
                 <h2><a class="anchor" href="#on_visibility_changed">on_visibility_changed</a></h2>
             </div>
-            <div class="source-location">Callbacks.js:665</div>
+            <div class="source-location">Callbacks.js:670</div>
         </header>
         <pre class="signature"><code>on_visibility_changed(is_visible)</code></pre>
         
@@ -2716,7 +2718,7 @@ channel.onmessage = event =&gt; console.log(event.data.title);</code></pre>
                 <div class="eyebrow"><span class="kind kind-function">function</span></div>
                 <h2><a class="anchor" href="#on_volume_change">on_volume_change</a></h2>
             </div>
-            <div class="source-location">Callbacks.js:676</div>
+            <div class="source-location">Callbacks.js:681</div>
         </header>
         <pre class="signature"><code>on_volume_change(val)</code></pre>
         
@@ -2745,7 +2747,7 @@ channel.onmessage = event =&gt; console.log(event.data.title);</code></pre>
                 <div class="eyebrow"><span class="kind kind-function">function</span></div>
                 <h2><a class="anchor" href="#PerformanceObserverCallback">PerformanceObserverCallback</a></h2>
             </div>
-            <div class="source-location">Callbacks.js:761</div>
+            <div class="source-location">Callbacks.js:766</div>
         </header>
         <pre class="signature"><code>PerformanceObserverCallback(entries, observer)</code></pre>
         

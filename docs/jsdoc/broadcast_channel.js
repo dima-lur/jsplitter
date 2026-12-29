@@ -12,12 +12,11 @@
  * {@link BroadcastChannel BroadcastChannel} is the recommended API for new many-to-many communication between independent JSplitter panels and Workers. Every open channel with the same name participates in the same process-wide JSplitter namespace. A sender publishes a value with {@link BroadcastChannel#postMessage postMessage}, and every other currently open channel with that name receives a {@link MessageEvent}. The sending channel itself does not receive its own message.<br>
  *
  * Unlike {@link Worker#postMessage Worker.postMessage}, which addresses one specific {@link Worker} owned by one panel, {@link BroadcastChannel BroadcastChannel} is intentionally decoupled: the sender does not need to know which panels or Workers are listening.
- * <div class="doc-note warning">
- *     <b>Migrating from</b> {@link window.NotifyOthers}<br>
- *     A future release of JSplitter will remove {@link window.NotifyOthers} and {@link module:Callbacks.on_notify_data on_notify_data}.
- *     Replace both ends of the synchronous notification with channels that share the same name.
- *     {@link BroadcastChannel} delivers a separate copy to each receiver asynchronously.
- *     If the sender needs a result, have the receiver send a reply and handle it in {@link BroadcastChannel#onmessage onmessage}.
+ * <div class="doc-note">
+ *     <b>Compatibility with {@link window.NotifyOthers}</b><br>
+ *     {@link BroadcastChannel} already delivers messages asynchronously using structured clone.
+ *     The same delivery model is planned for {@link window.NotifyOthers} and {@link module:Callbacks.on_notify_data on_notify_data}, which are currently synchronous.
+ *     The two APIs are separate. Naming a channel <b>NotifyOthers</b> does not connect it to {@link window.NotifyOthers}.
  * </div>
  * <h2>Quick start</h2>
  * 

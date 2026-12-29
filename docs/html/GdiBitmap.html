@@ -796,7 +796,7 @@ console.log(gdi.CreateImage(<span class="tok-number">100</span>, <span class="to
         </header>
         <pre class="signature"><code>CreateRawBitmap()</code></pre>
         
-        <div class="description"><p>Create a DDB bitmap from <a href="GdiBitmap.html#GdiBitmap">GdiBitmap</a>, which is used in <a href="GdiGraphics.html#GdiDrawBitmap">GdiGraphics.GdiDrawBitmap</a></p></div>
+        <div class="description"><p>Creates a 32-bit premultiplied snapshot for <a href="GdiGraphics.html#GdiAlphaBlend">GdiAlphaBlend</a> and <a href="GdiGraphics.html#GdiDrawBitmap">GdiDrawBitmap</a>. Create the snapshot once and reuse it until the source pixels change. A <a href="GdiRawBitmap.html#GdiRawBitmap">GdiRawBitmap</a> stays in the panel or Worker that created it.</p></div>
         
         
         
@@ -822,7 +822,7 @@ console.log(gdi.CreateImage(<span class="tok-number">100</span>, <span class="to
                 <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
                 <h2><a class="anchor" href="#CreateShapeMask">CreateShapeMask</a></h2>
             </div>
-            <div class="source-location">jsdoc/objects/gdi.js:119</div>
+            <div class="source-location">jsdoc/objects/gdi.js:120</div>
         </header>
         <pre class="signature"><code>CreateShapeMask(colour)</code></pre>
         
@@ -874,7 +874,7 @@ shadow.StackBlur(<span class="tok-number">10</span>);</code></pre>
                 <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
                 <h2><a class="anchor" href="#GetColourScheme">GetColourScheme</a></h2>
             </div>
-            <div class="source-location">jsdoc/objects/gdi.js:143</div>
+            <div class="source-location">jsdoc/objects/gdi.js:144</div>
         </header>
         <pre class="signature"><code>GetColourScheme(max_count)</code></pre>
         
@@ -911,7 +911,7 @@ shadow.StackBlur(<span class="tok-number">10</span>);</code></pre>
                 <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
                 <h2><a class="anchor" href="#GetColourSchemeJSON">GetColourSchemeJSON</a></h2>
             </div>
-            <div class="source-location">jsdoc/objects/gdi.js:156</div>
+            <div class="source-location">jsdoc/objects/gdi.js:157</div>
         </header>
         <pre class="signature"><code>GetColourSchemeJSON(max_count)</code></pre>
         
@@ -957,7 +957,7 @@ console.log(toRGB(colours[<span class="tok-number">0</span>].col)); <span class=
                 <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
                 <h2><a class="anchor" href="#GetColourSchemeJSONV2">GetColourSchemeJSONV2</a></h2>
             </div>
-            <div class="source-location">jsdoc/objects/gdi.js:179</div>
+            <div class="source-location">jsdoc/objects/gdi.js:180</div>
         </header>
         <pre class="signature"><code>GetColourSchemeJSONV2(max_count, min_chroma)</code></pre>
         
@@ -1003,7 +1003,7 @@ console.log(toRGB(colours[<span class="tok-number">0</span>].col)); <span class=
                 <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
                 <h2><a class="anchor" href="#GetGraphics">GetGraphics</a></h2>
             </div>
-            <div class="source-location">jsdoc/objects/gdi.js:245</div>
+            <div class="source-location">jsdoc/objects/gdi.js:246</div>
         </header>
         <pre class="signature"><code>GetGraphics()</code></pre>
         
@@ -1044,7 +1044,7 @@ console.log(toRGB(colours[<span class="tok-number">0</span>].col)); <span class=
                 <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
                 <h2><a class="anchor" href="#GetPixelData">GetPixelData</a></h2>
             </div>
-            <div class="source-location">jsdoc/objects/gdi.js:265</div>
+            <div class="source-location">jsdoc/objects/gdi.js:266</div>
         </header>
         <pre class="signature"><code>GetPixelData(format)</code></pre>
         
@@ -1097,7 +1097,7 @@ utils.WriteBinaryFile(<span class="tok-string">&quot;D:\\Field.bin&quot;</span>,
                 <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
                 <h2><a class="anchor" href="#GetThemeColourSchemeJSON">GetThemeColourSchemeJSON</a></h2>
             </div>
-            <div class="source-location">jsdoc/objects/gdi.js:204</div>
+            <div class="source-location">jsdoc/objects/gdi.js:205</div>
         </header>
         <pre class="signature"><code>GetThemeColourSchemeJSON(paletteSize)</code></pre>
         
@@ -1154,7 +1154,7 @@ utils.WriteBinaryFile(<span class="tok-string">&quot;D:\\Field.bin&quot;</span>,
                 <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
                 <h2><a class="anchor" href="#HasTransparency">HasTransparency</a></h2>
             </div>
-            <div class="source-location">jsdoc/objects/gdi.js:295</div>
+            <div class="source-location">jsdoc/objects/gdi.js:296</div>
         </header>
         <pre class="signature"><code>HasTransparency()</code></pre>
         
@@ -1194,7 +1194,7 @@ utils.WriteBinaryFile(<span class="tok-string">&quot;D:\\Field.bin&quot;</span>,
                 <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
                 <h2><a class="anchor" href="#InvertColours">InvertColours</a></h2>
             </div>
-            <div class="source-location">jsdoc/objects/gdi.js:317</div>
+            <div class="source-location">jsdoc/objects/gdi.js:318</div>
         </header>
         <pre class="signature"><code>InvertColours()</code></pre>
         
@@ -1224,7 +1224,7 @@ utils.WriteBinaryFile(<span class="tok-string">&quot;D:\\Field.bin&quot;</span>,
                 <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
                 <h2><a class="anchor" href="#ReleaseGraphics">ReleaseGraphics</a></h2>
             </div>
-            <div class="source-location">jsdoc/objects/gdi.js:325</div>
+            <div class="source-location">jsdoc/objects/gdi.js:326</div>
         </header>
         <pre class="signature"><code>ReleaseGraphics(gr)</code></pre>
         
@@ -1261,7 +1261,7 @@ utils.WriteBinaryFile(<span class="tok-string">&quot;D:\\Field.bin&quot;</span>,
                 <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
                 <h2><a class="anchor" href="#Resize">Resize</a></h2>
             </div>
-            <div class="source-location">jsdoc/objects/gdi.js:335</div>
+            <div class="source-location">jsdoc/objects/gdi.js:336</div>
         </header>
         <pre class="signature"><code>Resize(w, h, mode)</code></pre>
         
@@ -1298,7 +1298,7 @@ utils.WriteBinaryFile(<span class="tok-string">&quot;D:\\Field.bin&quot;</span>,
                 <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span><span class="flag capability chainable" title="Returns the same instance for method chaining.">CHAINABLE</span></div>
                 <h2><a class="anchor" href="#RotateFlip">RotateFlip</a></h2>
             </div>
-            <div class="source-location">jsdoc/objects/gdi.js:346</div>
+            <div class="source-location">jsdoc/objects/gdi.js:347</div>
         </header>
         <pre class="signature"><code>RotateFlip(mode)</code></pre>
         
@@ -1340,7 +1340,7 @@ utils.WriteBinaryFile(<span class="tok-string">&quot;D:\\Field.bin&quot;</span>,
                 <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
                 <h2><a class="anchor" href="#RotateFlipNew">RotateFlipNew</a></h2>
             </div>
-            <div class="source-location">jsdoc/objects/gdi.js:359</div>
+            <div class="source-location">jsdoc/objects/gdi.js:360</div>
         </header>
         <pre class="signature"><code>RotateFlipNew(mode)</code></pre>
         
@@ -1381,7 +1381,7 @@ utils.WriteBinaryFile(<span class="tok-string">&quot;D:\\Field.bin&quot;</span>,
                 <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
                 <h2><a class="anchor" href="#SaveAs">SaveAs</a></h2>
             </div>
-            <div class="source-location">jsdoc/objects/gdi.js:369</div>
+            <div class="source-location">jsdoc/objects/gdi.js:370</div>
         </header>
         <pre class="signature"><code>SaveAs(path, format)</code></pre>
         
@@ -1426,7 +1426,7 @@ utils.WriteBinaryFile(<span class="tok-string">&quot;D:\\Field.bin&quot;</span>,
                 <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span><span class="flag capability chainable" title="Returns the same instance for method chaining.">CHAINABLE</span></div>
                 <h2><a class="anchor" href="#StackBlur">StackBlur</a></h2>
             </div>
-            <div class="source-location">jsdoc/objects/gdi.js:393</div>
+            <div class="source-location">jsdoc/objects/gdi.js:394</div>
         </header>
         <pre class="signature"><code>StackBlur(radius)</code></pre>
         
@@ -1472,7 +1472,7 @@ utils.WriteBinaryFile(<span class="tok-string">&quot;D:\\Field.bin&quot;</span>,
                 <div class="eyebrow"><span class="kind kind-method">method</span><span class="flag capability worker" title="Available inside a Worker.">WORKER</span></div>
                 <h2><a class="anchor" href="#StackBlurNew">StackBlurNew</a></h2>
             </div>
-            <div class="source-location">jsdoc/objects/gdi.js:409</div>
+            <div class="source-location">jsdoc/objects/gdi.js:410</div>
         </header>
         <pre class="signature"><code>StackBlurNew(radius)</code></pre>
         

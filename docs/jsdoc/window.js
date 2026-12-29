@@ -564,26 +564,51 @@ let window = {
     ImportProperties: function (fileName, reload_panel) { },
 
     /**
-     * Calls {@link module:Callbacks.on_notify_data on_notify_data} <b>synchronously</b> in other panels.
+     * Calls {@link module:Callbacks.on_notify_data on_notify_data} in other panels. Delivery is currently <b>synchronous</b>.
      * Each callback runs before {@link window.NotifyOthers NotifyOthers} returns.
      *
      * <div class="doc-note warning">
-     *     <b>Migration required</b><br>
-     *     Update both senders and receivers. {@link BroadcastChannel} delivers messages asynchronously and gives each receiver its own copy of the data.
-     *     Code that relies on a reply before {@link window.NotifyOthers NotifyOthers} returns must handle the reply asynchronously.<br>
-     *     <b>Shared data in existing scripts</b><br>
-     *     All receivers share the same <b>info</b> value. Do not modify it in a receiving panel or reuse it in the sending panel after the call.
-     *     If a receiver needs the data later, copy it before {@link module:Callbacks.on_notify_data on_notify_data} returns.
+     *     <b>Planned change to asynchronous delivery</b><br>
+     *     The method and callback will keep their current signatures. In a future release, {@link window.NotifyOthers NotifyOthers} will return without waiting for other panels to run their callbacks.
+     *     Handle replies in {@link module:Callbacks.on_notify_data on_notify_data} instead of reading a result immediately after the call.<br>
+     *     Each receiver will get its own copy of <b>info</b> via structured clone. Changes to a plain object will be local to that receiver.
+     *     Send only cloneable values. Functions, including callbacks stored in objects, cannot be cloned.
      * </div>
      *
-     * @deprecated A future release of JSplitter will remove {@link window.NotifyOthers window.NotifyOthers}, {@link module:Callbacks.on_notify_data on_notify_data} and the underlying synchronous notification mechanism.
-     * Do not use this API in new scripts. Migrate existing scripts to {@link BroadcastChannel}.
+     * <b>Current behavior.</b> When you send an object, all receivers share it. Treat it as read-only. Receivers should copy any data they need to keep before returning.
+     * For new scripts that need asynchronous delivery today, use {@link BroadcastChannel}.
+     *
      * @param {string} name Notification name.
-     * @param {*} info Data shared with the receiving panels.
+     * @param {*} info Data sent to the other panels.
      * @example
-     * // Send a notification using BroadcastChannel.
-     * const channel = new BroadcastChannel('titleChanged');
-     * channel.postMessage({ title: 'Example' });
+     * // Legacy pattern to avoid. Click Panel A with Panel B loaded.
+     * function on_mouse_lbtn_up(x, y, mask) {
+     *     const request = { width: null };
+     *     window.NotifyOthers('demo.measure', request);
+     *     console.log(request.width); // Prints Panel B's width today, null after the change.
+     * }
+     * @example
+     * // Panel B for the legacy example. This writes to the shared object.
+     * function on_notify_data(name, info) {
+     *     if (name === 'demo.measure') info.width = window.Width;
+     * }
+     * @example
+     * // Works with both delivery models. Load the reply example in Panel B first.
+     * // Panel A requests the width on click.
+     * function on_mouse_lbtn_up(x, y, mask) {
+     *     window.NotifyOthers('demo.getWidth', null);
+     *     console.log('NotifyOthers returned');
+     * }
+     *
+     * function on_notify_data(name, info) {
+     *     if (name === 'demo.width') console.log('Width', info);
+     * }
+     * // Today, 'Width' appears first. With asynchronous delivery, it appears last.
+     * @example
+     * // Panel B sends the result in a separate notification.
+     * function on_notify_data(name, info) {
+     *     if (name === 'demo.getWidth') window.NotifyOthers('demo.width', window.Width);
+     * }
      */
     NotifyOthers: function (name, info) { }, // (void)
 

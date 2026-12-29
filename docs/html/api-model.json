@@ -1889,7 +1889,7 @@
     "signature": "on_notify_data(name, info)",
     "type": null,
     "value": null,
-    "description": "Called synchronously when another panel invokes {@link window.NotifyOthers}.\n<div class=\"doc-note warning\">\n    <b>Shared data in existing scripts</b><br>\n    Do not modify <b>info</b>. It is shared between panels and is valid only during this callback.\n    To retain a value, copy it before returning. This also applies to properties such as {@link FbMetadbHandle#Path FbMetadbHandle.Path}.<br>\n    Use <b>String(info)</b> for strings, <b>JSON.parse(JSON.stringify(info))</b> for JSON data or a copy constructor for supported objects such as {@link GdiBitmap} and {@link FbMetadbHandleList}.\n</div>",
+    "description": "Called <b>synchronously</b> when another panel invokes {@link window.NotifyOthers}.\n\n<div class=\"doc-note warning\">\n    <b>Planned change to asynchronous delivery</b><br>\n    In a future release, this callback will run after the sender's call returns. Each receiver will get its own structured clone of <b>info</b>.\n    To return a result, send a separate notification. Changing a field on the received object will no longer update the sender's object.\n    See {@link window.NotifyOthers} for examples of both delivery models.\n</div>\n\n<b>Current behavior.</b> Treat <b>info</b> as read-only. Object references are shared and are valid only during this callback.\nCopy any data you need to keep before returning, including properties such as {@link FbMetadbHandle#Path FbMetadbHandle.Path}.\nUse <b>String(info)</b> for strings, <b>JSON.parse(JSON.stringify(info))</b> for JSON data or a copy constructor for supported objects such as {@link GdiBitmap} and {@link FbMetadbHandleList}.",
     "params": [
       {
         "type": "string",
@@ -1905,19 +1905,19 @@
         "rawName": "info",
         "optional": false,
         "variadic": false,
-        "description": "Data shared with the sending panel and other receivers."
+        "description": "Data sent by the other panel."
       }
     ],
     "properties": [],
     "returns": null,
     "throws": [],
     "examples": [
-      "// Receive notifications in another panel using the same channel name.\nconst channel = new BroadcastChannel('titleChanged');\nchannel.onmessage = event => console.log(event.data.title);"
+      "// Panel B replies to the request in the window.NotifyOthers example.\nfunction on_notify_data(name, info) {\n    if (name === 'demo.getWidth') window.NotifyOthers('demo.width', window.Width);\n}"
     ],
     "sourceFiles": [],
     "readonly": false,
     "static": false,
-    "deprecated": "A future release of JSplitter will remove this callback along with {@link window.NotifyOthers}. Migrate receivers to {@link BroadcastChannel#onmessage BroadcastChannel.onmessage}.",
+    "deprecated": false,
     "worker": false,
     "mainThread": false,
     "chainable": false,
@@ -1959,7 +1959,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "Callbacks.js",
-      "line": 438
+      "line": 443
     }
   },
   {
@@ -2041,7 +2041,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "Callbacks.js",
-      "line": 446
+      "line": 451
     }
   },
   {
@@ -2081,7 +2081,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "Callbacks.js",
-      "line": 469
+      "line": 474
     }
   },
   {
@@ -2112,7 +2112,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "Callbacks.js",
-      "line": 477
+      "line": 482
     }
   },
   {
@@ -2143,7 +2143,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "Callbacks.js",
-      "line": 484
+      "line": 489
     }
   },
   {
@@ -2183,7 +2183,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "Callbacks.js",
-      "line": 492
+      "line": 497
     }
   },
   {
@@ -2223,7 +2223,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "Callbacks.js",
-      "line": 501
+      "line": 506
     }
   },
   {
@@ -2263,7 +2263,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "Callbacks.js",
-      "line": 509
+      "line": 514
     }
   },
   {
@@ -2303,7 +2303,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "Callbacks.js",
-      "line": 517
+      "line": 522
     }
   },
   {
@@ -2343,7 +2343,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "Callbacks.js",
-      "line": 523
+      "line": 528
     }
   },
   {
@@ -2383,7 +2383,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "Callbacks.js",
-      "line": 529
+      "line": 534
     }
   },
   {
@@ -2431,7 +2431,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "Callbacks.js",
-      "line": 535
+      "line": 540
     }
   },
   {
@@ -2471,7 +2471,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "Callbacks.js",
-      "line": 553
+      "line": 558
     }
   },
   {
@@ -2511,7 +2511,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "Callbacks.js",
-      "line": 559
+      "line": 564
     }
   },
   {
@@ -2559,7 +2559,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "Callbacks.js",
-      "line": 567
+      "line": 572
     }
   },
   {
@@ -2599,7 +2599,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "Callbacks.js",
-      "line": 574
+      "line": 579
     }
   },
   {
@@ -2647,7 +2647,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "Callbacks.js",
-      "line": 580
+      "line": 585
     }
   },
   {
@@ -2687,7 +2687,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "Callbacks.js",
-      "line": 587
+      "line": 592
     }
   },
   {
@@ -2718,7 +2718,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "Callbacks.js",
-      "line": 595
+      "line": 600
     }
   },
   {
@@ -2758,7 +2758,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "Callbacks.js",
-      "line": 602
+      "line": 607
     }
   },
   {
@@ -2789,7 +2789,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "Callbacks.js",
-      "line": 610
+      "line": 615
     }
   },
   {
@@ -2820,7 +2820,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "Callbacks.js",
-      "line": 615
+      "line": 620
     }
   },
   {
@@ -2860,7 +2860,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "Callbacks.js",
-      "line": 625
+      "line": 630
     }
   },
   {
@@ -2891,7 +2891,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "Callbacks.js",
-      "line": 633
+      "line": 638
     }
   },
   {
@@ -2922,7 +2922,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "Callbacks.js",
-      "line": 647
+      "line": 652
     }
   },
   {
@@ -2970,7 +2970,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "Callbacks.js",
-      "line": 654
+      "line": 659
     }
   },
   {
@@ -3010,7 +3010,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "Callbacks.js",
-      "line": 665
+      "line": 670
     }
   },
   {
@@ -3050,7 +3050,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "Callbacks.js",
-      "line": 676
+      "line": 681
     }
   },
   {
@@ -3090,7 +3090,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "Callbacks.js",
-      "line": 682
+      "line": 687
     }
   },
   {
@@ -3130,7 +3130,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "Callbacks.js",
-      "line": 688
+      "line": 693
     }
   },
   {
@@ -3194,7 +3194,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "Callbacks.js",
-      "line": 696
+      "line": 701
     }
   },
   {
@@ -3234,7 +3234,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "Callbacks.js",
-      "line": 707
+      "line": 712
     }
   },
   {
@@ -3290,7 +3290,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "Callbacks.js",
-      "line": 715
+      "line": 720
     }
   },
   {
@@ -3340,7 +3340,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "Callbacks.js",
-      "line": 726
+      "line": 731
     }
   },
   {
@@ -3412,7 +3412,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "Callbacks.js",
-      "line": 748
+      "line": 753
     }
   },
   {
@@ -3460,7 +3460,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "Callbacks.js",
-      "line": 761
+      "line": 766
     }
   },
   {
@@ -3532,7 +3532,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "Callbacks.js",
-      "line": 769
+      "line": 774
     }
   },
   {
@@ -3596,7 +3596,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "Callbacks.js",
-      "line": 790
+      "line": 795
     }
   },
   {
@@ -15371,7 +15371,7 @@
     ],
     "type": null,
     "value": null,
-    "description": "Named asynchronous messaging channel shared by JSplitter panel and {@link Worker} realms.<br>\n\n{@link BroadcastChannel BroadcastChannel} is the recommended API for new many-to-many communication between independent JSplitter panels and Workers. Every open channel with the same name participates in the same process-wide JSplitter namespace. A sender publishes a value with {@link BroadcastChannel#postMessage postMessage}, and every other currently open channel with that name receives a {@link MessageEvent}. The sending channel itself does not receive its own message.<br>\n\nUnlike {@link Worker#postMessage Worker.postMessage}, which addresses one specific {@link Worker} owned by one panel, {@link BroadcastChannel BroadcastChannel} is intentionally decoupled: the sender does not need to know which panels or Workers are listening.\n<div class=\"doc-note warning\">\n    <b>Migrating from</b> {@link window.NotifyOthers}<br>\n    A future release of JSplitter will remove {@link window.NotifyOthers} and {@link module:Callbacks.on_notify_data on_notify_data}.\n    Replace both ends of the synchronous notification with channels that share the same name.\n    {@link BroadcastChannel} delivers a separate copy to each receiver asynchronously.\n    If the sender needs a result, have the receiver send a reply and handle it in {@link BroadcastChannel#onmessage onmessage}.\n</div>\n<h2>Quick start</h2>\n\nCreate two JSplitter panels.\n\nIn the first panel, create a channel and wait for messages:\n\n```js\nconst channel = new BroadcastChannel('my-script-state');\n\nchannel.onmessage = function (event) {\n    console.log('Panel A received:', event.data);\n};\n```\nThen run this code in the second panel:\n```js\nconst channel = new BroadcastChannel('my-script-state');\n\nchannel.postMessage({\n    type: 'selection-changed',\n    playlist: 3,\n    index: 34\n});\n```\nThe other panel receives an independent structured-clone copy of the object. The sending <b>channel object</b> does not receive its own post. If the same realm (panel or worker) creates a second {@link BroadcastChannel BroadcastChannel} with the same name, that second channel is a separate receiver and can receive the message.\n\n<h2>Panel and Worker use the same API</h2>\n{@link BroadcastChannel BroadcastChannel} is also available inside Workers. This makes it useful when a {@link Worker} should publish state to panels or to other Workers without routing every message through its parent {@link Worker} object.\n\n```js\n// PANEL\nconst channel = new BroadcastChannel('analysis-results');\nchannel.onmessage = event => {\n    console.log('Result:', event.data);\n};\n\nconst worker = new Worker(`\n    const channel = new BroadcastChannel('analysis-results');\n\n    channel.postMessage({\n        type: 'ready',\n        worker: self.name\n    });\n`, 'analyser');\n```\n\nUse direct {@link Worker#postMessage Worker.postMessage} when the message belongs to one known parent/{@link Worker} pair. Use {@link BroadcastChannel BroadcastChannel} when the relationship is naturally publish/subscribe or when several panels and/or Workers may participate.\n\n<h2>Channel names and scope</h2>\nThe constructor name is converted to a string. Use a stable, sufficiently specific name such as <b>my.package.playback-state</b> to avoid accidental collisions with unrelated scripts. Symbols cannot be converted to a channel name and throw a TypeError.<br>\n\nJSplitter does not have browser origins or storage partitions. All live JSplitter panel and {@link Worker} realms inside the same foobar2000 process share one {@link BroadcastChannel BroadcastChannel} namespace. Channels do not cross process boundaries and are not persistent; closing foobar2000 destroys the namespace.\n\n<h2>Messages and structured clone</h2>\n{@link BroadcastChannel#postMessage postMessage} uses the same structured-clone infrastructure as {@link Worker} messaging. Ordinary supported JavaScript values are copied, and supported JSplitter host wrappers can be reconstructed in the destination realm. See the <b>Host objects in messages</b> section of {@link Worker} for the current cloneable host-object list.<br>\n\n<h2>No ownership transfer</h2>\n{@link BroadcastChannel BroadcastChannel} has <b>no transfer-list argument</b>. Its {@link BroadcastChannel#postMessage postMessage} accepts the message value only. This is different from direct {@link Worker#postMessage Worker.postMessage} and {@link Worker}-global {@link WorkerGlobalScope#postMessage WorkerGlobalScope.postMessage}, where a second transfer-list argument can move ownership of selected transferable objects to one specific destination.<br>\n\nA broadcast may have zero, one, or many receivers. There is no single receiver that can take ownership of a transferred resource, so {@link BroadcastChannel BroadcastChannel} always uses clone semantics. If a host object is cloneable, every receiver gets its own reconstructed representation and the sender's source object remains usable. No object is detached by {@link BroadcastChannel BroadcastChannel}.<br>\n\n```js\n// BroadcastChannel: clone. The sender keeps a usable bitmap.\nconst channel = new BroadcastChannel('artwork');\nchannel.postMessage({ bitmap: bitmap });\n// bitmap is still usable here\n\n// Direct Worker messaging: transfer ownership to one Worker.\nworker.postMessage({ bitmap: bitmap }, [bitmap]);\n// bitmap is detached here after a successful transfer\n```\n\nUse {@link BroadcastChannel BroadcastChannel} when several independent panels and/or Workers should receive cloned data by channel name. Use direct {@link Worker} messaging when one known destination should take ownership of a transferable resource. See <b>Transferring ownership</b> in {@link Worker} for the transfer model and the current transferable host-object list.<br>\n\nSerialization is performed synchronously by {@link BroadcastChannel#postMessage postMessage}. Before delivering the message, JSplitter first serializes it for all current receivers. If serialization fails for any receiver, {@link BroadcastChannel#postMessage postMessage} throws and no message is delivered, preventing a partial broadcast.\n\nSerialization is also performed when there are no receivers. This matches the Web API behaviour, where posting a value that cannot be cloned can still throw even if nobody is listening.\n\n<div class=\"doc-note warning\"><b>JSplitter implementation note:</b><br>\nJSplitter currently performs an independent structured serialization for each receiver because some native host-object snapshots are destination-owned. Consequently, side-effectful getters or Proxy traps in the value being serialized can run once per receiver. Avoid side effects in values passed to {@link BroadcastChannel#postMessage postMessage}.</div>\n\n<h2>Receiving messages</h2>\nUse {@link BroadcastChannel#onmessage onmessage} or the inherited {@link EventTarget#addEventListener EventTarget.addEventListener} API. Delivery is asynchronous. Messages posted sequentially by one sender are queued in the same order for a given receiver.\n\nTrusted {@link BroadcastChannel BroadcastChannel} <b>message</b> events are {@link MessageEvent} objects. In JSplitter they use:\n<ul class=\"doc-article-list\">\n<li>{@link MessageEvent#data MessageEvent.data} — the reconstructed payload.</li>\n<li>{@link MessageEvent#origin MessageEvent.origin} — empty string.</li>\n<li>{@link MessageEvent#source MessageEvent.source} — <b>null</b>.</li>\n<li>{@link MessageEvent#ports MessageEvent.ports} — empty frozen array.</li>\n<li>{@link MessageEvent#direction MessageEvent.direction} — <b>\"broadcast\"</b>.</li>\n</ul>\n\nIf a receiver cannot reconstruct a serialized value, its {@link BroadcastChannel#onmessageerror onmessageerror} handler receives a {@link MessageEvent MessageEvent} whose {@link MessageEvent#data MessageEvent.data} is <b>null</b>, {@link MessageEvent#direction MessageEvent.direction} is <b>\"broadcast\"</b>, and {@link MessageEvent#errorMessage MessageEvent.errorMessage} contains a JSplitter diagnostic string.\n\n<h2>Lifetime and {@link BroadcastChannel#close close}</h2>\nCall {@link BroadcastChannel#close close} when a {@link BroadcastChannel BroadcastChannel} instance is no longer needed. This disconnects only that instance from the named channel: it can no longer send or receive messages, while other instances with the same name continue to work normally. Closing is idempotent. A queued delivery is ignored if the destination instance is closed before it runs.\n\nJSplitter automatically cleans up channels when a panel script is reloaded/unloaded or when a {@link Worker} terminates. An open channel with a <b>message</b> or <b>messageerror</b> listener is kept alive while its realm lives, matching the useful lifetime behaviour of the Web API; closing the channel releases that listener root. An unreachable open channel with no message listeners may be garbage-collected and removed automatically.\n\nFor the browser API model, see {@link https://html.spec.whatwg.org/multipage/web-messaging.html#broadcasting-to-other-browsing-contexts HTML Living Standard: BroadcastChannel}.",
+    "description": "Named asynchronous messaging channel shared by JSplitter panel and {@link Worker} realms.<br>\n\n{@link BroadcastChannel BroadcastChannel} is the recommended API for new many-to-many communication between independent JSplitter panels and Workers. Every open channel with the same name participates in the same process-wide JSplitter namespace. A sender publishes a value with {@link BroadcastChannel#postMessage postMessage}, and every other currently open channel with that name receives a {@link MessageEvent}. The sending channel itself does not receive its own message.<br>\n\nUnlike {@link Worker#postMessage Worker.postMessage}, which addresses one specific {@link Worker} owned by one panel, {@link BroadcastChannel BroadcastChannel} is intentionally decoupled: the sender does not need to know which panels or Workers are listening.\n<div class=\"doc-note\">\n    <b>Compatibility with {@link window.NotifyOthers}</b><br>\n    {@link BroadcastChannel} already delivers messages asynchronously using structured clone.\n    The same delivery model is planned for {@link window.NotifyOthers} and {@link module:Callbacks.on_notify_data on_notify_data}, which are currently synchronous.\n    The two APIs are separate. Naming a channel <b>NotifyOthers</b> does not connect it to {@link window.NotifyOthers}.\n</div>\n<h2>Quick start</h2>\n\nCreate two JSplitter panels.\n\nIn the first panel, create a channel and wait for messages:\n\n```js\nconst channel = new BroadcastChannel('my-script-state');\n\nchannel.onmessage = function (event) {\n    console.log('Panel A received:', event.data);\n};\n```\nThen run this code in the second panel:\n```js\nconst channel = new BroadcastChannel('my-script-state');\n\nchannel.postMessage({\n    type: 'selection-changed',\n    playlist: 3,\n    index: 34\n});\n```\nThe other panel receives an independent structured-clone copy of the object. The sending <b>channel object</b> does not receive its own post. If the same realm (panel or worker) creates a second {@link BroadcastChannel BroadcastChannel} with the same name, that second channel is a separate receiver and can receive the message.\n\n<h2>Panel and Worker use the same API</h2>\n{@link BroadcastChannel BroadcastChannel} is also available inside Workers. This makes it useful when a {@link Worker} should publish state to panels or to other Workers without routing every message through its parent {@link Worker} object.\n\n```js\n// PANEL\nconst channel = new BroadcastChannel('analysis-results');\nchannel.onmessage = event => {\n    console.log('Result:', event.data);\n};\n\nconst worker = new Worker(`\n    const channel = new BroadcastChannel('analysis-results');\n\n    channel.postMessage({\n        type: 'ready',\n        worker: self.name\n    });\n`, 'analyser');\n```\n\nUse direct {@link Worker#postMessage Worker.postMessage} when the message belongs to one known parent/{@link Worker} pair. Use {@link BroadcastChannel BroadcastChannel} when the relationship is naturally publish/subscribe or when several panels and/or Workers may participate.\n\n<h2>Channel names and scope</h2>\nThe constructor name is converted to a string. Use a stable, sufficiently specific name such as <b>my.package.playback-state</b> to avoid accidental collisions with unrelated scripts. Symbols cannot be converted to a channel name and throw a TypeError.<br>\n\nJSplitter does not have browser origins or storage partitions. All live JSplitter panel and {@link Worker} realms inside the same foobar2000 process share one {@link BroadcastChannel BroadcastChannel} namespace. Channels do not cross process boundaries and are not persistent; closing foobar2000 destroys the namespace.\n\n<h2>Messages and structured clone</h2>\n{@link BroadcastChannel#postMessage postMessage} uses the same structured-clone infrastructure as {@link Worker} messaging. Ordinary supported JavaScript values are copied, and supported JSplitter host wrappers can be reconstructed in the destination realm. See the <b>Host objects in messages</b> section of {@link Worker} for the current cloneable host-object list.<br>\n\n<h2>No ownership transfer</h2>\n{@link BroadcastChannel BroadcastChannel} has <b>no transfer-list argument</b>. Its {@link BroadcastChannel#postMessage postMessage} accepts the message value only. This is different from direct {@link Worker#postMessage Worker.postMessage} and {@link Worker}-global {@link WorkerGlobalScope#postMessage WorkerGlobalScope.postMessage}, where a second transfer-list argument can move ownership of selected transferable objects to one specific destination.<br>\n\nA broadcast may have zero, one, or many receivers. There is no single receiver that can take ownership of a transferred resource, so {@link BroadcastChannel BroadcastChannel} always uses clone semantics. If a host object is cloneable, every receiver gets its own reconstructed representation and the sender's source object remains usable. No object is detached by {@link BroadcastChannel BroadcastChannel}.<br>\n\n```js\n// BroadcastChannel: clone. The sender keeps a usable bitmap.\nconst channel = new BroadcastChannel('artwork');\nchannel.postMessage({ bitmap: bitmap });\n// bitmap is still usable here\n\n// Direct Worker messaging: transfer ownership to one Worker.\nworker.postMessage({ bitmap: bitmap }, [bitmap]);\n// bitmap is detached here after a successful transfer\n```\n\nUse {@link BroadcastChannel BroadcastChannel} when several independent panels and/or Workers should receive cloned data by channel name. Use direct {@link Worker} messaging when one known destination should take ownership of a transferable resource. See <b>Transferring ownership</b> in {@link Worker} for the transfer model and the current transferable host-object list.<br>\n\nSerialization is performed synchronously by {@link BroadcastChannel#postMessage postMessage}. Before delivering the message, JSplitter first serializes it for all current receivers. If serialization fails for any receiver, {@link BroadcastChannel#postMessage postMessage} throws and no message is delivered, preventing a partial broadcast.\n\nSerialization is also performed when there are no receivers. This matches the Web API behaviour, where posting a value that cannot be cloned can still throw even if nobody is listening.\n\n<div class=\"doc-note warning\"><b>JSplitter implementation note:</b><br>\nJSplitter currently performs an independent structured serialization for each receiver because some native host-object snapshots are destination-owned. Consequently, side-effectful getters or Proxy traps in the value being serialized can run once per receiver. Avoid side effects in values passed to {@link BroadcastChannel#postMessage postMessage}.</div>\n\n<h2>Receiving messages</h2>\nUse {@link BroadcastChannel#onmessage onmessage} or the inherited {@link EventTarget#addEventListener EventTarget.addEventListener} API. Delivery is asynchronous. Messages posted sequentially by one sender are queued in the same order for a given receiver.\n\nTrusted {@link BroadcastChannel BroadcastChannel} <b>message</b> events are {@link MessageEvent} objects. In JSplitter they use:\n<ul class=\"doc-article-list\">\n<li>{@link MessageEvent#data MessageEvent.data} — the reconstructed payload.</li>\n<li>{@link MessageEvent#origin MessageEvent.origin} — empty string.</li>\n<li>{@link MessageEvent#source MessageEvent.source} — <b>null</b>.</li>\n<li>{@link MessageEvent#ports MessageEvent.ports} — empty frozen array.</li>\n<li>{@link MessageEvent#direction MessageEvent.direction} — <b>\"broadcast\"</b>.</li>\n</ul>\n\nIf a receiver cannot reconstruct a serialized value, its {@link BroadcastChannel#onmessageerror onmessageerror} handler receives a {@link MessageEvent MessageEvent} whose {@link MessageEvent#data MessageEvent.data} is <b>null</b>, {@link MessageEvent#direction MessageEvent.direction} is <b>\"broadcast\"</b>, and {@link MessageEvent#errorMessage MessageEvent.errorMessage} contains a JSplitter diagnostic string.\n\n<h2>Lifetime and {@link BroadcastChannel#close close}</h2>\nCall {@link BroadcastChannel#close close} when a {@link BroadcastChannel BroadcastChannel} instance is no longer needed. This disconnects only that instance from the named channel: it can no longer send or receive messages, while other instances with the same name continue to work normally. Closing is idempotent. A queued delivery is ignored if the destination instance is closed before it runs.\n\nJSplitter automatically cleans up channels when a panel script is reloaded/unloaded or when a {@link Worker} terminates. An open channel with a <b>message</b> or <b>messageerror</b> listener is kept alive while its realm lives, matching the useful lifetime behaviour of the Web API; closing the channel releases that listener root. An unreachable open channel with no message listeners may be garbage-collected and removed automatically.\n\nFor the browser API model, see {@link https://html.spec.whatwg.org/multipage/web-messaging.html#broadcasting-to-other-browsing-contexts HTML Living Standard: BroadcastChannel}.",
     "params": [
       {
         "type": "*",
@@ -15438,7 +15438,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/broadcast_channel.js",
-      "line": 131
+      "line": 130
     }
   },
   {
@@ -15469,7 +15469,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/broadcast_channel.js",
-      "line": 139
+      "line": 138
     }
   },
   {
@@ -15500,7 +15500,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/broadcast_channel.js",
-      "line": 147
+      "line": 146
     }
   },
   {
@@ -15549,7 +15549,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/broadcast_channel.js",
-      "line": 155
+      "line": 154
     }
   },
   {
@@ -15580,7 +15580,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/broadcast_channel.js",
-      "line": 167
+      "line": 166
     }
   },
   {
@@ -23658,7 +23658,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 985
+      "line": 986
     }
   },
   {
@@ -23714,7 +23714,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 1706
+      "line": 1732
     }
   },
   {
@@ -24150,7 +24150,7 @@
     "signature": "CreateRawBitmap()",
     "type": null,
     "value": null,
-    "description": "Create clone bitmap from {@link D2DBitmap D2DBitmap} object",
+    "description": "Creates an independent copy of this bitmap for compatibility with GDI scripts.\nBoth {@link D2DGraphics#AlphaBlend AlphaBlend} and {@link D2DGraphics#GdiAlphaBlend GdiAlphaBlend} accept the original {@link D2DBitmap} directly.",
     "params": [],
     "properties": [],
     "returns": {
@@ -24160,7 +24160,7 @@
     "throws": [
       {
         "type": "Error",
-        "description": "If the raw bitmap cannot be created."
+        "description": "If the source bitmap is detached or the copy cannot be created."
       }
     ],
     "examples": [],
@@ -24231,7 +24231,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 139
+      "line": 140
     }
   },
   {
@@ -24279,7 +24279,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 164
+      "line": 165
     }
   },
   {
@@ -24329,7 +24329,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 177
+      "line": 178
     }
   },
   {
@@ -24388,7 +24388,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 200
+      "line": 201
     }
   },
   {
@@ -24441,7 +24441,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 225
+      "line": 226
     }
   },
   {
@@ -24482,7 +24482,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 266
+      "line": 267
     }
   },
   {
@@ -24533,7 +24533,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 289
+      "line": 290
     }
   },
   {
@@ -24574,7 +24574,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 306
+      "line": 307
     }
   },
   {
@@ -24613,7 +24613,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 327
+      "line": 328
     }
   },
   {
@@ -24652,7 +24652,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 336
+      "line": 337
     }
   },
   {
@@ -24700,7 +24700,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 351
+      "line": 352
     }
   },
   {
@@ -24765,7 +24765,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 361
+      "line": 362
     }
   },
   {
@@ -24866,7 +24866,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 373
+      "line": 374
     }
   },
   {
@@ -24914,7 +24914,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 395
+      "line": 396
     }
   },
   {
@@ -24962,7 +24962,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 411
+      "line": 412
     }
   },
   {
@@ -25021,7 +25021,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 421
+      "line": 422
     }
   },
   {
@@ -25071,7 +25071,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 445
+      "line": 446
     }
   },
   {
@@ -25121,7 +25121,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 463
+      "line": 464
     }
   },
   {
@@ -25154,7 +25154,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 475
+      "line": 476
     }
   },
   {
@@ -25185,7 +25185,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 491
+      "line": 492
     }
   },
   {
@@ -25216,7 +25216,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 499
+      "line": 500
     }
   },
   {
@@ -25247,7 +25247,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 506
+      "line": 507
     }
   },
   {
@@ -25278,7 +25278,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 513
+      "line": 514
     }
   },
   {
@@ -25309,7 +25309,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 520
+      "line": 521
     }
   },
   {
@@ -25348,7 +25348,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 527
+      "line": 528
     }
   },
   {
@@ -25387,7 +25387,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 536
+      "line": 537
     }
   },
   {
@@ -25421,7 +25421,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 546
+      "line": 547
     }
   },
   {
@@ -25482,7 +25482,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 553
+      "line": 554
     }
   },
   {
@@ -25538,7 +25538,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 564
+      "line": 565
     }
   },
   {
@@ -25594,7 +25594,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 575
+      "line": 576
     }
   },
   {
@@ -25650,7 +25650,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 586
+      "line": 587
     }
   },
   {
@@ -25707,7 +25707,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 598
+      "line": 599
     }
   },
   {
@@ -25740,7 +25740,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 612
+      "line": 613
     }
   },
   {
@@ -25773,7 +25773,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 622
+      "line": 623
     }
   },
   {
@@ -25806,7 +25806,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 632
+      "line": 633
     }
   },
   {
@@ -25839,7 +25839,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 642
+      "line": 643
     }
   },
   {
@@ -25870,7 +25870,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 654
+      "line": 655
     }
   },
   {
@@ -25910,7 +25910,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 664
+      "line": 665
     }
   },
   {
@@ -25941,7 +25941,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 672
+      "line": 673
     }
   },
   {
@@ -25972,7 +25972,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 680
+      "line": 681
     }
   },
   {
@@ -26003,7 +26003,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 688
+      "line": 689
     }
   },
   {
@@ -26034,7 +26034,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 696
+      "line": 697
     }
   },
   {
@@ -26096,7 +26096,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 704
+      "line": 705
     }
   },
   {
@@ -26139,7 +26139,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 737
+      "line": 738
     }
   },
   {
@@ -26201,7 +26201,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 746
+      "line": 747
     }
   },
   {
@@ -26259,7 +26259,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 778
+      "line": 779
     }
   },
   {
@@ -26302,7 +26302,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 800
+      "line": 801
     }
   },
   {
@@ -26353,7 +26353,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 807
+      "line": 808
     }
   },
   {
@@ -26404,7 +26404,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 817
+      "line": 818
     }
   },
   {
@@ -26447,7 +26447,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 827
+      "line": 828
     }
   },
   {
@@ -26490,7 +26490,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 835
+      "line": 836
     }
   },
   {
@@ -26532,7 +26532,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 844
+      "line": 845
     }
   },
   {
@@ -26563,7 +26563,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 856
+      "line": 857
     }
   },
   {
@@ -26594,7 +26594,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 865
+      "line": 866
     }
   },
   {
@@ -26645,7 +26645,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 874
+      "line": 875
     }
   },
   {
@@ -26706,7 +26706,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 886
+      "line": 887
     }
   },
   {
@@ -26776,7 +26776,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 899
+      "line": 900
     }
   },
   {
@@ -26845,7 +26845,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 913
+      "line": 914
     }
   },
   {
@@ -26879,7 +26879,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 927
+      "line": 928
     }
   },
   {
@@ -26913,7 +26913,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 935
+      "line": 936
     }
   },
   {
@@ -26949,7 +26949,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 944
+      "line": 945
     }
   },
   {
@@ -26994,7 +26994,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 954
+      "line": 955
     }
   },
   {
@@ -27028,7 +27028,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 965
+      "line": 966
     }
   },
   {
@@ -27073,7 +27073,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 973
+      "line": 974
     }
   },
   {
@@ -27106,7 +27106,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 999
+      "line": 1000
     }
   },
   {
@@ -27137,7 +27137,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 1009
+      "line": 1010
     }
   },
   {
@@ -27168,7 +27168,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 1016
+      "line": 1017
     }
   },
   {
@@ -27199,7 +27199,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 1023
+      "line": 1024
     }
   },
   {
@@ -27230,7 +27230,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 1030
+      "line": 1031
     }
   },
   {
@@ -27261,7 +27261,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 1037
+      "line": 1038
     }
   },
   {
@@ -27292,7 +27292,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 1044
+      "line": 1045
     }
   },
   {
@@ -27323,7 +27323,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 1051
+      "line": 1052
     }
   },
   {
@@ -27354,7 +27354,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 1058
+      "line": 1059
     }
   },
   {
@@ -27385,7 +27385,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 1066
+      "line": 1067
     }
   },
   {
@@ -27436,7 +27436,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 1081
+      "line": 1082
     }
   },
   {
@@ -27496,7 +27496,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 1092
+      "line": 1093
     }
   },
   {
@@ -27539,7 +27539,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 1107
+      "line": 1108
     }
   },
   {
@@ -27636,7 +27636,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 1131
+      "line": 1132
     }
   },
   {
@@ -27727,7 +27727,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 1144
+      "line": 1145
     }
   },
   {
@@ -27738,7 +27738,7 @@
     "signature": "DrawImage(img, dstX, dstY, dstW, dstH, srcX, srcY, srcW, srcH, angle, alpha)",
     "type": null,
     "value": null,
-    "description": "",
+    "description": "Draws a bitmap using the rectangle and rotation conventions of {@link GdiGraphics#DrawImage GdiGraphics.DrawImage} for compatibility with GDI scripts.\nBoth rectangles accept fractional coordinates. If the source rectangle extends partly outside the bitmap,\nonly the overlapping part is drawn in the corresponding part of the destination. Negative destination dimensions mirror the image.<br>\n<br>\nFor a fade at a fixed size with integer coordinates, reuse the {@link D2DBitmap} directly with {@link D2DGraphics#AlphaBlend AlphaBlend}.\nUse DrawImage when you need fractional positioning, rotation or the GDI-compatible rectangle handling.",
     "params": [
       {
         "type": "D2DBitmap",
@@ -27746,7 +27746,7 @@
         "rawName": "img",
         "optional": false,
         "variadic": false,
-        "description": ""
+        "description": "Source bitmap."
       },
       {
         "type": "number",
@@ -27754,7 +27754,7 @@
         "rawName": "dstX",
         "optional": false,
         "variadic": false,
-        "description": ""
+        "description": "Left edge of the destination rectangle."
       },
       {
         "type": "number",
@@ -27762,7 +27762,7 @@
         "rawName": "dstY",
         "optional": false,
         "variadic": false,
-        "description": ""
+        "description": "Top edge of the destination rectangle."
       },
       {
         "type": "number",
@@ -27770,7 +27770,7 @@
         "rawName": "dstW",
         "optional": false,
         "variadic": false,
-        "description": ""
+        "description": "Width of the destination rectangle."
       },
       {
         "type": "number",
@@ -27778,7 +27778,7 @@
         "rawName": "dstH",
         "optional": false,
         "variadic": false,
-        "description": ""
+        "description": "Height of the destination rectangle."
       },
       {
         "type": "number",
@@ -27786,7 +27786,7 @@
         "rawName": "srcX",
         "optional": false,
         "variadic": false,
-        "description": ""
+        "description": "Left edge of the source rectangle."
       },
       {
         "type": "number",
@@ -27794,7 +27794,7 @@
         "rawName": "srcY",
         "optional": false,
         "variadic": false,
-        "description": ""
+        "description": "Top edge of the source rectangle."
       },
       {
         "type": "number",
@@ -27802,7 +27802,7 @@
         "rawName": "srcW",
         "optional": false,
         "variadic": false,
-        "description": ""
+        "description": "Width of the source rectangle."
       },
       {
         "type": "number",
@@ -27810,7 +27810,7 @@
         "rawName": "srcH",
         "optional": false,
         "variadic": false,
-        "description": ""
+        "description": "Height of the source rectangle."
       },
       {
         "type": "float",
@@ -27819,7 +27819,7 @@
         "optional": true,
         "variadic": false,
         "default": "0",
-        "description": ""
+        "description": "Clockwise rotation in degrees around the centre of the destination rectangle."
       },
       {
         "type": "number",
@@ -27828,7 +27828,7 @@
         "optional": true,
         "variadic": false,
         "default": "255",
-        "description": "Valid values 0-255."
+        "description": "Overall opacity from 0 (transparent) to 255 (full bitmap opacity)."
       }
     ],
     "properties": [],
@@ -27849,7 +27849,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 1157
+      "line": 1158
     }
   },
   {
@@ -27953,7 +27953,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 1173
+      "line": 1181
     }
   },
   {
@@ -28062,7 +28062,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 1189
+      "line": 1197
     }
   },
   {
@@ -28129,7 +28129,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 1204
+      "line": 1212
     }
   },
   {
@@ -28196,7 +28196,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 1216
+      "line": 1224
     }
   },
   {
@@ -28267,7 +28267,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 1228
+      "line": 1236
     }
   },
   {
@@ -28364,7 +28364,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 1244
+      "line": 1252
     }
   },
   {
@@ -28455,7 +28455,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 1259
+      "line": 1267
     }
   },
   {
@@ -28562,7 +28562,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 1272
+      "line": 1280
     }
   },
   {
@@ -28623,7 +28623,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 1287
+      "line": 1295
     }
   },
   {
@@ -28695,7 +28695,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 1303
+      "line": 1311
     }
   },
   {
@@ -28792,7 +28792,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 1313
+      "line": 1321
     }
   },
   {
@@ -28874,7 +28874,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 1326
+      "line": 1334
     }
   },
   {
@@ -28932,7 +28932,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 1341
+      "line": 1349
     }
   },
   {
@@ -29020,7 +29020,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 1352
+      "line": 1360
     }
   },
   {
@@ -29092,7 +29092,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 1364
+      "line": 1372
     }
   },
   {
@@ -29103,7 +29103,7 @@
     "signature": "AlphaBlend(img, dstX, dstY, dstW, dstH, srcX, srcY, srcW, srcH, alpha)",
     "type": null,
     "value": null,
-    "description": "",
+    "description": "Blends a rectangular part of a bitmap over the destination. The overall opacity multiplies each pixel's own alpha.\nUse integer coordinates and positive sizes. If the rectangles differ in size, Direct2D scales the source using the current {@link D2DGraphics#SetInterpolationMode interpolation mode}.<br>\n<br>\nPass the original {@link D2DBitmap} directly. Calling {@link D2DBitmap#CreateRawBitmap CreateRawBitmap} would make an extra copy.\nFor repeated fades, keep the bitmap at the target size and vary only alpha.\nUse {@link D2DGraphics#DrawImage DrawImage} for fractional coordinates, rotation or GDI-compatible rectangle handling.\nThe compatibility name {@link D2DGraphics#GdiAlphaBlend GdiAlphaBlend} calls this same method.",
     "params": [
       {
         "type": "D2DBitmap",
@@ -29111,7 +29111,7 @@
         "rawName": "img",
         "optional": false,
         "variadic": false,
-        "description": ""
+        "description": "Source bitmap. No raw copy is required."
       },
       {
         "type": "number",
@@ -29119,7 +29119,7 @@
         "rawName": "dstX",
         "optional": false,
         "variadic": false,
-        "description": ""
+        "description": "Left edge of the destination rectangle."
       },
       {
         "type": "number",
@@ -29127,7 +29127,7 @@
         "rawName": "dstY",
         "optional": false,
         "variadic": false,
-        "description": ""
+        "description": "Top edge of the destination rectangle."
       },
       {
         "type": "number",
@@ -29135,7 +29135,7 @@
         "rawName": "dstW",
         "optional": false,
         "variadic": false,
-        "description": ""
+        "description": "Width of the destination rectangle."
       },
       {
         "type": "number",
@@ -29143,7 +29143,7 @@
         "rawName": "dstH",
         "optional": false,
         "variadic": false,
-        "description": ""
+        "description": "Height of the destination rectangle."
       },
       {
         "type": "number",
@@ -29151,7 +29151,7 @@
         "rawName": "srcX",
         "optional": false,
         "variadic": false,
-        "description": ""
+        "description": "Left edge of the source rectangle in the bitmap."
       },
       {
         "type": "number",
@@ -29159,7 +29159,7 @@
         "rawName": "srcY",
         "optional": false,
         "variadic": false,
-        "description": ""
+        "description": "Top edge of the source rectangle in the bitmap."
       },
       {
         "type": "number",
@@ -29167,7 +29167,7 @@
         "rawName": "srcW",
         "optional": false,
         "variadic": false,
-        "description": ""
+        "description": "Width of the source rectangle."
       },
       {
         "type": "number",
@@ -29175,7 +29175,7 @@
         "rawName": "srcH",
         "optional": false,
         "variadic": false,
-        "description": ""
+        "description": "Height of the source rectangle."
       },
       {
         "type": "number",
@@ -29184,13 +29184,20 @@
         "optional": true,
         "variadic": false,
         "default": "255",
-        "description": "Valid values 0-255."
+        "description": "Overall opacity from 0 to 255. Zero leaves the destination unchanged. At 255 the original pixel alpha is preserved."
       }
     ],
     "properties": [],
     "returns": null,
-    "throws": [],
-    "examples": [],
+    "throws": [
+      {
+        "type": "Error",
+        "description": "If the graphics context is inactive or the source bitmap is detached."
+      }
+    ],
+    "examples": [
+      "window.DrawMode = 1;\nconst icon = d2d.Image(fb.ComponentPath + \"samples\\\\d2d\\\\images\\\\icons8-home-page-96.png\");\n\nfunction on_paint(gr) {\n    gr.AlphaBlend(icon, 12, 12, icon.Width, icon.Height, 0, 0, icon.Width, icon.Height, 128);\n}"
+    ],
     "sourceFiles": [],
     "readonly": false,
     "static": false,
@@ -29205,7 +29212,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 1374
+      "line": 1382
     }
   },
   {
@@ -29216,7 +29223,7 @@
     "signature": "GdiAlphaBlend(img, dstX, dstY, dstW, dstH, srcX, srcY, srcW, srcH, alpha)",
     "type": null,
     "value": null,
-    "description": "Compatibility alias of {@link D2DGraphics#AlphaBlend AlphaBlend}.",
+    "description": "Compatibility alias of {@link D2DGraphics#AlphaBlend AlphaBlend}. It accepts a {@link D2DBitmap} directly and uses the same Direct2D drawing operation.\nIn GDI mode, {@link GdiGraphics#GdiAlphaBlend GdiAlphaBlend} takes a {@link GdiRawBitmap} instead.",
     "params": [
       {
         "type": "D2DBitmap",
@@ -29224,7 +29231,7 @@
         "rawName": "img",
         "optional": false,
         "variadic": false,
-        "description": ""
+        "description": "Source bitmap. No raw copy is required."
       },
       {
         "type": "number",
@@ -29232,7 +29239,7 @@
         "rawName": "dstX",
         "optional": false,
         "variadic": false,
-        "description": ""
+        "description": "Left edge of the destination rectangle."
       },
       {
         "type": "number",
@@ -29240,7 +29247,7 @@
         "rawName": "dstY",
         "optional": false,
         "variadic": false,
-        "description": ""
+        "description": "Top edge of the destination rectangle."
       },
       {
         "type": "number",
@@ -29248,7 +29255,7 @@
         "rawName": "dstW",
         "optional": false,
         "variadic": false,
-        "description": ""
+        "description": "Width of the destination rectangle."
       },
       {
         "type": "number",
@@ -29256,7 +29263,7 @@
         "rawName": "dstH",
         "optional": false,
         "variadic": false,
-        "description": ""
+        "description": "Height of the destination rectangle."
       },
       {
         "type": "number",
@@ -29264,7 +29271,7 @@
         "rawName": "srcX",
         "optional": false,
         "variadic": false,
-        "description": ""
+        "description": "Left edge of the source rectangle in the bitmap."
       },
       {
         "type": "number",
@@ -29272,7 +29279,7 @@
         "rawName": "srcY",
         "optional": false,
         "variadic": false,
-        "description": ""
+        "description": "Top edge of the source rectangle in the bitmap."
       },
       {
         "type": "number",
@@ -29280,7 +29287,7 @@
         "rawName": "srcW",
         "optional": false,
         "variadic": false,
-        "description": ""
+        "description": "Width of the source rectangle."
       },
       {
         "type": "number",
@@ -29288,7 +29295,7 @@
         "rawName": "srcH",
         "optional": false,
         "variadic": false,
-        "description": ""
+        "description": "Height of the source rectangle."
       },
       {
         "type": "number",
@@ -29297,12 +29304,17 @@
         "optional": true,
         "variadic": false,
         "default": "255",
-        "description": ""
+        "description": "Overall opacity from 0 to 255. Zero leaves the destination unchanged. At 255 the original pixel alpha is preserved."
       }
     ],
     "properties": [],
     "returns": null,
-    "throws": [],
+    "throws": [
+      {
+        "type": "Error",
+        "description": "If the graphics context is inactive or the source bitmap is detached."
+      }
+    ],
     "examples": [],
     "sourceFiles": [],
     "readonly": false,
@@ -29318,7 +29330,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 1389
+      "line": 1413
     }
   },
   {
@@ -29415,7 +29427,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 1406
+      "line": 1432
     }
   },
   {
@@ -29511,7 +29523,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 1431
+      "line": 1457
     }
   },
   {
@@ -29603,7 +29615,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 1445
+      "line": 1471
     }
   },
   {
@@ -29667,7 +29679,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 1460
+      "line": 1486
     }
   },
   {
@@ -29698,7 +29710,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 1474
+      "line": 1500
     }
   },
   {
@@ -29746,7 +29758,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 1482
+      "line": 1508
     }
   },
   {
@@ -29804,7 +29816,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 1492
+      "line": 1518
     }
   },
   {
@@ -29871,7 +29883,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 1503
+      "line": 1529
     }
   },
   {
@@ -29937,7 +29949,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 1515
+      "line": 1541
     }
   },
   {
@@ -29968,7 +29980,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 1527
+      "line": 1553
     }
   },
   {
@@ -29999,7 +30011,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 1533
+      "line": 1559
     }
   },
   {
@@ -30035,7 +30047,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 1539
+      "line": 1565
     }
   },
   {
@@ -30077,7 +30089,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 1549
+      "line": 1575
     }
   },
   {
@@ -30108,7 +30120,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 1559
+      "line": 1585
     }
   },
   {
@@ -30150,7 +30162,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 1565
+      "line": 1591
     }
   },
   {
@@ -30183,7 +30195,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 1575
+      "line": 1601
     }
   },
   {
@@ -30214,7 +30226,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 1601
+      "line": 1627
     }
   },
   {
@@ -30245,7 +30257,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 1608
+      "line": 1634
     }
   },
   {
@@ -30276,7 +30288,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 1615
+      "line": 1641
     }
   },
   {
@@ -30307,7 +30319,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 1622
+      "line": 1648
     }
   },
   {
@@ -30338,7 +30350,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 1629
+      "line": 1655
     }
   },
   {
@@ -30369,7 +30381,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 1636
+      "line": 1662
     }
   },
   {
@@ -30410,7 +30422,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 1644
+      "line": 1670
     }
   },
   {
@@ -30451,7 +30463,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 1650
+      "line": 1676
     }
   },
   {
@@ -30492,7 +30504,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 1656
+      "line": 1682
     }
   },
   {
@@ -30523,7 +30535,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 1662
+      "line": 1688
     }
   },
   {
@@ -30554,7 +30566,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 1669
+      "line": 1695
     }
   },
   {
@@ -30585,7 +30597,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 1678
+      "line": 1704
     }
   },
   {
@@ -30616,7 +30628,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 1687
+      "line": 1713
     }
   },
   {
@@ -30647,7 +30659,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/d2d.js",
-      "line": 1695
+      "line": 1721
     }
   },
   {
@@ -34594,7 +34606,7 @@
     "signature": "CreateRawBitmap()",
     "type": null,
     "value": null,
-    "description": "Create a DDB bitmap from {@link GdiBitmap GdiBitmap}, which is used in {@link GdiGraphics#GdiDrawBitmap GdiGraphics.GdiDrawBitmap}",
+    "description": "Creates a 32-bit premultiplied snapshot for {@link GdiGraphics#GdiAlphaBlend GdiAlphaBlend} and {@link GdiGraphics#GdiDrawBitmap GdiDrawBitmap}.\nCreate the snapshot once and reuse it until the source pixels change. A {@link GdiRawBitmap} stays in the panel or Worker that created it.",
     "params": [],
     "properties": [],
     "returns": {
@@ -34675,7 +34687,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/gdi.js",
-      "line": 119
+      "line": 120
     }
   },
   {
@@ -34723,7 +34735,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/gdi.js",
-      "line": 143
+      "line": 144
     }
   },
   {
@@ -34773,7 +34785,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/gdi.js",
-      "line": 156
+      "line": 157
     }
   },
   {
@@ -34832,7 +34844,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/gdi.js",
-      "line": 179
+      "line": 180
     }
   },
   {
@@ -34885,7 +34897,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/gdi.js",
-      "line": 204
+      "line": 205
     }
   },
   {
@@ -34926,7 +34938,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/gdi.js",
-      "line": 245
+      "line": 246
     }
   },
   {
@@ -34977,7 +34989,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/gdi.js",
-      "line": 265
+      "line": 266
     }
   },
   {
@@ -35018,7 +35030,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/gdi.js",
-      "line": 295
+      "line": 296
     }
   },
   {
@@ -35057,7 +35069,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/gdi.js",
-      "line": 317
+      "line": 318
     }
   },
   {
@@ -35105,7 +35117,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/gdi.js",
-      "line": 325
+      "line": 326
     }
   },
   {
@@ -35170,7 +35182,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/gdi.js",
-      "line": 335
+      "line": 336
     }
   },
   {
@@ -35218,7 +35230,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/gdi.js",
-      "line": 346
+      "line": 347
     }
   },
   {
@@ -35266,7 +35278,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/gdi.js",
-      "line": 359
+      "line": 360
     }
   },
   {
@@ -35325,7 +35337,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/gdi.js",
-      "line": 369
+      "line": 370
     }
   },
   {
@@ -35375,7 +35387,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/gdi.js",
-      "line": 393
+      "line": 394
     }
   },
   {
@@ -35425,7 +35437,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/gdi.js",
-      "line": 409
+      "line": 410
     }
   },
   {
@@ -35482,7 +35494,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/gdi.js",
-      "line": 422
+      "line": 423
     }
   },
   {
@@ -35515,7 +35527,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/gdi.js",
-      "line": 436
+      "line": 437
     }
   },
   {
@@ -35548,7 +35560,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/gdi.js",
-      "line": 446
+      "line": 447
     }
   },
   {
@@ -35581,7 +35593,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/gdi.js",
-      "line": 456
+      "line": 457
     }
   },
   {
@@ -35614,7 +35626,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/gdi.js",
-      "line": 466
+      "line": 467
     }
   },
   {
@@ -35645,7 +35657,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/gdi.js",
-      "line": 478
+      "line": 479
     }
   },
   {
@@ -35687,7 +35699,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/gdi.js",
-      "line": 488
+      "line": 489
     }
   },
   {
@@ -35718,7 +35730,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/gdi.js",
-      "line": 500
+      "line": 501
     }
   },
   {
@@ -35749,7 +35761,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/gdi.js",
-      "line": 509
+      "line": 510
     }
   },
   {
@@ -35800,7 +35812,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/gdi.js",
-      "line": 518
+      "line": 519
     }
   },
   {
@@ -35861,7 +35873,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/gdi.js",
-      "line": 530
+      "line": 531
     }
   },
   {
@@ -35931,7 +35943,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/gdi.js",
-      "line": 543
+      "line": 544
     }
   },
   {
@@ -36000,7 +36012,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/gdi.js",
-      "line": 557
+      "line": 558
     }
   },
   {
@@ -36034,7 +36046,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/gdi.js",
-      "line": 571
+      "line": 572
     }
   },
   {
@@ -36068,7 +36080,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/gdi.js",
-      "line": 579
+      "line": 580
     }
   },
   {
@@ -36104,7 +36116,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/gdi.js",
-      "line": 588
+      "line": 589
     }
   },
   {
@@ -36149,7 +36161,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/gdi.js",
-      "line": 598
+      "line": 599
     }
   },
   {
@@ -36183,7 +36195,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/gdi.js",
-      "line": 609
+      "line": 610
     }
   },
   {
@@ -36228,7 +36240,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/gdi.js",
-      "line": 617
+      "line": 618
     }
   },
   {
@@ -36259,7 +36271,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/gdi.js",
-      "line": 629
+      "line": 630
     }
   },
   {
@@ -36310,7 +36322,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/gdi.js",
-      "line": 644
+      "line": 645
     }
   },
   {
@@ -36370,7 +36382,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/gdi.js",
-      "line": 655
+      "line": 656
     }
   },
   {
@@ -36413,7 +36425,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/gdi.js",
-      "line": 670
+      "line": 671
     }
   },
   {
@@ -36493,7 +36505,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/gdi.js",
-      "line": 694
+      "line": 695
     }
   },
   {
@@ -36504,7 +36516,7 @@
     "signature": "DrawImage(img, dstX, dstY, dstW, dstH, srcX, srcY, srcW, srcH, angle, alpha)",
     "type": null,
     "value": null,
-    "description": "",
+    "description": "Draws a source rectangle into a destination rectangle using GDI+. Both rectangles accept fractional coordinates.\nUse this method for rotation, fractional positioning or scaling with the current {@link GdiGraphics#SetInterpolationMode interpolation mode}.<br>\n<br>\nFor a fade at a fixed size, resize the bitmap once if needed, call {@link GdiBitmap#CreateRawBitmap CreateRawBitmap} outside the paint loop,\nand reuse the result with {@link GdiGraphics#GdiAlphaBlend GdiAlphaBlend}.",
     "params": [
       {
         "type": "GdiBitmap",
@@ -36512,7 +36524,7 @@
         "rawName": "img",
         "optional": false,
         "variadic": false,
-        "description": ""
+        "description": "Source bitmap."
       },
       {
         "type": "number",
@@ -36520,7 +36532,7 @@
         "rawName": "dstX",
         "optional": false,
         "variadic": false,
-        "description": ""
+        "description": "Left edge of the destination rectangle."
       },
       {
         "type": "number",
@@ -36528,7 +36540,7 @@
         "rawName": "dstY",
         "optional": false,
         "variadic": false,
-        "description": ""
+        "description": "Top edge of the destination rectangle."
       },
       {
         "type": "number",
@@ -36536,7 +36548,7 @@
         "rawName": "dstW",
         "optional": false,
         "variadic": false,
-        "description": ""
+        "description": "Width of the destination rectangle."
       },
       {
         "type": "number",
@@ -36544,7 +36556,7 @@
         "rawName": "dstH",
         "optional": false,
         "variadic": false,
-        "description": ""
+        "description": "Height of the destination rectangle."
       },
       {
         "type": "number",
@@ -36552,7 +36564,7 @@
         "rawName": "srcX",
         "optional": false,
         "variadic": false,
-        "description": ""
+        "description": "Left edge of the source rectangle."
       },
       {
         "type": "number",
@@ -36560,7 +36572,7 @@
         "rawName": "srcY",
         "optional": false,
         "variadic": false,
-        "description": ""
+        "description": "Top edge of the source rectangle."
       },
       {
         "type": "number",
@@ -36568,7 +36580,7 @@
         "rawName": "srcW",
         "optional": false,
         "variadic": false,
-        "description": ""
+        "description": "Width of the source rectangle."
       },
       {
         "type": "number",
@@ -36576,7 +36588,7 @@
         "rawName": "srcH",
         "optional": false,
         "variadic": false,
-        "description": ""
+        "description": "Height of the source rectangle."
       },
       {
         "type": "float",
@@ -36585,7 +36597,7 @@
         "optional": true,
         "variadic": false,
         "default": "0",
-        "description": ""
+        "description": "Clockwise rotation in degrees around the centre of the destination rectangle."
       },
       {
         "type": "number",
@@ -36594,7 +36606,7 @@
         "optional": true,
         "variadic": false,
         "default": "255",
-        "description": "Valid values 0-255."
+        "description": "Overall opacity from 0 (transparent) to 255 (full bitmap opacity)."
       }
     ],
     "properties": [],
@@ -36615,7 +36627,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/gdi.js",
-      "line": 705
+      "line": 706
     }
   },
   {
@@ -36719,7 +36731,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/gdi.js",
-      "line": 721
+      "line": 728
     }
   },
   {
@@ -36799,7 +36811,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/gdi.js",
-      "line": 737
+      "line": 744
     }
   },
   {
@@ -36855,7 +36867,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/gdi.js",
-      "line": 748
+      "line": 755
     }
   },
   {
@@ -36911,7 +36923,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/gdi.js",
-      "line": 758
+      "line": 765
     }
   },
   {
@@ -37008,7 +37020,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/gdi.js",
-      "line": 768
+      "line": 775
     }
   },
   {
@@ -37088,7 +37100,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/gdi.js",
-      "line": 783
+      "line": 790
     }
   },
   {
@@ -37184,7 +37196,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/gdi.js",
-      "line": 794
+      "line": 801
     }
   },
   {
@@ -37245,7 +37257,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/gdi.js",
-      "line": 807
+      "line": 814
     }
   },
   {
@@ -37317,7 +37329,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/gdi.js",
-      "line": 823
+      "line": 830
     }
   },
   {
@@ -37414,7 +37426,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/gdi.js",
-      "line": 833
+      "line": 840
     }
   },
   {
@@ -37496,7 +37508,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/gdi.js",
-      "line": 849
+      "line": 856
     }
   },
   {
@@ -37554,7 +37566,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/gdi.js",
-      "line": 863
+      "line": 870
     }
   },
   {
@@ -37642,7 +37654,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/gdi.js",
-      "line": 874
+      "line": 881
     }
   },
   {
@@ -37714,7 +37726,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/gdi.js",
-      "line": 886
+      "line": 893
     }
   },
   {
@@ -37725,7 +37737,7 @@
     "signature": "GdiAlphaBlend(img, dstX, dstY, dstW, dstH, srcX, srcY, srcW, srcH, alpha)",
     "type": null,
     "value": null,
-    "description": "",
+    "description": "Blends a rectangular part of a raw bitmap over the destination. The overall opacity multiplies each pixel's own alpha.\nUse integer coordinates and positive sizes. Keep the source rectangle inside the bitmap.<br>\n<br>\nCreate the raw bitmap with {@link GdiBitmap#CreateRawBitmap CreateRawBitmap} outside the paint loop.\nPanel drawing uses Windows GDI. Drawing into a {@link GdiBitmap} uses GDI+ to blend with the existing pixels and preserve destination alpha. Neither path uses the current {@link GdiGraphics#SetInterpolationMode interpolation mode}.\nFor repeated draws at a fixed size, resize once before creating the raw bitmap. Use {@link GdiGraphics#DrawImage DrawImage} for fractional coordinates or rotation.<br>\n<br>\nIn Direct2D the same method name accepts a {@link D2DBitmap} directly. See {@link D2DGraphics#AlphaBlend AlphaBlend}.",
     "params": [
       {
         "type": "GdiRawBitmap",
@@ -37733,7 +37745,7 @@
         "rawName": "img",
         "optional": false,
         "variadic": false,
-        "description": ""
+        "description": "Cached snapshot of the source bitmap."
       },
       {
         "type": "number",
@@ -37741,7 +37753,7 @@
         "rawName": "dstX",
         "optional": false,
         "variadic": false,
-        "description": ""
+        "description": "Left edge of the destination rectangle."
       },
       {
         "type": "number",
@@ -37749,7 +37761,7 @@
         "rawName": "dstY",
         "optional": false,
         "variadic": false,
-        "description": ""
+        "description": "Top edge of the destination rectangle."
       },
       {
         "type": "number",
@@ -37757,7 +37769,7 @@
         "rawName": "dstW",
         "optional": false,
         "variadic": false,
-        "description": ""
+        "description": "Width of the destination rectangle."
       },
       {
         "type": "number",
@@ -37765,7 +37777,7 @@
         "rawName": "dstH",
         "optional": false,
         "variadic": false,
-        "description": ""
+        "description": "Height of the destination rectangle."
       },
       {
         "type": "number",
@@ -37773,7 +37785,7 @@
         "rawName": "srcX",
         "optional": false,
         "variadic": false,
-        "description": ""
+        "description": "Left edge of the source rectangle in the bitmap."
       },
       {
         "type": "number",
@@ -37781,7 +37793,7 @@
         "rawName": "srcY",
         "optional": false,
         "variadic": false,
-        "description": ""
+        "description": "Top edge of the source rectangle in the bitmap."
       },
       {
         "type": "number",
@@ -37789,7 +37801,7 @@
         "rawName": "srcW",
         "optional": false,
         "variadic": false,
-        "description": ""
+        "description": "Width of the source rectangle."
       },
       {
         "type": "number",
@@ -37797,7 +37809,7 @@
         "rawName": "srcH",
         "optional": false,
         "variadic": false,
-        "description": ""
+        "description": "Height of the source rectangle."
       },
       {
         "type": "number",
@@ -37806,13 +37818,20 @@
         "optional": true,
         "variadic": false,
         "default": "255",
-        "description": "Valid values 0-255."
+        "description": "Overall opacity from 0 to 255. Zero leaves the destination unchanged. At 255 the original pixel alpha is preserved."
       }
     ],
     "properties": [],
     "returns": null,
-    "throws": [],
-    "examples": [],
+    "throws": [
+      {
+        "type": "Error",
+        "description": "If the graphics context is inactive or the GDI operation fails."
+      }
+    ],
+    "examples": [
+      "window.DrawMode = 0;\nconst icon = gdi.Image(fb.ComponentPath + \"samples\\\\d2d\\\\images\\\\icons8-home-page-96.png\");\nconst raw = icon.CreateRawBitmap();\n\nfunction on_paint(gr) {\n    gr.GdiAlphaBlend(raw, 12, 12, raw.Width, raw.Height, 0, 0, raw.Width, raw.Height, 128);\n}"
+    ],
     "sourceFiles": [],
     "readonly": false,
     "static": false,
@@ -37827,7 +37846,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/gdi.js",
-      "line": 896
+      "line": 903
     }
   },
   {
@@ -37838,7 +37857,7 @@
     "signature": "GdiDrawBitmap(img, dstX, dstY, dstW, dstH, srcX, srcY, srcW, srcH)",
     "type": null,
     "value": null,
-    "description": "Always faster than {@link GdiGraphics#DrawImage DrawImage}, does not support alpha channel.",
+    "description": "Copies a raw bitmap without alpha blending. Use {@link GdiGraphics#GdiAlphaBlend GdiAlphaBlend} for transparent pixels or partial opacity.",
     "params": [
       {
         "type": "GdiRawBitmap",
@@ -37931,7 +37950,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/gdi.js",
-      "line": 911
+      "line": 936
     }
   },
   {
@@ -38028,7 +38047,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/gdi.js",
-      "line": 927
+      "line": 952
     }
   },
   {
@@ -38125,7 +38144,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/gdi.js",
-      "line": 952
+      "line": 977
     }
   },
   {
@@ -38217,7 +38236,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/gdi.js",
-      "line": 967
+      "line": 992
     }
   },
   {
@@ -38281,7 +38300,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/gdi.js",
-      "line": 982
+      "line": 1007
     }
   },
   {
@@ -38312,7 +38331,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/gdi.js",
-      "line": 996
+      "line": 1021
     }
   },
   {
@@ -38360,7 +38379,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/gdi.js",
-      "line": 1004
+      "line": 1029
     }
   },
   {
@@ -38418,7 +38437,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/gdi.js",
-      "line": 1014
+      "line": 1039
     }
   },
   {
@@ -38485,7 +38504,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/gdi.js",
-      "line": 1025
+      "line": 1050
     }
   },
   {
@@ -38551,7 +38570,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/gdi.js",
-      "line": 1037
+      "line": 1062
     }
   },
   {
@@ -38562,7 +38581,7 @@
     "signature": "PushTransform()",
     "type": null,
     "value": null,
-    "description": "Saves current {@link GdiGraphics GdiGraphics} matrix in internal stack. To restore the matrix use {@link GdiGraphics#PopTransform PopTransform}.",
+    "description": "Saves the current world transform. Use {@link GdiGraphics#PopTransform PopTransform} to restore it.\nThe stack belongs to the current on_paint call or bitmap graphics session. Pair each push with a pop in the same session.",
     "params": [],
     "properties": [],
     "returns": null,
@@ -38582,7 +38601,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/gdi.js",
-      "line": 1049
+      "line": 1074
     }
   },
   {
@@ -38613,7 +38632,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/gdi.js",
-      "line": 1055
+      "line": 1081
     }
   },
   {
@@ -38649,7 +38668,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/gdi.js",
-      "line": 1061
+      "line": 1087
     }
   },
   {
@@ -38691,7 +38710,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/gdi.js",
-      "line": 1071
+      "line": 1097
     }
   },
   {
@@ -38722,7 +38741,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/gdi.js",
-      "line": 1081
+      "line": 1107
     }
   },
   {
@@ -38764,7 +38783,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/gdi.js",
-      "line": 1087
+      "line": 1113
     }
   },
   {
@@ -38797,7 +38816,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/gdi.js",
-      "line": 1097
+      "line": 1123
     }
   },
   {
@@ -38828,7 +38847,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/gdi.js",
-      "line": 1123
+      "line": 1149
     }
   },
   {
@@ -38859,7 +38878,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/gdi.js",
-      "line": 1130
+      "line": 1156
     }
   },
   {
@@ -38890,7 +38909,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/gdi.js",
-      "line": 1137
+      "line": 1163
     }
   },
   {
@@ -38921,7 +38940,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/gdi.js",
-      "line": 1144
+      "line": 1170
     }
   },
   {
@@ -38952,7 +38971,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/gdi.js",
-      "line": 1151
+      "line": 1177
     }
   },
   {
@@ -38983,7 +39002,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/gdi.js",
-      "line": 1158
+      "line": 1184
     }
   },
   {
@@ -39024,7 +39043,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/gdi.js",
-      "line": 1166
+      "line": 1192
     }
   },
   {
@@ -39065,7 +39084,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/gdi.js",
-      "line": 1172
+      "line": 1198
     }
   },
   {
@@ -39106,7 +39125,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/gdi.js",
-      "line": 1178
+      "line": 1204
     }
   },
   {
@@ -39137,7 +39156,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/gdi.js",
-      "line": 1184
+      "line": 1210
     }
   },
   {
@@ -39168,7 +39187,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/gdi.js",
-      "line": 1191
+      "line": 1217
     }
   },
   {
@@ -39179,7 +39198,7 @@
     "signature": "GdiRawBitmap()",
     "type": null,
     "value": null,
-    "description": "",
+    "description": "A snapshot created by {@link GdiBitmap#CreateRawBitmap CreateRawBitmap} for {@link GdiGraphics#GdiAlphaBlend GdiAlphaBlend} or {@link GdiGraphics#GdiDrawBitmap GdiDrawBitmap}.\nTo pass an image between a panel and a Worker, send the {@link GdiBitmap} and create the raw bitmap on the receiving side.",
     "params": [],
     "properties": [],
     "returns": null,
@@ -39199,7 +39218,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/gdi.js",
-      "line": 1200
+      "line": 1226
     }
   },
   {
@@ -39230,7 +39249,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/gdi.js",
-      "line": 1207
+      "line": 1235
     }
   },
   {
@@ -39261,7 +39280,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/objects/gdi.js",
-      "line": 1214
+      "line": 1242
     }
   },
   {
@@ -58367,7 +58386,7 @@
     "signature": "NotifyOthers(name, info)",
     "type": null,
     "value": null,
-    "description": "Calls {@link module:Callbacks.on_notify_data on_notify_data} <b>synchronously</b> in other panels.\nEach callback runs before {@link window.NotifyOthers NotifyOthers} returns.\n\n<div class=\"doc-note warning\">\n    <b>Migration required</b><br>\n    Update both senders and receivers. {@link BroadcastChannel} delivers messages asynchronously and gives each receiver its own copy of the data.\n    Code that relies on a reply before {@link window.NotifyOthers NotifyOthers} returns must handle the reply asynchronously.<br>\n    <b>Shared data in existing scripts</b><br>\n    All receivers share the same <b>info</b> value. Do not modify it in a receiving panel or reuse it in the sending panel after the call.\n    If a receiver needs the data later, copy it before {@link module:Callbacks.on_notify_data on_notify_data} returns.\n</div>",
+    "description": "Calls {@link module:Callbacks.on_notify_data on_notify_data} in other panels. Delivery is currently <b>synchronous</b>.\nEach callback runs before {@link window.NotifyOthers NotifyOthers} returns.\n\n<div class=\"doc-note warning\">\n    <b>Planned change to asynchronous delivery</b><br>\n    The method and callback will keep their current signatures. In a future release, {@link window.NotifyOthers NotifyOthers} will return without waiting for other panels to run their callbacks.\n    Handle replies in {@link module:Callbacks.on_notify_data on_notify_data} instead of reading a result immediately after the call.<br>\n    Each receiver will get its own copy of <b>info</b> via structured clone. Changes to a plain object will be local to that receiver.\n    Send only cloneable values. Functions, including callbacks stored in objects, cannot be cloned.\n</div>\n\n<b>Current behavior.</b> When you send an object, all receivers share it. Treat it as read-only. Receivers should copy any data they need to keep before returning.\nFor new scripts that need asynchronous delivery today, use {@link BroadcastChannel}.",
     "params": [
       {
         "type": "string",
@@ -58383,19 +58402,22 @@
         "rawName": "info",
         "optional": false,
         "variadic": false,
-        "description": "Data shared with the receiving panels."
+        "description": "Data sent to the other panels."
       }
     ],
     "properties": [],
     "returns": null,
     "throws": [],
     "examples": [
-      "// Send a notification using BroadcastChannel.\nconst channel = new BroadcastChannel('titleChanged');\nchannel.postMessage({ title: 'Example' });"
+      "// Legacy pattern to avoid. Click Panel A with Panel B loaded.\nfunction on_mouse_lbtn_up(x, y, mask) {\n    const request = { width: null };\n    window.NotifyOthers('demo.measure', request);\n    console.log(request.width); // Prints Panel B's width today, null after the change.\n}",
+      "// Panel B for the legacy example. This writes to the shared object.\nfunction on_notify_data(name, info) {\n    if (name === 'demo.measure') info.width = window.Width;\n}",
+      "// Works with both delivery models. Load the reply example in Panel B first.\n// Panel A requests the width on click.\nfunction on_mouse_lbtn_up(x, y, mask) {\n    window.NotifyOthers('demo.getWidth', null);\n    console.log('NotifyOthers returned');\n}\n\nfunction on_notify_data(name, info) {\n    if (name === 'demo.width') console.log('Width', info);\n}\n// Today, 'Width' appears first. With asynchronous delivery, it appears last.",
+      "// Panel B sends the result in a separate notification.\nfunction on_notify_data(name, info) {\n    if (name === 'demo.getWidth') window.NotifyOthers('demo.width', window.Width);\n}"
     ],
     "sourceFiles": [],
     "readonly": false,
     "static": false,
-    "deprecated": "A future release of JSplitter will remove {@link window.NotifyOthers window.NotifyOthers}, {@link module:Callbacks.on_notify_data on_notify_data} and the underlying synchronous notification mechanism.\nDo not use this API in new scripts. Migrate existing scripts to {@link BroadcastChannel}.",
+    "deprecated": false,
     "worker": false,
     "mainThread": false,
     "chainable": false,
@@ -58447,7 +58469,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/window.js",
-      "line": 590
+      "line": 615
     }
   },
   {
@@ -58488,7 +58510,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/window.js",
-      "line": 597
+      "line": 622
     }
   },
   {
@@ -58561,7 +58583,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/window.js",
-      "line": 606
+      "line": 631
     }
   },
   {
@@ -58601,7 +58623,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/window.js",
-      "line": 621
+      "line": 646
     }
   },
   {
@@ -58651,7 +58673,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/window.js",
-      "line": 629
+      "line": 654
     }
   },
   {
@@ -58707,7 +58729,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/window.js",
-      "line": 643
+      "line": 668
     }
   },
   {
@@ -58758,7 +58780,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/window.js",
-      "line": 654
+      "line": 679
     }
   },
   {
@@ -58806,7 +58828,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/window.js",
-      "line": 667
+      "line": 692
     }
   },
   {
@@ -58865,7 +58887,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/window.js",
-      "line": 681
+      "line": 706
     }
   },
   {
@@ -58921,7 +58943,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/window.js",
-      "line": 690
+      "line": 715
     }
   },
   {
@@ -58952,7 +58974,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/window.js",
-      "line": 701
+      "line": 726
     }
   },
   {
@@ -58983,7 +59005,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/window.js",
-      "line": 712
+      "line": 737
     }
   },
   {
@@ -59014,7 +59036,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/window.js",
-      "line": 718
+      "line": 743
     }
   },
   {
@@ -59045,7 +59067,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/window.js",
-      "line": 724
+      "line": 749
     }
   },
   {
@@ -59093,7 +59115,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/window.js",
-      "line": 732
+      "line": 757
     }
   },
   {
@@ -59127,7 +59149,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/window.js",
-      "line": 740
+      "line": 765
     }
   },
   {
@@ -59175,7 +59197,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/window.js",
-      "line": 746
+      "line": 771
     }
   },
   {
@@ -59245,7 +59267,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/window.js",
-      "line": 754
+      "line": 779
     }
   },
   {
@@ -59288,7 +59310,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/window.js",
-      "line": 781
+      "line": 806
     }
   },
   {
@@ -59335,7 +59357,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/window.js",
-      "line": 788
+      "line": 813
     }
   },
   {
@@ -59375,7 +59397,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/window.js",
-      "line": 802
+      "line": 827
     }
   },
   {
@@ -59406,7 +59428,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/window.js",
-      "line": 808
+      "line": 833
     }
   },
   {
@@ -59437,7 +59459,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/window.js",
-      "line": 817
+      "line": 842
     }
   },
   {
@@ -59468,7 +59490,7 @@
     "legacyEnumMarkup": false,
     "source": {
       "file": "jsdoc/window.js",
-      "line": 827
+      "line": 852
     }
   },
   {

@@ -416,22 +416,27 @@ function on_mouse_wheel(step) { }
 function on_mouse_wheel_h(step) { }
 
 /**
- * Called synchronously when another panel invokes {@link window.NotifyOthers}.
+ * Called <b>synchronously</b> when another panel invokes {@link window.NotifyOthers}.
+ *
  * <div class="doc-note warning">
- *     <b>Shared data in existing scripts</b><br>
- *     Do not modify <b>info</b>. It is shared between panels and is valid only during this callback.
- *     To retain a value, copy it before returning. This also applies to properties such as {@link FbMetadbHandle#Path FbMetadbHandle.Path}.<br>
- *     Use <b>String(info)</b> for strings, <b>JSON.parse(JSON.stringify(info))</b> for JSON data or a copy constructor for supported objects such as {@link GdiBitmap} and {@link FbMetadbHandleList}.
+ *     <b>Planned change to asynchronous delivery</b><br>
+ *     In a future release, this callback will run after the sender's call returns. Each receiver will get its own structured clone of <b>info</b>.
+ *     To return a result, send a separate notification. Changing a field on the received object will no longer update the sender's object.
+ *     See {@link window.NotifyOthers} for examples of both delivery models.
  * </div>
  *
+ * <b>Current behavior.</b> Treat <b>info</b> as read-only. Object references are shared and are valid only during this callback.
+ * Copy any data you need to keep before returning, including properties such as {@link FbMetadbHandle#Path FbMetadbHandle.Path}.
+ * Use <b>String(info)</b> for strings, <b>JSON.parse(JSON.stringify(info))</b> for JSON data or a copy constructor for supported objects such as {@link GdiBitmap} and {@link FbMetadbHandleList}.
+ *
  * @memberof module:Callbacks
- * @deprecated A future release of JSplitter will remove this callback along with {@link window.NotifyOthers}. Migrate receivers to {@link BroadcastChannel#onmessage BroadcastChannel.onmessage}.
  * @param {string} name Notification name.
- * @param {*} info Data shared with the sending panel and other receivers.
+ * @param {*} info Data sent by the other panel.
  * @example
- * // Receive notifications in another panel using the same channel name.
- * const channel = new BroadcastChannel('titleChanged');
- * channel.onmessage = event => console.log(event.data.title);
+ * // Panel B replies to the request in the window.NotifyOthers example.
+ * function on_notify_data(name, info) {
+ *     if (name === 'demo.getWidth') window.NotifyOthers('demo.width', window.Width);
+ * }
  */
 function on_notify_data(name, info) { }
 
