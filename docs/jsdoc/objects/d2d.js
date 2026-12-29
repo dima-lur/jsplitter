@@ -128,10 +128,11 @@ function D2DBitmap(arg) {
     this.Clone = function (x, y, w, h) { }; // (D2DBitmap)
 
     /**
-     * Create clone bitmap from {@link D2DBitmap D2DBitmap} object
+     * Creates an independent copy of this bitmap for compatibility with GDI scripts.
+     * Both {@link D2DGraphics#AlphaBlend AlphaBlend} and {@link D2DGraphics#GdiAlphaBlend GdiAlphaBlend} accept the original {@link D2DBitmap} directly.
      *
      * @return {D2DBitmap}
-     * @throws {Error} If the raw bitmap cannot be created.
+     * @throws {Error} If the source bitmap is detached or the copy cannot be created.
      * @worker
      */
     this.CreateRawBitmap = function () { }; // (D2DBitmap)
@@ -1155,17 +1156,24 @@ function D2DGraphics() {
     this.DrawEllipse = function (x, y, w, h, line_width, colour_or_brush, strokeStyle) { }; // (void)
 
     /**
-     * @param {D2DBitmap} img
-     * @param {number} dstX
-     * @param {number} dstY
-     * @param {number} dstW
-     * @param {number} dstH
-     * @param {number} srcX
-     * @param {number} srcY
-     * @param {number} srcW
-     * @param {number} srcH
-     * @param {float=} [angle=0]
-     * @param {number=} [alpha=255] Valid values 0-255.
+     * Draws a bitmap using the rectangle and rotation conventions of {@link GdiGraphics#DrawImage GdiGraphics.DrawImage} for compatibility with GDI scripts.
+     * Both rectangles accept fractional coordinates. If the source rectangle extends partly outside the bitmap,
+     * only the overlapping part is drawn in the corresponding part of the destination. Negative destination dimensions mirror the image.<br>
+     * <br>
+     * For a fade at a fixed size with integer coordinates, reuse the {@link D2DBitmap} directly with {@link D2DGraphics#AlphaBlend AlphaBlend}.
+     * Use DrawImage when you need fractional positioning, rotation or the GDI-compatible rectangle handling.
+     *
+     * @param {D2DBitmap} img Source bitmap.
+     * @param {number} dstX Left edge of the destination rectangle.
+     * @param {number} dstY Top edge of the destination rectangle.
+     * @param {number} dstW Width of the destination rectangle.
+     * @param {number} dstH Height of the destination rectangle.
+     * @param {number} srcX Left edge of the source rectangle.
+     * @param {number} srcY Top edge of the source rectangle.
+     * @param {number} srcW Width of the source rectangle.
+     * @param {number} srcH Height of the source rectangle.
+     * @param {float=} [angle=0] Clockwise rotation in degrees around the centre of the destination rectangle.
+     * @param {number=} [alpha=255] Overall opacity from 0 (transparent) to 255 (full bitmap opacity).
      * @worker
      */
     this.DrawImage = function (img, dstX, dstY, dstW, dstH, srcX, srcY, srcW, srcH, angle, alpha) { }; // (void) [, angle][, alpha]
@@ -1372,33 +1380,51 @@ function D2DGraphics() {
     this.FillSolidRect = function (x, y, w, h, colour_or_brush) { }; // (void)
 
     /**
-     * @param {D2DBitmap} img
-     * @param {number} dstX
-     * @param {number} dstY
-     * @param {number} dstW
-     * @param {number} dstH
-     * @param {number} srcX
-     * @param {number} srcY
-     * @param {number} srcW
-     * @param {number} srcH
-     * @param {number=} [alpha=255] Valid values 0-255.
+     * Blends a rectangular part of a bitmap over the destination. The overall opacity multiplies each pixel's own alpha.
+     * Use integer coordinates and positive sizes. If the rectangles differ in size, Direct2D scales the source using the current {@link D2DGraphics#SetInterpolationMode interpolation mode}.<br>
+     * <br>
+     * Pass the original {@link D2DBitmap} directly. Calling {@link D2DBitmap#CreateRawBitmap CreateRawBitmap} would make an extra copy.
+     * For repeated fades, keep the bitmap at the target size and vary only alpha.
+     * Use {@link D2DGraphics#DrawImage DrawImage} for fractional coordinates, rotation or GDI-compatible rectangle handling.
+     * The compatibility name {@link D2DGraphics#GdiAlphaBlend GdiAlphaBlend} calls this same method.
+     *
+     * @param {D2DBitmap} img Source bitmap. No raw copy is required.
+     * @param {number} dstX Left edge of the destination rectangle.
+     * @param {number} dstY Top edge of the destination rectangle.
+     * @param {number} dstW Width of the destination rectangle.
+     * @param {number} dstH Height of the destination rectangle.
+     * @param {number} srcX Left edge of the source rectangle in the bitmap.
+     * @param {number} srcY Top edge of the source rectangle in the bitmap.
+     * @param {number} srcW Width of the source rectangle.
+     * @param {number} srcH Height of the source rectangle.
+     * @param {number=} [alpha=255] Overall opacity from 0 to 255. Zero leaves the destination unchanged. At 255 the original pixel alpha is preserved.
+     * @throws {Error} If the graphics context is inactive or the source bitmap is detached.
+     * @example
+     * window.DrawMode = 1;
+     * const icon = d2d.Image(fb.ComponentPath + "samples\\d2d\\images\\icons8-home-page-96.png");
+     *
+     * function on_paint(gr) {
+     *     gr.AlphaBlend(icon, 12, 12, icon.Width, icon.Height, 0, 0, icon.Width, icon.Height, 128);
+     * }
      * @worker
      */
     this.AlphaBlend = function (img, dstX, dstY, dstW, dstH, srcX, srcY, srcW, srcH, alpha) { }; // (void) [, alpha]
 
     /**
-     * Compatibility alias of {@link D2DGraphics#AlphaBlend AlphaBlend}.
+     * Compatibility alias of {@link D2DGraphics#AlphaBlend AlphaBlend}. It accepts a {@link D2DBitmap} directly and uses the same Direct2D drawing operation.
+     * In GDI mode, {@link GdiGraphics#GdiAlphaBlend GdiAlphaBlend} takes a {@link GdiRawBitmap} instead.
      *
-     * @param {D2DBitmap} img
-     * @param {number} dstX
-     * @param {number} dstY
-     * @param {number} dstW
-     * @param {number} dstH
-     * @param {number} srcX
-     * @param {number} srcY
-     * @param {number} srcW
-     * @param {number} srcH
-     * @param {number=} [alpha=255]
+     * @param {D2DBitmap} img Source bitmap. No raw copy is required.
+     * @param {number} dstX Left edge of the destination rectangle.
+     * @param {number} dstY Top edge of the destination rectangle.
+     * @param {number} dstW Width of the destination rectangle.
+     * @param {number} dstH Height of the destination rectangle.
+     * @param {number} srcX Left edge of the source rectangle in the bitmap.
+     * @param {number} srcY Top edge of the source rectangle in the bitmap.
+     * @param {number} srcW Width of the source rectangle.
+     * @param {number} srcH Height of the source rectangle.
+     * @param {number=} [alpha=255] Overall opacity from 0 to 255. Zero leaves the destination unchanged. At 255 the original pixel alpha is preserved.
+     * @throws {Error} If the graphics context is inactive or the source bitmap is detached.
      * @worker
      */
     this.GdiAlphaBlend = function (img, dstX, dstY, dstW, dstH, srcX, srcY, srcW, srcH, alpha) { };

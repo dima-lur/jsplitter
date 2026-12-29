@@ -108,7 +108,8 @@ function GdiBitmap(arg) {
     this.Clone = function (x, y, w, h) { }; // (GdiBitmap)
 
     /**
-     * Create a DDB bitmap from {@link GdiBitmap GdiBitmap}, which is used in {@link GdiGraphics#GdiDrawBitmap GdiGraphics.GdiDrawBitmap}
+     * Creates a 32-bit premultiplied snapshot for {@link GdiGraphics#GdiAlphaBlend GdiAlphaBlend} and {@link GdiGraphics#GdiDrawBitmap GdiDrawBitmap}.
+     * Create the snapshot once and reuse it until the source pixels change. A {@link GdiRawBitmap} stays in the panel or Worker that created it.
      *
      * @return {GdiRawBitmap}
      * @throws {Error} If the raw bitmap cannot be created.
@@ -703,17 +704,23 @@ function GdiGraphics() {
     this.DrawEllipse = function (x, y, w, h, line_width, colour_or_brush) { }; // (void)
 
     /**
-     * @param {GdiBitmap} img
-     * @param {number} dstX
-     * @param {number} dstY
-     * @param {number} dstW
-     * @param {number} dstH
-     * @param {number} srcX
-     * @param {number} srcY
-     * @param {number} srcW
-     * @param {number} srcH
-     * @param {float=} [angle=0]
-     * @param {number=} [alpha=255] Valid values 0-255.
+     * Draws a source rectangle into a destination rectangle using GDI+. Both rectangles accept fractional coordinates.
+     * Use this method for rotation, fractional positioning or scaling with the current {@link GdiGraphics#SetInterpolationMode interpolation mode}.<br>
+     * <br>
+     * For a fade at a fixed size, resize the bitmap once if needed, call {@link GdiBitmap#CreateRawBitmap CreateRawBitmap} outside the paint loop,
+     * and reuse the result with {@link GdiGraphics#GdiAlphaBlend GdiAlphaBlend}.
+     *
+     * @param {GdiBitmap} img Source bitmap.
+     * @param {number} dstX Left edge of the destination rectangle.
+     * @param {number} dstY Top edge of the destination rectangle.
+     * @param {number} dstW Width of the destination rectangle.
+     * @param {number} dstH Height of the destination rectangle.
+     * @param {number} srcX Left edge of the source rectangle.
+     * @param {number} srcY Top edge of the source rectangle.
+     * @param {number} srcW Width of the source rectangle.
+     * @param {number} srcH Height of the source rectangle.
+     * @param {float=} [angle=0] Clockwise rotation in degrees around the centre of the destination rectangle.
+     * @param {number=} [alpha=255] Overall opacity from 0 (transparent) to 255 (full bitmap opacity).
      * @worker
      */
     this.DrawImage = function (img, dstX, dstY, dstW, dstH, srcX, srcY, srcW, srcH, angle, alpha) { }; // (void) [, angle][, alpha]
@@ -894,22 +901,40 @@ function GdiGraphics() {
     this.FillSolidRect = function (x, y, w, h, colour_or_brush) { }; // (void)
 
     /**
-     * @param {GdiRawBitmap} img
-     * @param {number} dstX
-     * @param {number} dstY
-     * @param {number} dstW
-     * @param {number} dstH
-     * @param {number} srcX
-     * @param {number} srcY
-     * @param {number} srcW
-     * @param {number} srcH
-     * @param {number=} [alpha=255] Valid values 0-255.
+     * Blends a rectangular part of a raw bitmap over the destination. The overall opacity multiplies each pixel's own alpha.
+     * Use integer coordinates and positive sizes. Keep the source rectangle inside the bitmap.<br>
+     * <br>
+     * Create the raw bitmap with {@link GdiBitmap#CreateRawBitmap CreateRawBitmap} outside the paint loop.
+     * Panel drawing uses Windows GDI. Drawing into a {@link GdiBitmap} uses GDI+ to blend with the existing pixels and preserve destination alpha. Neither path uses the current {@link GdiGraphics#SetInterpolationMode interpolation mode}.
+     * For repeated draws at a fixed size, resize once before creating the raw bitmap. Use {@link GdiGraphics#DrawImage DrawImage} for fractional coordinates or rotation.<br>
+     * <br>
+     * In Direct2D the same method name accepts a {@link D2DBitmap} directly. See {@link D2DGraphics#AlphaBlend AlphaBlend}.
+     *
+     * @param {GdiRawBitmap} img Cached snapshot of the source bitmap.
+     * @param {number} dstX Left edge of the destination rectangle.
+     * @param {number} dstY Top edge of the destination rectangle.
+     * @param {number} dstW Width of the destination rectangle.
+     * @param {number} dstH Height of the destination rectangle.
+     * @param {number} srcX Left edge of the source rectangle in the bitmap.
+     * @param {number} srcY Top edge of the source rectangle in the bitmap.
+     * @param {number} srcW Width of the source rectangle.
+     * @param {number} srcH Height of the source rectangle.
+     * @param {number=} [alpha=255] Overall opacity from 0 to 255. Zero leaves the destination unchanged. At 255 the original pixel alpha is preserved.
+     * @throws {Error} If the graphics context is inactive or the GDI operation fails.
+     * @example
+     * window.DrawMode = 0;
+     * const icon = gdi.Image(fb.ComponentPath + "samples\\d2d\\images\\icons8-home-page-96.png");
+     * const raw = icon.CreateRawBitmap();
+     *
+     * function on_paint(gr) {
+     *     gr.GdiAlphaBlend(raw, 12, 12, raw.Width, raw.Height, 0, 0, raw.Width, raw.Height, 128);
+     * }
      * @worker
      */
     this.GdiAlphaBlend = function (img, dstX, dstY, dstW, dstH, srcX, srcY, srcW, srcH, alpha) { }; // (void) [, alpha]
 
     /**
-     * Always faster than {@link GdiGraphics#DrawImage DrawImage}, does not support alpha channel.
+     * Copies a raw bitmap without alpha blending. Use {@link GdiGraphics#GdiAlphaBlend GdiAlphaBlend} for transparent pixels or partial opacity.
      *
      * @param {GdiRawBitmap} img
      * @param {number} dstX
@@ -1047,7 +1072,8 @@ function GdiGraphics() {
     this.Skew = function(angleX, angleY, cx, cy) {}
 
     /**
-     * Saves current {@link GdiGraphics GdiGraphics} matrix in internal stack. To restore the matrix use {@link GdiGraphics#PopTransform PopTransform}.
+     * Saves the current world transform. Use {@link GdiGraphics#PopTransform PopTransform} to restore it.
+     * The stack belongs to the current on_paint call or bitmap graphics session. Pair each push with a pop in the same session.
      * @worker
      */
     this.PushTransform = function() {}
@@ -1198,6 +1224,8 @@ function GdiGraphics() {
 }
 
 /**
+ * A snapshot created by {@link GdiBitmap#CreateRawBitmap CreateRawBitmap} for {@link GdiGraphics#GdiAlphaBlend GdiAlphaBlend} or {@link GdiGraphics#GdiDrawBitmap GdiDrawBitmap}.
+ * To pass an image between a panel and a Worker, send the {@link GdiBitmap} and create the raw bitmap on the receiving side.
  * @constructor
  * @hideconstructor
  * @worker

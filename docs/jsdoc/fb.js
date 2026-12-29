@@ -382,13 +382,13 @@ let fb = {
 
     /**
      * Returns the audio streams exposed by the input decoder for <b>handle</b> as array of {@link AudioStreamInfo} objects.<br>
-     * Returns an empty array when the file's input decoder does not expose stream information.
+     * Returns an empty array if the file is missing or the decoder does not expose stream information.
      * Related methods: {@link fb.SetAudioStream SetAudioStream}.
      *
      * @param {FbMetadbHandle} handle
      * @return {Array<AudioStreamInfo>}
      *
-     * @throws {Error} If <b>handle</b> is null or foobar2000&apos;s input stream selector is unavailable.
+     * @throws {Error} If <b>handle</b> is null, foobar2000&apos;s input stream selector is unavailable, or the stream reader fails to open for another reason.
      * @example
      * const handle = fb.GetFocusItem();
      * if (handle) {
@@ -830,14 +830,14 @@ let fb = {
 
     /**
      * Selects an audio stream for <b>handle</b> and stores it as the user's stream preference.<br>
-     * <b>Available only in foobar2000 v2.0 and above</b>. Throws an {@link Error} when API is unavailable, the file does not support stream selection, or <b>index</b> is out of bounds.<br>
+     * <b>Available only in foobar2000 v2.0 and above</b>. Throws an {@link Error} when API is unavailable, the file is missing or does not support stream selection, or <b>index</b> is out of bounds.<br>
      * If the file is currently playing and the effective selection changes, playback is restarted so the new stream is applied immediately.<br>
      * <br>
      * Related methods: {@link fb.GetAudioStreams GetAudioStreams}.
      *
      * @param {FbMetadbHandle} handle
      * @param {number} index Zero-based stream index returned by {@link fb.GetAudioStreams GetAudioStreams}.
-     * @throws {Error} If <b>handle</b> is null, foobar2000 2.0 stream selection is unavailable, the file does not support audio stream selection, or <b>index</b> is out of bounds.
+     * @throws {Error} If <b>handle</b> is null, foobar2000 2.0 stream selection is unavailable, the file is missing or does not support audio stream selection, or <b>index</b> is out of bounds.
      * @example
      * const handle = fb.GetFocusItem();
      * if (handle) {
